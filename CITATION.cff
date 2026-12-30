@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the version of this Lean formalization and accompanying preliminary manuscript that you used."
+type: software
+title: "Edwards–Wilkinson fluctuations of the 2d parabolic Anderson model with stable Lévy noise at the critical index α = 2. Flat initial condition"
+version: "0.1"
+authors:
+  - given-names: Juan
+    family-names: Jimenez
+abstract: >-
+  A Lean 4 formalization and two preliminary manuscripts on the planar
+  parabolic Anderson model with initial value one and stable space-time
+  white noise. As the stable index approaches two from below, the coupling
+  determines the variance of the limiting Edwards–Wilkinson field.
+  The results include convergence in local Sobolev spaces below the
+  threshold jointly with the driving noise, a one-point lognormal
+  limit, a tightness criterion for
+  nonnegative tests, and a sharp first Wasserstein rate in weak coupling
+  for signed tests.
+keywords:
+  - parabolic Anderson model
+  - stable Lévy noise
+  - Edwards–Wilkinson fluctuations
+  - Lean 4
+  - stochastic heat equation

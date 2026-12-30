@@ -1,0 +1,2116 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{longtable,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Edwards\textendash{}Wilkinson fluctuations of the 2d parabolic Anderson model with stable L\'evy noise near the critical index \unichar{945} = 2},pdfauthor={Juan Jimenez},pdfsubject={Flat initial condition. Analytic companion under review v0.1.}}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}{Open question}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Nt}{\widetilde N}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\leb}{\operatorname{Leb}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\Fil}{\mathcal{F}}
+\newcommand{\BM}{\mathsf B}
+
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\wtN}{\widetilde{\mathcal N}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\law}{\overset{d}{\Longrightarrow}}
+\newcommand{\norm}[2]{\left\|#1\right\|_{\mathbb L^{#2}(\Pp)}}
+\newcommand{\dW}{d_{\mathbb W}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ga}{\gamma_{\rm E}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\logp}{\log_+}
+\newcommand{\LL}{\ell_\tau}
+\newcommand{\Heat}{\mathsf H}
+\providecommand{\coloneqq}{\mathrel{:=}}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{\Large\bfseries Edwards--Wilkinson fluctuations of the 2d parabolic
+Anderson model with stable L\'evy noise near the critical index $\alpha=2$}
+\author{Juan Jimenez}
+\date{\small Flat initial condition \enspace$\cdot$\enspace v0.1 \enspace$\cdot$\enspace Analytic companion under review}
+\makeatletter
+\let\lean@pending\@empty
+\newcommand{\LeanRecordStatus}[2]{\expandafter\gdef\csname lean@recorded@#1\endcsname{#2}}
+\newcommand{\LeanMark}[2]{\if@filesw\immediate\write\@auxout{\string\LeanRecordStatus{#1}{#2}}\fi\expandafter\gdef\csname lean@status@#1\endcsname{#2}\gdef\lean@pending{#1}}
+\newcommand{\LeanStatus}[1]{\csname lean@status@#1\endcsname}
+\newcommand{\LeanRowStatus}[1]{\ifcsname lean@recorded@#1\endcsname\csname lean@recorded@#1\endcsname\else\LeanStatus{#1}\fi}
+\let\lean@plainhead\thmhead@plain
+\renewcommand{\thmhead@plain}[3]{\ifx\lean@pending\@empty\else\makebox[0pt][r]{\smash{\normalfont\scriptsize\begin{tabular}[t]{@{}r@{}}\hyperlink{coverage.\lean@pending}{Lean}\\[-2pt]\hyperlink{coverage.\lean@pending}{\LeanStatus{\lean@pending}}\end{tabular}}\hspace{0.6em}}\global\let\lean@pending\@empty\fi\lean@plainhead{#1}{#2}{#3}}
+\let\thmhead\thmhead@plain
+\makeatother
+% Margin mark for a numbered display. It is attached to the equation number,
+% which is flush right, and moved left by the width of the text.
+\newlength{\leannumwidth}
+\newcommand{\LeanMarkBox}[2]{\hypertarget{lean.#1}{}\normalfont\scriptsize\begin{tabular}{@{}r@{}}\hyperlink{coverage.#1}{Lean}\\[-2pt]\hyperlink{coverage.#1}{#2}\end{tabular}}
+\makeatletter
+\newcommand{\LeanMarkDisplay}[2]{\def\tagform@##1{\maketag@@@{\settowidth{\leannumwidth}{(##1)}\makebox[0pt][r]{\makebox[0pt][r]{\smash{\LeanMarkBox{#1}{#2}}\hspace{0.6em}}\hspace{\textwidth}\hspace{-\leannumwidth}}(\ignorespaces##1\unskip)}}}
+\makeatother
+\newcommand{\LeanRow}[3]{\hypertarget{coverage.#2}{\hyperref[#2]{#1~\ref*{#2}}} & \LeanRowStatus{#2} & #3\\[2pt]}
+
+\newcommand{\LeanDisplayRow}[3]{\hypertarget{coverage.#1}{\hyperlink{lean.#1}{Display~(\ref*{#1})}} & #2 & #3\\[2pt]}
+
+\begin{document}
+\maketitle
+\vspace{-2\baselineskip}
+\begin{abstract}
+We study the two-dimensional parabolic Anderson model with initial
+condition one and spectrally positive $\alpha$-stable space-time white
+noise as $\alpha\uparrow2$. Suppose that the ratio of the coupling
+constant $\beta_\alpha$ to $2-\alpha$ converges to a value below an
+explicit threshold. We prove that the centered and rescaled solution
+converges in law to the solution of an additive stochastic heat equation,
+jointly at finitely many positive times in $H^{-r}_{\loc}(\R^2)$ for
+every $r>0$. We identify the joint limit of the fluctuations and the
+normalized stable noise. When the ratio tends to zero, the Gaussian
+limit of the normalized noise drives the additive equation. For a
+positive limit below the threshold, a second, independent Gaussian
+white noise enters the equation with an explicit coefficient.
+
+We also characterize tightness of the rescaled spatial averages at each
+fixed positive time. Suppose the factor by which we divide the centered
+solution tends to zero. For every bounded nonnegative Borel test function
+of compact support and positive integral, tightness holds if and only if
+the upper limit of the coupling ratio is strictly below the threshold.
+When $\beta_\alpha=o(2-\alpha)$, we obtain matching upper and lower bounds
+on the first Wasserstein distance to the Gaussian limit for every bounded
+integrable Borel test function with positive $L^2$ norm.
+\end{abstract}
+
+\noindent\textit{Status.} This work is part of an ongoing research project.
+Under the guidance of Juan Jimenez, AI tools generated parts of the
+argument. Jimenez verified the main calculation, and Lean checked
+its formal proof.
+Theorems~\ref{th:main}--\ref{th:joint} are for initial condition one.
+Appendix~\ref{sec:formal} lists the Lean proofs.
+
+\noindent{\small The marks in the left margin link to the Lean
+coverage table in Appendix~\ref{sec:formal}.}
+\section{Introduction}\label{sec:intro}\label{sec:model}
+
+We study the fluctuations of the 2d parabolic Anderson model (PAM) with $\alpha$-stable noise as $\alpha\uparrow2$. For $1<\alpha<2$, we consider
+\begin{equation}\label{eq:pam}
+ \partial_tu_\alpha=\tfrac12\Delta u_\alpha+
+          \beta_\alpha u_\alpha\,\xi^{(\alpha)}
+ \quad\text{on }(0,\infty)\times\R^2,\qquad u_\alpha(0,\cdot)=u_0 ,
+\end{equation}
+where $\beta_\alpha>0$ is the coupling constant and $u_0\equiv1$. Write $\R_+=[0,\infty)$, let $\calB_b$ be the family of bounded Borel subsets of $\R_+\times\R^2$ and let $\leb(A)$ be the Lebesgue measure of $A$. The noise $\xi^{(\alpha)}$ is the centered $\alpha$-stable space-time white noise
+\begin{equation}\label{eq:noise}
+ \xi^{(\alpha)}(A):=\int_{A\times(0,\infty)}z\,\Nt(\dd s,\dd y,\dd z),
+ \qquad A\in\calB_b .
+\end{equation}
+Here $N$ is a Poisson random measure on
+$\R_+\times\R^2\times(0,\infty)$ with intensity
+\[
+ \mu_\alpha(\dd s,\dd y,\dd z)=\dd s\dd y\,\nu_\alpha(\dd z),
+ \qquad \nu_\alpha(\dd z)=\alpha z^{-1-\alpha}\dd z,\quad z>0 ,
+\]
+and $\Nt=N-\mu_\alpha$. The complete
+probability space $(\Omega,\Fil,\Pp)$ may depend on $\alpha$. For fixed
+$\alpha$ all random variables use the same $N$.
+For $A\in\calB_b$, the characteristic function of $\xi^{(\alpha)}(A)$ is
+\begin{equation}\label{eq:cf}
+ \E\big[e^{i\theta\xi^{(\alpha)}(A)}\big]
+   =\exp\big\{\alpha\Gamma(-\alpha)\leb(A)(-i\theta)^\alpha\big\},
+       \qquad \theta\in\R ,
+\end{equation}
+with the principal branch of the complex power, equal to $0$ at $\theta=0$.
+
+Let $W$ be the Gaussian space-time white noise with $\E[W(A)W(B)]=\leb(A\cap B)$. For $\beta>0$, the 2d PAM driven by $W$ is, formally,
+\begin{equation}\label{eq:gaussian-pam}
+ \partial_t u_{\rm G}=\tfrac12\Delta u_{\rm G}+\beta u_{\rm G}\dot W
+ \quad\text{on }(0,\infty)\times\R^2,\qquad u_{\rm G}(0,\cdot)=u_0 .
+\end{equation}
+We extend both noises by zero to negative times. As $\alpha\uparrow2$, by Proposition~\ref{prop:noise-limit},
+\begin{equation}\label{eq:noise-limit}
+\LeanMarkDisplay{eq:noise-limit}{Covered}
+ \left(\frac{2-\alpha}{\alpha}\right)^{1/\alpha}\xi^{(\alpha)}
+       \ \law\ W \qquad\text{in }H^{-q}_{\loc}(\R^3),\qquad q>3/2 .
+\end{equation}
+Write $\tau=2-\alpha$ and $r_\alpha=(\tau/\alpha)^{1/\alpha}$. If $\beta_\alpha/r_\alpha\to\beta>0$, then $\beta_\alpha\xi^{(\alpha)}\law\beta W$.
+
+Let $\rho_t(x)=(2\pi t)^{-1}\exp(-|x|^2/(2t))$ and $P_th=\rho_t*h$. We have
+\begin{equation}\label{eq:heatpower}
+ \int_0^t\!\int_{\R^2}\rho_s(y)^p\dd y\dd s
+       =\frac{(2\pi)^{1-p}t^{2-p}}{p(2-p)},\qquad 1<p<2 .
+\end{equation}
+For $0<\delta<t$,
+\begin{equation}\label{eq:heat-log}
+ \lim_{\alpha\uparrow2}\int_\delta^t\|\rho_s\|_\alpha^\alpha\dd s
+   =\int_\delta^t\|\rho_s\|_2^2\dd s
+   =\frac1{4\pi}\log\frac{t}{\delta}.
+\end{equation}
+The right side of \eqref{eq:heat-log} diverges as $\delta\downarrow0$, so the first stochastic convolution in \eqref{eq:gaussian-pam} is not defined at a point.
+
+In \eqref{eq:pam} we keep the noise white in space. We determine
+the couplings $\beta_\alpha$ for which the solution has
+Edwards--Wilkinson (EW) fluctuations as $\alpha\uparrow2$ and compute
+the coefficient of the limiting equation.
+
+Write $\mu(\dd y)=\dd y$ and $m_t(x)=P_t1(x)=1$. We use the mild solution
+constructed by Berger, Chong and Lacoin \cite{BCL23}. It is a predictable
+random field such that, for each $t>0$ and $x\in\R^2$, $\Pp$-a.s.,
+\begin{equation}\label{eq:mild}
+ u_\alpha(t,x)=m_t(x)+\beta_\alpha
+  \int_0^t\!\int_{\R^2}\rho_{t-s}(x-y)u_\alpha(s,y)\,
+                                \xi^{(\alpha)}(\dd s,\dd y),
+\end{equation}
+with $\E[u_\alpha(t,x)]=m_t(x)$. See Section~\ref{sec:prelim}.
+
+Put
+\begin{equation}\label{eq:scales}
+ a_\alpha=\frac{\beta_\alpha}{r_\alpha}
+    =\left(\frac{\alpha\beta_\alpha^\alpha}{2-\alpha}\right)^{1/\alpha},
+ \qquad g_\alpha=\frac{a_\alpha^\alpha}{2-\alpha}
+    =\frac{\alpha\beta_\alpha^\alpha}{(2-\alpha)^2}.
+\end{equation}
+Write $\langle h,v\rangle=\int_{\R^2}h(x)v(x)\dd x$. Unless otherwise stated, a test function $h$ is real, bounded and Borel, with compact support. The first term in the expansion of $\langle h,u_\alpha(t)-1\rangle$ is
+\[
+ \beta_\alpha\int_0^t\!\int_{\R^2}P_{t-s}h(y)\,\xi^{(\alpha)}(\dd s,\dd y).
+\]
+By \eqref{eq:gauss1}, this term divided by $a_\alpha$ converges in law to $\int_0^t\int_{\R^2}P_{t-s}h(y)\,W(\dd s,\dd y)$. The parameter $g_\alpha$ comes from the terms of order two and higher, where
+\[
+ a_\alpha^\alpha\int_0^t\|\rho_s\|_\alpha^\alpha\dd s
+       \sim\frac{g_\alpha}{4\pi}\qquad(\alpha\uparrow2).
+\]
+
+If $g_\alpha\to g\in[0,g_*)$, the limit is the additive stochastic heat equation
+\begin{equation}\label{eq:EW}
+ \partial_tV=\tfrac12\Delta V+\sigma_g\dot W_g
+ \quad\text{on }(0,\infty)\times\R^2,\qquad V(0,\cdot)=0 .
+\end{equation}
+Here $W_g$ is a Gaussian space-time white noise. Let $\ga$ be Euler's constant and, for $0<g<g_*$, put
+\begin{equation}\label{eq:constants}
+ g_* =4\pi e^{-\ga},\qquad
+ E_1(v)=\int_v^\infty\frac{e^{-w}}w\dd w,\qquad
+ E_1(A_g)=\log\frac{g_*}{g},\qquad
+ \sigma_g^2=\frac{4\pi}{g}A_g e^{A_g}.
+\end{equation}
+The third identity in \eqref{eq:constants} determines $A_g>0$ uniquely. We take $\sigma_g>0$ and set $A_0=0$, $\sigma_0=1$.
+
+The mild solution of \eqref{eq:EW} is
+\begin{equation}\label{eq:kernel}
+ \langle h,V(t)\rangle=\sigma_g W_g(B_{t,h}),\qquad
+ B_{t,h}(s,y)=\one_{\{0<s<t\}}P_{t-s}h(y),
+\end{equation}
+with the same $W_g$ for all times and test functions. For nonsmooth $h$
+we define the pairing on the left by the stochastic integral on the right.
+Theorem~\ref{th:joint} identifies the joint law of $V$ and the white
+noise $W$ in \eqref{eq:noise-limit}.
+
+Let $G$ be standard normal and set
+$H_g=\exp(\sqrt{A_g}G-A_g/2)$, so that $H_0=1$.
+
+For $r>0$, the topology of $H^{-r}_{\loc}(\R^2)$ is given by the seminorms $\|\varphi v\|_{H^{-r}}$, where
+\[
+ \|\varphi v\|_{H^{-r}}^2
+   =\int_{\R^2}(1+|\zeta|^2)^{-r}
+          |\widehat{\varphi v}(\zeta)|^2\dd\zeta,\qquad
+                         \varphi\in C_c^\infty(\R^2),
+\]
+and in dimension $d$ we use
+$\widehat f(\zeta)=(2\pi)^{-d/2}\int e^{-ix\cdot\zeta}f(x)\dd x$. The space consists of the distributions $v$ for which all these seminorms are finite.
+
+
+\LeanMark{th:main}{Covered}
+\begin{theorem}\label{th:main}
+Suppose $g_\alpha\to g\in[0,g_*)$ as $\alpha\uparrow2$. Then, jointly for
+finitely many times $t>0$,
+\begin{equation}\label{eq:main}
+ \frac{u_\alpha(t,\cdot)-1}{a_\alpha}\ \law\ V(t)
+             \qquad\text{in }H^{-r}_{\loc}(\R^2),\quad r>0 .
+\end{equation}
+For any finite collection of positive times $t$ and bounded Borel
+functions $h$ of compact support, the variables
+$\langle h,u_\alpha(t)-1\rangle/a_\alpha$ converge jointly in law to
+$\langle h,V(t)\rangle$ as defined in \eqref{eq:kernel}.
+For each fixed $t>0$ we have $V(t)\notin L^2_{\loc}$ almost surely.
+For each fixed $t>0$ and $x\in\R^2$, $u_\alpha(t,x)\law H_g$.
+\end{theorem}
+
+For integrable real random variables $X,Y$, let
+\[
+   \dW(X,Y)=\sup_{\mathrm{Lip}(f)\le1}|\E f(X)-\E f(Y)|.
+\]
+\LeanMark{th:sharp}{Covered}
+\begin{theorem}\label{th:sharp}
+Fix $t>0$ and $h\ge0$ with $\int h>0$. Suppose $a_\alpha\to0$. The variables
+\[
+      Y_\alpha=\frac{\langle h,u_\alpha(t)-1\rangle}{a_\alpha}
+\]
+are tight as $\alpha\uparrow2$ if and only if $\limsup_{\alpha\uparrow2}g_\alpha<g_*$. If $\liminf_{\alpha\uparrow2}g_\alpha\ge g_*$, then $|Y_\alpha|\to\infty$ in probability. For any $\beta_\alpha>0$, also without $a_\alpha\to0$, we have $Y_\alpha\law W(B_{t,h})$ if and only if $g_\alpha\to0$. In that case, for $\alpha$ sufficiently close to two,
+\begin{equation}\label{eq:sharpW}
+ c(\tau+g_\alpha)\le \dW\big(Y_\alpha,W(B_{t,h})\big)
+                          \le C(\tau+g_\alpha)
+\end{equation}
+with constants $0<c<C<\infty$ depending on $t,h$.
+If $g_\alpha\to0$, the bounds in \eqref{eq:sharpW} hold for every
+bounded integrable Borel function $h$ with $\|h\|_2>0$, of any sign.
+\end{theorem}
+
+To describe the joint limit, let $W'$ be a Gaussian white noise
+independent of $W$ and write
+\[
+       \sigma_g W_g=W+\sqrt{\sigma_g^2-1}\,W'.
+\]
+For $g=0$ we have $W_0=W$. For $0<g<g_*$, Lemma~\ref{lem:series}
+gives $\sigma_g^2>1$. In this case the terms of order two and higher
+contribute the independent Gaussian noise in the limiting equation.
+
+\LeanMark{th:joint}{Covered}
+\begin{theorem}\label{th:joint}
+Suppose $g_\alpha\to g\in[0,g_*)$. For $q>3/2$, $r>0$ and any
+countable set $I\subset(0,\infty)$, we have
+\[
+ \left(r_\alpha\xi^{(\alpha)},
+   \left(\frac{u_\alpha(t,\cdot)-1}{a_\alpha}\right)_{t\in I}\right)
+ \law \big(W,(V(t))_{t\in I}\big)
+ \quad\text{in }\ H^{-q}_{\loc}(\R^3)\times
+                \prod_{t\in I}H^{-r}_{\loc}(\R^2),
+\]
+where $V$ solves \eqref{eq:EW} with the above $W_g$.
+For $F\in L^1\cap L^2$ on $(0,\infty)\times\R^2$,
+$t>0$ and bounded integrable Borel $h$, we also have
+\[
+ \left(r_\alpha\xi^{(\alpha)}(F),
+       \frac{\langle h,u_\alpha(t)-1\rangle}{a_\alpha}\right)
+ \law \left(W(F),\,W(B_{t,h})+\sqrt{\sigma_g^2-1}\,W'(B_{t,h})\right).
+\]
+The last convergence holds jointly for finitely many $F$ and $(t,h)$.
+\end{theorem}
+
+For $F=B_{t,h}\ne0$ the two limiting variables have correlation
+$1/\sigma_g$. We prove Theorem~\ref{th:joint} at the end of
+Section~\ref{sec:norm}.
+
+
+To express the threshold in terms of the coupling, put
+$\widehat\beta_\alpha=\beta_\alpha/(2-\alpha)$. By \eqref{eq:scales},
+\[
+ g_\alpha=\alpha(2-\alpha)^{\alpha-2}\widehat\beta_\alpha^\alpha,
+ \qquad \widehat\beta_*=\sqrt{g_*/2}=\sqrt{2\pi e^{-\ga}} .
+\]
+Since $\alpha(2-\alpha)^{\alpha-2}\to2$, the condition
+$\limsup_{\alpha\uparrow2}g_\alpha<g_*$ in Theorem~\ref{th:sharp}
+is equivalent to $\limsup_{\alpha\uparrow2}\widehat\beta_\alpha
+<\widehat\beta_*$. For example, if $\beta_\alpha=\widehat\beta(2-\alpha)$
+with $\widehat\beta>0$ fixed, then
+\[
+       g_\alpha\longrightarrow 2\widehat\beta^2,\qquad
+       a_\alpha\sim\widehat\beta\sqrt{2(2-\alpha)} .
+\]
+For $0<\widehat\beta<\widehat\beta_*$ the coefficient in \eqref{eq:EW}
+is $\sigma_{2\widehat\beta^2}$. For $\widehat\beta\ge\widehat\beta_*$,
+$|Y_\alpha|\to\infty$ in probability for each $h\ge0$ with $\int h>0$.
+
+
+For any $\beta_\alpha>0$, $t>0$, $h\ge0$ with $\int h>0$ and
+$0\le g<g_*$, we have
+\[
+ Y_\alpha\law \sigma_g W(B_{t,h})
+ \quad\Longleftrightarrow\quad
+ \frac{\beta_\alpha}{2-\alpha}\longrightarrow\sqrt{g/2}.
+\]
+See Section~\ref{sec:sharp}.
+
+Sections~\ref{sec:series}--\ref{sec:normal} give the constants in
+\eqref{eq:constants}, the approximation by ordered integrals and the
+Gaussian approximation. We prove the main results in
+Sections~\ref{sec:point}--\ref{sec:sharp}.
+
+\subsection{Previous work and notation}
+
+For subcritical EW limits with spatially mollified Gaussian noise,
+see \cite{CSZ20} and \cite{NN}. The critical 2d stochastic heat flow
+arises as a limit of directed polymers \cite{CSZ23}. Jim\'enez and Mian
+\cite[Theorem~1.1]{JM} proved a stable limit for spatial averages of
+\eqref{eq:pam} over growing boxes at fixed $\alpha$. Here the spatial test is fixed and
+$\alpha\uparrow2$.
+
+For Gaussian approximation of the heat equation on an interval with
+finite-variance L\'evy noise, see \cite[Theorem~2.1 and Remark~2.2]{CD}.
+The term $2-\alpha$ in \eqref{eq:sharpW} also occurs in weak error
+bounds for stochastic differential equations (SDEs)
+\cite[Theorems~2.1 and 2.2]{LFL} and semilinear
+equations \cite{FW}, and in first Wasserstein distance for SDEs with
+dissipative drift and additive rotationally symmetric stable noise
+\cite[Theorem~1.1]{DSX}.
+
+For each finite collection of observation times, take $T$ larger than
+all of them. Let $(\Fil_s)_{s\ge0}$ be the completed right-continuous
+filtration generated by $N$. For predictable $F$, integration against
+$\xi^{(\alpha)}$ means integration of $zF(s,y)$ against $\Nt$, with
+localization when needed.
+
+Write $\lambda=g_\alpha$, $a=a_\alpha$ and
+$K=\alpha\beta_\alpha^\alpha=\lambda\tau^2=\tau a^\alpha$.
+Let $\cN$ be the image of $N$ under $(s,y,z)\mapsto(s,y,\beta_\alpha z)$.
+With $v=\beta_\alpha z$, write $\wtN=\cN-\eta$, where
+\[
+       \eta(\dd s,\dd y,\dd v)=K\dd s\dd y\,v^{-1-\alpha}\dd v .
+\]
+We write $P_0h=h$, $\LL=1+\log(1/\tau)$, $\|\cdot\|_p$ for the
+Lebesgue $L^p$ norm and $\norm{X}p$ for the norm of a random variable.
+Unless otherwise stated, constants may depend on $T$ and on a fixed
+upper bound $\bar g<g_*$ for $\lambda$.
+
+For integrable real $X,Y$ with distribution functions $F_X,F_Y$ and
+$U$ uniform on $(0,1)$, we use the generalized inverses in the identity
+\[
+ \dW(X,Y)=\E|F_X^{-1}(U)-F_Y^{-1}(U)|
+          =\int_\R|F_X(v)-F_Y(v)|\dd v .
+\]
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The transition density}
+
+As in \cite[Section~2]{JM}, we compensate all jumps. For intervals $I$,
+\eqref{eq:Zcut} and \eqref{eq:flow} below are \cite[(2.11) and (2.13)]{JM}
+with $v=\beta_\alpha z$. See also \cite{BCL23}.
+
+For a Borel set $I\subset(0,\infty)$ with $c_I=\int_I K v^{-\alpha}\dd v<\infty$, let $\Z_I(s,y;t,x)$ be the cut-off transition density. With $s_0=s$, $s_{k+1}=t$, $y_0=y$, $y_{k+1}=x$, it is
+\begin{equation}\label{eq:Zcut}
+ e^{-c_I(t-s)}
+ \sum_{k=0}^\infty
+ \sum_{\substack{(s_i,y_i,v_i)\in\cN,\ v_i\in I\\
+                    s<s_1<\cdots<s_k<t}}
+      \left(\prod_{i=1}^k v_i\right)
+      \prod_{i=0}^k \rho_{s_{i+1}-s_i}(y_{i+1}-y_i).
+\end{equation}
+The term $k=0$ of the sum is $\rho_{t-s}(x-y)$. By the factorial moment formula, the $k$th term of the sum has mean
+$\rho_{t-s}(x-y)c_I^k(t-s)^k/k!$, so the sum is finite and $\E\Z_I(s,y;t,x)=\rho_{t-s}(x-y)$. For each deterministic $r\in(s,t)$, almost surely no point of $\cN$ has
+time $r$. Splitting the sum at time $r$ gives
+\begin{equation}\label{eq:flow}
+    \Z_I(s,y;t,x)=\int \Z_I(s,y;r,w)\Z_I(r,w;t,x)\dd w .
+\end{equation}
+Grouping the terms with $k\ge1$ by their last point gives the integral
+equation with uncompensated jumps and semigroup $e^{-c_I u}P_u$.
+Substituting $e^{-c_I u}=1-c_I\int_0^u e^{-c_I w}\dd w$ and using the
+semigroup property gives the compensated mild equation. In the ordered expansion with $\wtN$ the $k$th term has $\mathbb L^1(\Pp)$ norm at most $\rho_{t-s}(x-y)(2c_I(t-s))^k/k!$.
+
+For $1<p\le2$ and a predictable $F$ we have, cf.\ \cite[(A.3)]{JM},
+\begin{equation}\label{eq:type}
+   \E\left|\int F\dd\wtN\right|^p\le 2\E\int |F|^p\dd\eta .
+\end{equation}
+Indeed, the remainder in the first-order Taylor expansion of $|x|^p$ at $x$ with increment $b$ is at most $2^{2-p}|b|^p$. The jump formula and compensation give \eqref{eq:type} for bounded simple integrands on sets of finite intensity, and the general case follows by approximation. The same bound holds in reversed time.
+
+For a transition of length $t$, the quotient of heat kernels
+\begin{equation}\label{eq:bridge}
+ \frac{\rho_s(w-y)\rho_{t-s}(x-w)}{\rho_t(x-y)}
+   =\rho_{s(t-s)/t}\big(w-y-(s/t)(x-y)\big)
+\end{equation}
+has $p$th power integral over $(s,w)\in(0,t)\times\R^2$ at most
+$C_T t^{2-p}/(2-p)$ by \eqref{eq:heatpower}, splitting at $t/2$.
+For a predictable kernel $D$ and $0<t\le T$, put
+\[
+ \|D\|_{p,t}=
+ \sup_{\substack{0\le s<r\le T,\ r-s\le t\\x,y\in\R^2}}
+ \frac{\norm{D(s,y;r,x)}p}{\rho_{r-s}(x-y)} .
+\]
+Let $\mathcal K_L$ denote the stochastic convolution in the mild
+equation restricted to $v\le L$. By \eqref{eq:type} and
+\eqref{eq:bridge}, the $p$th power of its operator norm with respect
+to $\|\cdot\|_{p,t}$ is at most
+\begin{equation}\label{eq:contraction}
+       \frac{C_T K L^{p-\alpha}t^{2-p}}{(p-\alpha)(2-p)},
+                         \qquad \alpha<p<2 ,
+\end{equation}
+cf.\ \cite[Lemma~2.3]{JM}. Write $q_L$ for the $p$th root of
+\eqref{eq:contraction}. For fixed $L,\alpha,p$ with $\alpha<p<2$,
+choose $t$ so that $q_L<1$. The same bound holds for any band in $(0,L]$.
+Since the heat kernel has norm one, iteration gives
+$\|\Z_{[b,L]}\|_{p,t}\le(1-q_L)^{-1}$ for
+$0<b<L$. For $0<b'<b\le l<L$, subtracting the two mild equations gives
+\[
+ (1-q_L)\|\Z_{[b',L]}-\Z_{[b,L]}\|_{p,t}
+ \le q_l\|\Z_{[b',L]}\|_{p,t}\le\frac{q_l}{1-q_L}.
+\]
+Since $q_l\to0$ as $l\downarrow0$, the kernels converge in this norm.
+We extend the convergence to $[0,T]$ by \eqref{eq:flow}, Minkowski's
+inequality and independence on successive intervals.
+
+Let $I\subset J$. Then $\Z_I$ is the conditional expectation of $\Z_J$ given the jumps in $I$. Also $\Z_J\ge e^{-c_{J\setminus I}(t-s)}\Z_I$ by \eqref{eq:Zcut}. Since the means are equal, as in \cite[Lemma~2.1]{JM},
+\begin{equation}\label{eq:compare}
+ \E|\Z_J-\Z_I|\le 2\rho_{t-s}(x-y)(t-s)c_{J\setminus I},
+ \qquad c_{(L,\infty)}=K L^{1-\alpha}/(\alpha-1).
+\end{equation}
+We apply \eqref{eq:compare} at a positive lower cut-off and let the lower cut-off tend to zero and the upper one to infinity. This gives the full kernel $\Z$ in $\mathbb L^1(\Pp)$, and \eqref{eq:flow} and the conditional expectations pass to the limit. As in \cite[(2.10)]{JM},
+\begin{equation}\label{eq:conditional}
+ u_\alpha(t,x)=\int\Z(0,z;t,x)\mu(\dd z),\qquad
+ \E[u_\alpha(t,x)\mid\Fil_s]=P_{t-s}u_\alpha(s)(x).
+\end{equation}
+By Tonelli's theorem the bounds above also hold after integration against $\mu$, with mean $m_t(x)$. At a positive lower cut-off the integrands are predictable, since the times in \eqref{eq:Zcut} are strictly ordered. By Theorems~2.1 and 2.5(ii) in the preprint version of \cite{BCL23}, $u_\alpha$ is the mild solution and $u_\alpha(t,x)>0$ almost surely for each fixed $t>0$ and $x$. On $(0,T]$ the condition there on the initial measure is
+\[
+ \limsup_{R\to\infty}R^{-2}\log\mu([-R,R]^2)<\frac{1}{2T}.
+\]
+This holds since $\mu([-R,R]^2)=4R^2$. The conditions on the jumps follow from $\int_0^1 z^2(1+|\log z|)\nu_\alpha(\dd z)<\infty$ and $\int_1^\infty z\,\nu_\alpha(\dd z)<\infty$. Since we also compensate the jumps $z>1$, the solution in \cite{BCL23} is multiplied by $\exp(-t\beta_\alpha\int_1^\infty z\,\nu_\alpha(\dd z))$. The conditional expectations below can be taken in \eqref{eq:Zcut} before passing to the limit.
+
+For $h\ge0$ with $\int h>0$, the variable $\langle h,u_\alpha(t)\rangle$ has infinite second moment. By the conditional Jensen inequality it suffices to keep the jumps $v\ge1$. The term $k=1$ of \eqref{eq:Zcut} contributes $e^{-tc_{[1,\infty)}}v m_s(y)P_{t-s}h(y)$ per jump. On a compact box of positive volume in $(0,t)\times\R^2$ the coefficient of $v$ has a positive minimum. All terms are nonnegative and $\int_1^\infty v^2 K v^{-1-\alpha}\dd v=\infty$, which proves the claim.
+
+\subsection{Two estimates when the coupling is small}\label{sec:small}
+
+Write $R=\Z(0,y;t,x)/\rho_t(x-y)$, and $R^{\le1}$ for the same ratio with only the jumps $v\le1$. Let $U$ be the solution with only the jumps $v\le1$. Fix $1<q<2$ and take $\alpha>(2+q)/2$. Put $p=2-\tau/2$.
+For $\lambda$ sufficiently small depending on $q,T$, uniformly over
+the endpoints and $0<t\le T$,
+\begin{equation}\label{eq:small}
+ \norm{R^{\le1}-1}p\le C\lambda^{1/p},\qquad
+ \norm{R-R^{\le1}}q\le C_q K^{1/q}.
+\end{equation}
+The first bound follows by iterating \eqref{eq:contraction}. For the second, group the terms of \eqref{eq:Zcut} by their jumps $v>1$,
+as in \cite[(2.21)]{JM}. Between these jumps the kernels with $v\le1$ are independent, and each has $\mathbb L^q(\Pp)$ norm at most twice its mean. By the conditional Minkowski inequality, the norm over $v\le1$ of the terms with at least one jump $v>1$ is at most
+\[
+  2e^{c_{(1,\infty)}t}
+     \left(R^{>1,2}-e^{-2c_{(1,\infty)}t}\right),
+\]
+where $R^{>1,2}$ is the ratio with only the jumps $v>1$, with sizes $2v$ and their own compensation. By \eqref{eq:type} and \eqref{eq:bridge}, the $q$th power of the contraction norm for $R^{>1,2}$ is at most $C_q K/(\alpha-q)$. Hence $\norm{R^{>1,2}-1}q\le C_qK^{1/q}$. The terms without jumps $v>1$ give $e^{-c_{(1,\infty)}t}R^{\le1}$, which proves \eqref{eq:small}. The same bounds hold for $u_\alpha/m_t$ and $U/m_t$ by averaging with weights $\rho_t(x-y)\mu(\dd y)/m_t(x)$.
+
+We also need \cite[Lemmas~A.1 and A.2]{JM} for Hilbert-valued integrands.
+For a predictable integrand $F$ with values in a real separable Hilbert space $\cH$, set
+\[
+       J(F)=\E\int\|F(s,y)\|_{\cH}^{\alpha}\dd s\dd y .
+\]
+Assume $J(F)<\infty$. For fixed $1\le q<2$, $\alpha$ sufficiently
+close to two and any $0<L\le\infty$,
+\begin{equation}\label{eq:amp}
+ \left(\E\left\|\int_{v\le L} v F(s,y)\dd\wtN\right\|_{\cH}^q\right)^{1/q}
+           \le C_q a J(F)^{1/\alpha}.
+\end{equation}
+Split at $v\|F\|_{\cH}=b$. The part with $v\|F\|_{\cH}\le b$ has second moment at most $K b^{2-\alpha}J(F)/\tau$, and the other part has first absolute moment at most $2K b^{1-\alpha}J(F)/(\alpha-1)$. Hence the probability that the norm of the integral exceeds $b$ is at most $\min(1,C a^\alpha b^{-\alpha} J(F))$, and integration in $b$ gives \eqref{eq:amp}. By \eqref{eq:bridge}, \eqref{eq:small} and \eqref{eq:amp} for the equation with $v\le1$,
+\begin{equation}\label{eq:smallratio}
+    \norm{R-1}q\le C_q\lambda^{1/\alpha}\quad(\lambda\to0).
+\end{equation}
+Indeed the integral of the $\alpha$th power of \eqref{eq:bridge} is $O(1/\tau)$ and $K^{1/q}=O(\lambda^{1/\alpha})$.
+
+Let $D=\R_+\times\R^2$. We write $\xi^{(\alpha)}(F)$ and $W(F)$ for the integrals of a deterministic function $F$ with respect to the two noises. For real $F\in L^\alpha(D)$, with the continuous logarithm that vanishes at $\theta=0$,
+\begin{equation}\label{eq:noise-exponent}
+ \log\E e^{i\theta\xi^{(\alpha)}(F)}
+       =\int_D\chi_\alpha(\theta F(s,y))\dd s\dd y,\qquad
+ \chi_\alpha(v)=\alpha\Gamma(-\alpha)(-iv)^\alpha .
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:normalized-exponent}
+\LeanMarkDisplay{eq:normalized-exponent}{Covered}
+ \chi_\alpha(r_\alpha v)
+  =\tau\int_0^\infty(e^{ivz}-1-ivz)z^{-1-\alpha}\dd z
+  =\frac{\Gamma(3-\alpha)}{\alpha(\alpha-1)}(-iv)^\alpha
+     \longrightarrow -v^2/2 .
+\end{equation}
+
+\LeanMark{prop:noise-limit}{Covered}
+\begin{proposition}[Gaussian limit of the noise]\label{prop:noise-limit}
+The convergence in \eqref{eq:noise-limit} holds for every $q>3/2$. Moreover, for a real separable Hilbert space $\cH$ and $F\in L^1(D;\cH)\cap L^2(D;\cH)$,
+\begin{equation}\label{eq:gauss1}
+  a^{-1}\int vF\dd\wtN=r_\alpha\xi^{(\alpha)}(F)
+       \ \law\ W(F)\qquad\text{in }\cH\quad\text{as }\alpha\uparrow2 .
+\end{equation}
+This convergence holds jointly for finitely many such functions.
+\end{proposition}
+
+\begin{proof}
+Since $v=\beta_\alpha z$ and $a=\beta_\alpha/r_\alpha$, we have $v/a=r_\alpha z$. For real $F_1,\ldots,F_m\in L^1(D)\cap L^2(D)$, put $f=\sum_{j=1}^m\theta_jF_j$ with $\theta_j\in\R$. By \eqref{eq:normalized-exponent}, $|\chi_\alpha(r_\alpha f)|\le C(|f|+|f|^2)$ for $\alpha$ close to two. Dominated convergence in \eqref{eq:noise-exponent} gives
+\[
+ \log\E\exp\left(i\sum_{j=1}^m\theta_jr_\alpha\xi^{(\alpha)}(F_j)\right)
+       \longrightarrow -\tfrac12\|f\|_2^2 .
+\]
+This proves the joint convergence in \eqref{eq:gauss1} for real functions, and hence for $\cH$-valued simple functions. For general $F$, take simple functions $F_n\to F$ in $L^1\cap L^2$. By interpolation, $F_n\to F$ in $L^\alpha$ uniformly for $\alpha$ near two. We bound the difference on the left of \eqref{eq:gauss1} by \eqref{eq:amp} and the difference on the right by the Gaussian isometry. Finite direct sums give joint convergence.
+
+To prove \eqref{eq:noise-limit}, fix $q>3/2$ and $\varphi\in C_c^\infty(\R^3)$. Take $\cH=H^{-q}(\R^3)$ and $F(s,y)=\varphi(s,y)\delta_{(s,y)}$ on $D$. Translations are continuous in $\cH$ and
+\[
+ \|\delta_{(s,y)}\|_{H^{-q}(\R^3)}^2
+       =(2\pi)^{-3}\int_{\R^3}(1+|\zeta|^2)^{-q}\dd\zeta<\infty .
+\]
+Thus $F\in L^1(D;\cH)\cap L^2(D;\cH)$. For $\psi\in C_c^\infty(\R^3)$ we have $\langle\psi,F(s,y)\rangle=\varphi(s,y)\psi(s,y)$. Hence \eqref{eq:gauss1} gives
+\begin{equation}\label{eq:noise-distributions}
+ \varphi r_\alpha\xi^{(\alpha)}\ \law\ \varphi W
+             \qquad\text{in }H^{-q}(\R^3).
+\end{equation}
+Choose $\varphi_n\in C_c^\infty(\R^3)$ equal to one on an increasing sequence of compact sets that exhausts $\R^3$, with $\varphi_{n+1}=1$ on $\supp\varphi_n$. The sequences $(\varphi_nv)_n$ form the closed subspace $\{v_n=\varphi_n v_{n+1}\}$ of the countable product. Tightness in each coordinate gives tightness in this product, and the joint convergence in \eqref{eq:noise-distributions} for finitely many $\varphi_n$ gives \eqref{eq:noise-limit}.
+\end{proof}
+
+
+\section{Two power series}\label{sec:series}
+
+Consider $k$ jumps of sizes $v_i$ with time differences $\Delta_i$. The heat kernels between them are bounded by $(2\pi\Delta_i)^{-1}$. For $v_i=M e^{-y_i/\tau}$ and $\Delta_i=e^{-x_i/\tau}$,
+\[
+    \frac{\prod_{i=1}^k v_i}{\prod_{i=1}^{k-1}\Delta_i}
+       =M^k\exp\left\{-\frac{\sum_i y_i-\sum_i x_i}{\tau}\right\}.
+\]
+For fixed $M,x_i,y_i$ the quotient grows exponentially as $\tau\downarrow0$
+if and only if $\sum_i x_i>\sum_i y_i$. When a jump is removed, the two time differences next to it add up. On the logarithmic scale their sum corresponds to the smaller $x_i$. This leads to the inequalities in \eqref{eq:cost}.
+
+\subsection{The inequalities for a subset}
+
+Consider $k\ge1$ ordered vertices with weights $y_1,\ldots,y_k\ge0$ and gaps $x_1,\ldots,x_{k-1}\ge0$ between them. For $I=\{i_1<\dots<i_j\}$ let
+\begin{equation}\label{eq:cost}
+ \mathfrak s(I)=\sum_{i\in I}y_i-
+     \sum_{l=1}^{j-1}\min_{i_l\le i<i_{l+1}} x_i ,\qquad \mathfrak s(\varnothing)=0 .
+\end{equation}
+We say that $(x,y)$ is admissible if $\mathfrak s(I)\ge0$ for every $I$. Let $d_k$ be the integral of $\exp(-\sum_i y_i)$ over the admissible $(x,y)$ with respect to Lebesgue measure on $\R^{2k-1}$. For $\widetilde d_k$ we add a fixed vertex of weight zero at the left end, integrate also over the extra gap, and impose the same inequalities with the fixed vertex included. Write
+\[
+        \mathcal C(z)=\sum_{k\ge1}d_k z^k,\qquad
+        \mathcal U(z)=1+\sum_{k\ge1}\widetilde d_k z^k .
+\]
+
+\LeanMark{lem:series}{Covered}
+\begin{lemma}\label{lem:series}
+For $0<z<e^{-\ga}$ and $A=A_{4\pi z}$,
+\begin{equation}\label{eq:series}
+      \mathcal C(z)=A e^A=z\,\frac{\dd A}{\dd z},
+           \qquad \mathcal U(z)=e^A .
+\end{equation}
+On every compact subinterval of $[0,e^{-\ga})$ the series have geometric tails, also with a fixed polynomial factor in $k$.
+\end{lemma}
+
+\begin{proof}
+The inequality on the whole set gives $\sum x_i\le\sum y_i$. Integrating first over the simplex of gaps gives $d_k\le\binom{2k-2}{k-1}$ and $\widetilde d_k\le\binom{2k-1}k$. Thus the series converge near zero.
+
+Let $L(t,u;z)$ be the series $\mathcal C(z)$ with each integral restricted by $x_i\ge t$ and $\min_{I\ne\varnothing} \mathfrak s(I)\ge u$, with $t,u\ge0$. Write $F=-\partial_u L$. Let $b$ be the smallest gap and split the vertices into the two nonempty sets on its left and right. If the minima of $\mathfrak s$ over nonempty subsets of these two sets are $v,w$, the minimum for the whole set is $\min(v,w,v+w-b)$. Hence, for $0\le u\le t$,
+\[
+ -\partial_t L(t,u)=\iint_{\substack{v,w\ge u\\v+w\ge t+u}}
+                                   F(t,v)F(t,w)\dd v\dd w .
+\]
+For $u\ge t$ the right hand side is $L(t,u)^2$. For $u<t$ differentiation of the two straight sides and the diagonal gives
+\begin{equation}\label{eq:minrec}
+ -\partial_t F(t,u)=2L(t,t)F(t,u)
+             +\int_u^t F(t,v)F(t,t+u-v)\dd v .
+\end{equation}
+These identities hold coefficient by coefficient. The term of degree one has density $ze^{-u}$. At each subsequent degree integration in the smallest gap and the two minima gives the preceding formulas with continuous densities, agreeing at $u=t$. The simplex bound with the exponential factor justifies the integrations on unbounded intervals.
+
+For $u\le t$ subtract $u$ from every weight and gap. This decreases every nonempty $\mathfrak s(I)$ by $u$. Thus $L(t,t;z)=\mathcal C(ze^{-t})$ and $F(t,u;z)=F_0(ze^{-t},t-u)$ for a function $F_0$. With $w=ze^{-t}$, $r=t-u$ and $D=w\partial_w$, \eqref{eq:minrec} and differentiation along $u=t$ give
+\begin{align}
+ DF_0&=\partial_r F_0+2\mathcal C F_0+
+                       \int_0^r F_0(w,v)F_0(w,r-v)\dd v,\notag\\
+ D\mathcal C&=\mathcal C^2+F_0(w,0).\label{eq:seriesode}
+\end{align}
+The coefficient of $w^k$ in $F_0$ is bounded by $e^r$ times a polynomial in $r$. Indeed it is the density at minimum zero for gaps at least $r$, multiplied by $e^{kr}$. In a minimizing subset eliminate one weight by equality, with Jacobian one. On
+$(k-1)r+j\le\sum y_i<(k-1)r+j+1$, $j=0,1,\ldots$, the remaining weights sum to at most $(k-1)r+j+1$ and the excesses of the gaps over $r$ sum to at most $j+1$. The volume bound is polynomial in $r+j+1$ and the exponential factor is at most $e^{r-j}$. Sum over $j$ and the finitely many minimizing subsets.
+
+The first coefficient of $F_0$ is $e^r$. At degree $k\ge2$ the first equation determines that coefficient up to a multiple of $e^{kr}$, excluded by the bound just proved. The second equation determines $d_k$. By direct substitution, the unique solution is
+\[
+        DA=Ae^A,\quad A=w+O(w^2),\qquad
+        \mathcal C=Ae^A,\qquad F_0=A e^{2A}\exp(e^A r).
+\]
+Indeed the convolution in \eqref{eq:seriesode} is $r A^2 e^{4A}\exp(e^A r)$. Separation of variables and the expansion of the exponential integral give
+\[
+        \log w=\log A+\sum_{j\ge1}\frac{(-A)^j}{j\,j!}
+                =-\ga-E_1(A).
+\]
+The inverse is analytic at zero after exponentiation, and along the positive real interval $w<e^{-\ga}$ since $\dd\log w/\dd A=e^{-A}/A$. Since the coefficients are nonnegative, the radius of convergence is not smaller than $e^{-\ga}$. Otherwise the Taylor expansion at that radius and monotone convergence of the derivatives from the left would give a convergent series just beyond it.
+
+Finally let $\mathcal U_r$ be the series $\mathcal U$ with all gaps at least $r$. Let $b$ be the smallest gap. Taking subsets that contain only the fixed vertex on the left of this gap, we see that the part on its right must have minimum at least $b$. This condition is also sufficient for every subset with vertices on both sides. Hence
+\[
+ \mathcal U_r=1+\int_r^\infty\mathcal U_b\mathcal C(ze^{-b})\dd b,\qquad
+ \mathcal U_0=\exp\left(\int_0^\infty\mathcal C(ze^{-b})\dd b\right)=e^A .
+\]
+Increasing $z$ slightly within the interval proves the tail estimates.
+\end{proof}
+
+In particular $A_g=g/(4\pi)+O(g^2)$ as $g\downarrow0$. Since $d_1=1$, $d_2=2$ and all coefficients are positive, $\sigma_g^2=\mathcal C(g/(4\pi))/(g/(4\pi))$ is strictly increasing from one to infinity.
+
+\subsection{Two fixed vertices and removal of vertices}
+
+For two fixed endpoints we add a vertex of weight zero at each end. We include both endpoints in every subset, subtract the sum of the merged gap values and add back the smallest one. Then $\mathfrak s(\varnothing)=0$, and this rule is equivalent to splitting at a smallest gap and imposing the rule with one endpoint on both sides. For one fixed endpoint we may include it in every subset, since this can only decrease $\mathfrak s$.
+
+All three rules have the following two properties. If some vertices are removed, the gap between two successive remaining vertices is the minimum of the gaps between them, and the inequalities for subsets of the remaining vertices do not change. Also
+\begin{equation}\label{eq:submod}
+       \mathfrak s(I\cup J)+\mathfrak s(I\cap J)\le \mathfrak s(I)+\mathfrak s(J).
+\end{equation}
+Indeed, for each $b>0$ join vertices separated by gaps of value at least $b$. The number of merged gaps of value at least $b$ is $\sum_D(|I\cap D|-1)_+$ over the resulting consecutive components $D$, counting fixed vertices in $I$. This sum is supermodular since adding a vertex increases it by one precisely when its component is already occupied. Integrating in $b$ gives the subtracted sum in \eqref{eq:cost}. In the two-endpoint case the minimum added back is independent of the subset.
+
+
+\section{A square-integrable approximation}\label{sec:approx}
+
+\subsection{Restrictions on the iterated integrals}
+
+Write $I_k(q)$ for the $k$-fold integral against $\wtN$ over strictly ordered times, in increasing or decreasing order as indicated. Then $\E I_k(q)^2=\int q^2\dd\eta^k$ on that domain, without a factorial, and integrals of different orders are orthogonal. We consider three random variables $X$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item A spatial integral $\langle h,u_\alpha(t)\rangle$ with initial function $\phi$, where $\phi$ and $h$ are bounded and Borel and at least one of them is integrable. We call $\phi$ and $h$ the end functions. In increasing time order the deterministic kernel is
+\begin{equation}\label{eq:free}
+ q_k=(P_{s_1}\phi)(w_1)(P_{t-s_k}h)(w_k)
+         \prod_{i=1}^k v_i\prod_{i=1}^{k-1}
+              \rho_{\Delta_i}(w_{i+1}-w_i),\quad
+                      \Delta_i=s_{i+1}-s_i .
+\end{equation}
+\item A point value $u_\alpha(t,x)$ with bounded Borel initial function. Replace the final factor $P_{t-s_k}h$ by the heat kernel from the last jump to $x$, and include this last gap. We can also reverse time and start at the fixed vertex $x$.
+\item The ratio $R=\Z(0,y;t,x)/\rho_t(x-y)$. Use the product of the $k+1$ heat kernels in \eqref{eq:Zcut}, divided by $\rho_t(x-y)$ and multiplied by $\prod_i v_i$. Both endpoints are fixed.
+\end{enumerate}
+Here $m_t=P_t\phi$, and the time interval may be translated. All three kernels are those of the compensated expansion at a positive lower cut-off.
+
+Choose $M\ge1$. Take a Poisson random measure of intensity $\dd s\dd b$ on $\R\times(0,\infty)$, independent of $\cN$. Its lowest point over a time gap of length $\Delta_i$ has height $E_i/\Delta_i$, with $E_i$ independent exponential variables of mean one. Write $\logp v=\max(0,\log v)$ and put
+\begin{equation}\label{eq:coords}
+            y_i=\tau\log(M/v_i),\qquad
+            x_i=\tau\logp(E_i/\Delta_i).
+\end{equation}
+Let $\chi$ be the probability, over these auxiliary heights, that all $v_i\le M$ and $(x,y)$ is admissible. The height of a merged gap is the minimum of the original heights, so the same auxiliary measure gives the rule for every subset of the jumps. Set
+\begin{equation}\label{eq:Y}
+               Y=\E X+\sum_{k\ge1}I_k(q_k\chi).
+\end{equation}
+The variable $Y$ depends only on $\cN$.
+
+\LeanMark{lem:approx}{Covered}
+\begin{lemma}\label{lem:approx}
+Suppose $0<\lambda\le\bar g<g_*$. Take $M_0$ sufficiently large depending on $T,\bar g$, and $b_0>0$ such that $\bar g e^{b_0}<g_*$. For $M_0\le M\le e^{b_0/\tau}$ and small $\tau$, \eqref{eq:Y} converges in $\mathbb L^2(\Pp)$. In cases \textup{(a)}, \textup{(b)} and \textup{(c)}, respectively, we have
+\begin{align}
+  \E|X-Y|&\le C\lambda M^{1-\alpha}
+       \begin{cases}\tau^2,&\text{\rm(a)},\\ \tau,&\text{\rm(b), (c)},\end{cases}
+                 \label{eq:L1signed}\\
+ \Var Y&\le C\lambda
+       \begin{cases}\tau,&\text{\rm(a)},\\1,&\text{\rm(b), (c)}.\end{cases}
+                 \label{eq:L2signed}
+\end{align}
+The constants and the upper bound on $\tau$ may depend on
+$b_0$ and on the gap $g_*-\bar g e^{b_0}$. In \textup{(a)} and
+\textup{(b)} the constants may also depend on the indicated norms
+of the end functions. For fixed $M=M_0$, in case \textup{(b)} with $\phi=1$ and in case \textup{(c)},
+\begin{equation}\label{eq:squarepoint}
+           \E Y^2\le e^{A_\lambda}+O(\lambda\tau),\qquad
+           \E Y^2\le e^{2A_\lambda}+O(\lambda\tau),
+\end{equation}
+respectively. For case \textup{(b)} the squared norms of the terms having a jump before $t-r$ sum to at most $C\lambda\tau(1+|\log r|)$ for $0<r<t$.
+\end{lemma}
+
+\begin{proof}[Proof of the square bounds]
+Use $\chi^2\le\chi$ and the identity
+\[
+                  \rho_\Delta^2=(4\pi\Delta)^{-1}\rho_{\Delta/2}.
+\]
+In \textup{(a)} we bound one end function by its supremum, integrate the square of the other one in space, and keep one free time. In \textup{(b)} we integrate from the free end. The measure of each squared size is
+\[
+         v^2 K v^{-1-\alpha}|\dd v|
+          =\lambda\tau M^\tau e^{-y}\dd y .
+\]
+After averaging in $E_i$, the image of $\dd\Delta/\Delta$ on $(0,T)$ under \eqref{eq:coords} is bounded by
+$\dd x/\tau+c_T\delta_0(\dd x)$, where $c_T=\int_0^T(1-e^{-s})\dd s/s$. For $x>0$ this follows by changing variables at fixed $E_i$. At a gap of height zero the inequalities split exactly. With $z=\lambda M^\tau/(4\pi)$ the total factors after integration of the sizes and gaps are therefore bounded by
+\begin{equation}\label{eq:seriesbound}
+  \frac{4\pi\tau\mathcal C(z)}{1-c_T\tau\mathcal C(z)}
+       \quad\text{in \textup{(a)}},\qquad
+  \frac{\mathcal U(z)}{1-c_T\tau\mathcal C(z)}
+       \quad\text{in \textup{(b)} including order zero}.
+\end{equation}
+Each additional group after a zero gap contributes
+$c_T\tau\mathcal C(z)$. The bounds continue to hold, up to constants, with a fixed power of $k$ in the sums, by increasing $z$ by a fixed factor close to one.
+
+In \textup{(c)} the spatial integral of the squared normalized heat kernels is
+$t/((4\pi)^k\prod_{i=0}^k\Delta_i)$. The probability that the lowest auxiliary point occurs in gap $j$ is $\Delta_j/t$. Given this gap and the minimum height, the other minima are that height plus independent exponential minima with their original rates. Dropping the common height increases the probability of admissibility for the two parts obtained by splitting at $j$. The factor $\Delta_j/t$ cancels the extra denominator. We may integrate in the other $k$ gaps with Jacobian one, drop their total-length constraint and sum over $j$. This gives the square of the second expression in \eqref{eq:seriesbound}. Lemma~\ref{lem:series} now gives \eqref{eq:L2signed} and \eqref{eq:squarepoint}. In \textup{(b)}, if the span from the fixed vertex is at least $r$, some gap is at least $r/k$. Drop the inequalities crossing it and bound its time integral by $\log(Tk/r)$. The remaining two groups have one fixed vertex and no fixed vertex, respectively, and the latter is nonempty. Summing by \eqref{eq:seriesbound} proves the last estimate.
+\end{proof}
+
+\subsection{The mean error and the moments of the transition density}
+
+We first take $l\le v\le M$ with $l>0$ and nonnegative end functions, and write $X_l,Y_l$ for the corresponding variables. For an ordered set $U=(a_1,\ldots,a_k)$ of additional jumps $a_i=(s_i,w_i,v_i)$, let $X_U$ be the product of the cut-off transition densities between these vertices and the endpoints, with the same terminal integrations or normalization as in $X_l$. The sizes $v_i$ are not included in $X_U$, and $X_\varnothing=X_l$. Let $p_U$ be the corresponding product of heat kernels. By independence of the successive time intervals, $\E X_U=p_U$ and
+\begin{equation}\label{eq:insert}
+     X_l(\cN+U)=\sum_{J\subseteq U} X_J\prod_{i\in J} v_i .
+\end{equation}
+
+At fixed auxiliary heights put $\mathfrak b(J)=\one_{\{J\text{ admissible}\}}$ with $\mathfrak b(\varnothing)=1$, and put
+\[
+ d(U)=\sum_{J\subseteq U}(-1)^{|U|-|J|}\mathfrak b(J).
+\]
+For a bounded functional $F$ of $\cN$, let $D_a F=F(\cN+\delta_a)-F(\cN)$ and write $D_U$ for the product of these difference operators. Then
+\begin{equation}\label{eq:duality}
+ \E[(Y_l-X_l)F]
+   =\sum_{k\ge1}\int_{s_1<\dots<s_k}
+       \E_{\rm aux}d(U)\,\E[X_U D_U F]\prod_{i=1}^k v_i\dd\eta(a_i).
+\end{equation}
+All sizes in \eqref{eq:duality} are in $[l,M]$. To prove \eqref{eq:duality} we use, for a finite set $S$ of jumps,
+\[
+  \sum_{A\subseteq S}\mathfrak b(A)D_A
+      =\sum_{U\subseteq S}d(U)D_U\prod_{i\in S\setminus U}(1+D_{a_i}).
+\]
+The coefficient of $D_A$ on the right is $\sum_{U\subseteq A}d(U)=\mathfrak b(A)$. Integrate this identity against the ordered heat products of \eqref{eq:Zcut}, including the exponential and the sizes. On the left, summing over the jumps not in $A$ cancels the exponential, by the semigroup property. The multivariate Mecke formula \cite[Theorem~4.4]{LP} identifies $\int q_k\chi\,\E[D_A F]\dd\eta^k$ on ordered times with $\E[I_k(q_k\chi)F]$ by expanding $D_A$. On the right, $1+D_a$ inserts the point $a$, and summing over the points inserted in the gaps of $U$ gives $X_U$ by the same formula. The empty $U$ gives $\E[X_l F]$. For $\|F\|_\infty\le1$ the right side of the identity for $S$ is
+bounded in absolute value by $\sum_{U\subseteq S}4^{|U|}=5^{|S|}$,
+since $1+D_a$ is a translation. The exponential series at $l>0$
+therefore gives absolute integrability.
+
+If $U\ne\varnothing$ and $d(U)\ne0$, each of its vertices belongs to a minimal subset violating an inequality. Otherwise adding or removing that vertex does not change $\mathfrak b$, and the terms of $d(U)$ cancel in pairs. Starting from any $J\subseteq U$, add these minimal violating sets one by one until the union is $U$. At each strict enlargement the intersection is a proper subset of a minimal violating set and has nonnegative $\mathfrak s$. By \eqref{eq:submod},
+\begin{equation}\label{eq:minbad}
+             \mathfrak s(U)<0,\qquad \mathfrak s(U)\le \mathfrak s(J)\quad(J\subseteq U).
+\end{equation}
+
+\LeanMark{lem:bad}{Covered}
+\begin{lemma}\label{lem:bad}
+Let $k\ge1$ and $0<s_1<\cdots<s_k<t$. In the two-endpoint case
+fix $0\le q<1$ and take $\alpha>1+q$ sufficiently close to two. For a subset $J$ of $m$ vertices, let $\Delta_i^J$ be the $m+1$ time gaps including both endpoints. Then the integral
+\[
+ \int_{s_1<\cdots<s_k}
+  \E_{\rm aux}\!\left[
+   \one_{\{d(U)\ne0\}}
+   \left(\frac{t\prod_{i\in J}v_i}{\prod_{i=0}^m\Delta_i^J}\right)^q
+           \right]\prod_{i=1}^k K v_i^{-\alpha}\dd v_i\dd s_i
+\]
+over $v_i\le M$ is bounded by
+\begin{equation}\label{eq:bad}
+       \frac{\tau}{\alpha-1-q}
+        \big(C_{q,T}\lambda M^{1+q-\alpha}\big)^k .
+\end{equation}
+For $q=0$ the same bound holds with one fixed endpoint. Without a fixed endpoint there is an additional factor $T\tau$.
+\end{lemma}
+
+\begin{proof}
+For a merged gap of height $x^J$ choose an original gap $i$ realizing the minimum. Its length is at least $E_i e^{-x^J/\tau}$, also when $x^J=0$. Since
+$t/\prod\Delta_i^J$ is the sum of the products of all reciprocal lengths except one, the factor raised to the power $q$ in the integral is bounded by
+\[
+ (k+1)^q M^{qk}\exp(-q \mathfrak s(U)/\tau)
+                  \prod_{i=0}^k(1+E_i^{-q}).
+\]
+Indeed the maximal sum of the remaining heights omits a smallest height, different merged gaps use distinct $E_i$, and \eqref{eq:minbad} applies.
+
+Omit a gap realizing the smallest auxiliary height, summing over at most $k+1$ choices. The other $k$ lengths are coordinates for the ordered times with Jacobian one. For one fixed endpoint keep all $k$ gaps. For a free spatial integral keep $k-1$ gaps and bound the integral over the first time by $T$. Denote the number of retained gaps by $j$. In each case write $Y'=\sum_i y_i$ and $X'$ for the sum of the retained heights, so $\mathfrak s(U)=Y'-X'$. The size measure is
+\[
+ K v^{-\alpha}|\dd v|
+       =\lambda\tau M^{1-\alpha}e^{-y+y/\tau}\dd y.
+\]
+For fixed $E_i$ the length measure on $x_i>0$ is $(E_i/\tau)e^{-x_i/\tau}\dd x_i$ and the mass at zero is at most $T$. Drop the restrictions on the lengths other than $Y'<X'$. After extracting $\tau^{-1}$ per retained gap, the remaining exponential is
+\[
+             \exp\{-Y'+(1-q)(Y'-X')/\tau\}.
+\]
+The independent exponential variables contribute at most $C_{q,T}^{k+1}$ since $\E[(1+E_i)(1+E_i^{-q})]<\infty$.
+
+For fixed heights and all but the last weight, the integral in the last weight below $Y'=X'$ is at most $\tau/(\alpha-1-q)$ times the integral of $e^{-Y'}$ on the ray $Y'\ge X'$. This follows by integrating an exponential of slope $(\alpha-1-q)/\tau$. If $j'$ heights are positive, the remaining simplex integral is
+$\binom{k+j'-1}{j'}$. Summing over the possible zero heights gives at most another factor $C^k$. Collecting the powers of $\tau$ gives \eqref{eq:bad} and the extra factor $\tau$ if $j=k-1$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:approx}]
+For $|F|\le1$, use $|d(U)|\le2^k$, $|D_U F|\le2^k$ and integrate $p_U$ over the spatial coordinates. The result is $\E X$, for all times. Apply Lemma~\ref{lem:bad} at $q=0$ and sum the geometric bound, taking $M_0$ sufficiently large. Let $l\downarrow0$ in \eqref{eq:duality}, using \eqref{eq:seriesbound} for $Y_l$. The jumps $v>M$ are added by \eqref{eq:compare}. Taking the supremum over $F$ gives \eqref{eq:L1signed}. For real end functions we take positive and negative parts.
+\end{proof}
+
+\LeanMark{prop:p}{Covered}
+\begin{proposition}\label{prop:p}
+Fix $T>0$, $0<\bar g<g_*$, $b_0$ as in Lemma~\ref{lem:approx}
+and $1<p<2$. There are constants $C_p,c_p,\tau_0>0$ such that for
+$0<\tau<\tau_0$, $0<\lambda\le\bar g$, $0<t\le T$ and all $x,y\in\R^2$,
+\begin{equation}\label{eq:uniformp}
+        \norm{R}p\le C_p .
+\end{equation}
+The constants are independent of the choice of probability space
+carrying the prescribed noise at index $\alpha=2-\tau$.
+For $M=e^{b_0/\tau}$ the approximations in Lemma~\ref{lem:approx}
+satisfy $\norm{X-Y}p\le C_p e^{-c_p/\tau}$, where $C_p$ depends on the
+end functions as in that lemma. For nonnegative initial data
+in case \textup{(b)}, the same estimate holds for $(X-Y)/m_t(x)$
+if $m_t(x)>0$ and $\E[(Y/m_t(x))^2]$ is uniformly bounded.
+In this case $C_p$ may also depend on that bound.
+\end{proposition}
+
+\begin{proof}
+Fix $M=e^{b_0/\tau}$. We first consider case \textup{(c)} with sizes in $[l,M]$. Let $B$ be the supremum of $\norm{X_l}p$ over the durations and endpoints. This supremum is finite and varies continuously when all sizes and compensators are multiplied by $\theta\in[0,1]$. Indeed \eqref{eq:contraction} holds with the finite integral $\int_l^M v^p K v^{-1-\alpha}\dd v$. On a short interval its contraction constant is less than $1/2$ uniformly in $\theta$. Subtraction of two such equations gives continuity in the supremum norm, and composition on finitely many intervals preserves continuity.
+
+Put $q=p-1$ and $F=\min(X_l^q,L)$. Monotonicity under insertion, \eqref{eq:insert} and subadditivity give
+\[
+   |D_U F|\le2^k\sum_{J\subseteq U}X_J^q\prod_{i\in J}v_i^q,\qquad
+   \E[X_U X_J^q]\le B^{p(k+1)}p_U p_J^q .
+\]
+The second inequality follows by H\"older and independence within each product. Integrating over the locations not in $J$ and taking the $p$th power of the remaining heat density gives
+\[
+   \int p_U p_J^q\prod_{i=1}^k\dd w_i
+     =p^{-m}(2\pi)^{-qm}\left(t\Big/\prod_{i=0}^m\Delta_i^J\right)^q .
+\]
+Use Lemma~\ref{lem:bad} in \eqref{eq:duality} and $\E|Y_l F|\le C_0 B^q$ since $2q\le p$. Letting $L\uparrow\infty$ gives, whenever the series converges,
+\[
+ B^p\le C_0 B^q+
+       B^p\frac{\tau}{\alpha-p}
+        \sum_{k\ge1}(C_{p,T}\bar g M^{p-\alpha}B^p)^k .
+\]
+This inequality holds throughout the continuous change in $\theta$, since the image sizes have intensity coefficient $\theta^\alpha K$ and lie below $M$. At $B=2C_0+2$ the ratio tends to zero as $\tau\downarrow0$, which makes the inequality impossible. At $\theta=0$, $B=1$. Continuity proves a uniform bound. Let $l\downarrow0$ and use Fatou's lemma. For the jumps $v>M$ we argue as for the second bound in \eqref{eq:small}, with $2C_0+2$ in place of two. The $p$th power of the contraction constant is $O_p(KM^{p-\alpha})$. This proves \eqref{eq:uniformp}.
+
+Integrating the ratios against the normalized heat weights gives the corresponding bounds in cases \textup{(a)} and \textup{(b)}. We interpolate the exponential $\mathbb L^1(\Pp)$ error in \eqref{eq:L1signed} with a uniform bound at any fixed exponent between $p$ and two. The proof of \eqref{eq:L1signed} in case \textup{(b)} uses only $\E X=m_t(x)$, so the bound for $(X-Y)/m_t(x)$ follows in the same way.
+\end{proof}
+
+
+\section{Normal approximation for spatial integrals}\label{sec:normal}
+
+For finitely many spatial integrals as in \textup{(a)} with $0\le r_i<t_i\le T$, let
+\[
+ X=\sum_i c_i\langle h_i,u^{(i)}_\alpha(t_i)\rangle,\qquad
+ B(s,y)=\sum_i c_i\one_{\{r_i<s<t_i\}}P_{s-r_i}\phi_i(y)P_{t_i-s}h_i(y).
+\]
+Here $u^{(i)}_\alpha$ starts at $r_i$ from $\phi_i$ and all the equations use the same noise. The intervals and functions may vary with $\alpha$. The number of terms, the coefficients and the norms of the end functions are bounded. Let $Y$ denote the same sum of the approximations with $M=M_0$.
+
+\LeanMark{lem:normal}{Covered}
+\begin{lemma}\label{lem:normal}
+Fix $D,D_1>0$. Suppose $c\tau^D\le\lambda\le\bar g<g_*$ with $c>0$. There is a centered sum $S$ of finitely many restricted ordered integrals such that
+\begin{align}
+ \E\left|S-\frac{Y-\E Y}{\sqrt{\lambda\tau}}\right|^2
+   +\big|\E S^2-\sigma_\lambda^2\|B\|_2^2\big|
+          &\le C\tau\LL,\label{eq:restricted}\\
+ \E S^4\le C,\qquad
+ \dW(S,\sqrt{\E S^2}\,G)&\le C\tau^{D_1}.\label{eq:restrictedCLT}
+\end{align}
+In particular
+\begin{equation}\label{eq:linearCLT}
+ \dW\left(\frac{X-\E X}a,\sigma_\lambda W(B)\right)
+                 \le C\sqrt{\tau\LL}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may increase $D_1$ to make $D_1\ge1$. Take $n=\lceil n_0\LL\rceil$ and split the time axis into intervals of length $\tau^P$. Put $b=Q\tau\LL$. We choose $n_0,P,Q$ successively large. We keep the orders $k\le n$ in \eqref{eq:free} with all times in a single interval of the division. Put $x_i=-\tau\log\Delta_i$ and $y_i=\tau\log(M_0/v_i)$ and require
+\begin{equation}\label{eq:strict}
+   x_i\ge b,\qquad y_i\ge2b,\qquad
+   (x_i-b,y_i-2b)\ \text{admissible under \eqref{eq:cost}} .
+\end{equation}
+Use the kernel $q_k$ on this domain, without $\chi$, and divide by $\sqrt{\lambda\tau}$ to define $S$. For any nonempty subset of $j$ vertices, \eqref{eq:strict} gives $\mathfrak s(I)\ge(j+1)b$ in \eqref{eq:cost}. The auxiliary heights in \eqref{eq:coords} can exceed the deterministic ones by at most $b/2$ when $E_i\le e^{b/(2\tau)}$. Hence $1-\chi\le n\exp(-e^{b/(2\tau)})$ on the domain \eqref{eq:strict}.
+
+\smallskip
+\noindent\emph{The change in the second moments.}
+Before the integration in the free time and the end functions, the total mass of the size and gap measures in the square estimate, divided by $\lambda\tau$, is bounded by
+\[
+ \frac{4\pi}{\lambda}
+       \frac{\mathcal C(z)}{1-c_T\tau\mathcal C(z)},\qquad
+             z=\frac{\lambda M_0^\tau}{4\pi}.
+\]
+For the restricted measures with \eqref{eq:strict}, before time boundaries, the corresponding integral is exactly
+\[
+            \frac{4\pi}{\lambda}\sum_{k\le n}d_k z^k e^{-2kb}.
+\]
+Indeed the translation in each size variable gives a factor $e^{-2b}$, and the gap measure is $\dd x/\tau$. By Lemma~\ref{lem:series} the difference is $O(\tau\LL)$ for large enough $n_0$. We integrate the unrestricted gaps up to a fixed time larger than $T+1$, so that all the gaps in \eqref{eq:strict} occur in the upper bound. The span is at most $w_0=n\tau^Q$. For each set of gaps the free times lost at all interval boundaries have measure at most $C(1+\tau^{-P})w_0$. Together with the bound on $1-\chi$ this proves the first comparison in \eqref{eq:restricted}, by isometry. Indeed the integral of $\chi^2$ outside the domain \eqref{eq:strict} is at most the upper bound for the total integral of $\chi$ minus the integral of $\chi$ on \eqref{eq:strict}. The end functions can then be bounded as in \eqref{eq:seriesbound}.
+
+In the variance of $S$ we replace $P_{s_1-r}\phi$ by its
+value at the last vertex. Consider one spatial integral on $(r,t)$.
+Write $s$ for the last time and $w$ for the span. Put
+\[
+ f_s=\one_{\{s>r\}}P_{s-r}\phi,\qquad
+ H_s=\one_{\{s<t\}}P_{t-s}|h|,\qquad \mathcal E(s)=\int_{\R^2}H_s f_s^2 .
+\]
+We extend each heat evolution by zero outside its indicated range.
+Since both ends are bounded and one is integrable, $\mathcal E$ vanishes
+outside $(r,t)$ and is bounded by $\|h\|_1\|\phi\|_\infty^2$ if
+$h\in L^1$, or by $\|h\|_\infty\|\phi\|_\infty\|\phi\|_1$ if $\phi\in L^1$. For $w>0$ the normalized
+squared heat kernels give the displacement density $\rho_{w/2}$.
+For $r+w<s<t$ the squared error at time $s$ is bounded by
+\[
+ \iint H_s(x)^2\rho_{w/2}(x-y)|f_{s-w}(y)-f_s(x)|^2\dd y\dd x
+ \le 2\|h\|_\infty\big(\mathcal E(s-w)-\mathcal E(s)\big).
+\]
+Indeed, use $H_s^2\le\|h\|_\infty H_s$ and $\rho_{w/2}\le2\rho_w$,
+then expand the square and use $P_w f_{s-w}=f_s$ and $P_w H_s=H_{s-w}$.
+The integral of $\mathcal E(s-w)-\mathcal E(s)$ over $(r+w,t)$ is at most
+$w\sup\mathcal E$. On $(r,r+w]\cap(r,t)$ we have $f_{s-w}=0$, and the
+left side is at most $\|h\|_\infty \mathcal E(s)$. Thus the integrated
+squared error is $O(w)$, also when $w\ge t-r$. For $w=0$ it is zero.
+
+The triangle inequality in $L^2$ gives the same order for the
+squared error of the finite sum. Since $w\le w_0$ and the total
+normalized mass is bounded, the $L^2$ distance between the two
+kernels is at most $C\sqrt{w_0}$. Their norms are bounded, so the
+variance changes by at most $C\sqrt{w_0}$. Adding the boundary times gives
+$\|B\|_2^2$, including the cross terms. The second comparison
+in \eqref{eq:restricted} follows from \eqref{eq:series} and
+$4\pi\mathcal C(\lambda/(4\pi))/\lambda=\sigma_\lambda^2$.
+
+\smallskip
+\noindent\emph{An estimate with fixed jumps.}
+Let $F_k$ be one of the normalized restricted kernels in a time interval $J$ of the division. Its squared norm $v_J$ is at most $C|J|$ by the free time estimate. For any nonempty set $I$ of fixed vertices,
+\begin{equation}\label{eq:fixed}
+      \int |F_k|^2\prod_{i\notin I}\dd\eta_i
+         \le R_k:=(\lambda\tau)^{-1}C_1^k e^{-b/\tau}.
+\end{equation}
+Indeed remove a largest gap between each consecutive pair of fixed vertices, bounding its squared heat kernel by $(2\pi\Delta)^{-2}$. There are at most $2^k$ choices of removed gaps. Each remaining chain contains one fixed vertex. Integrating in space from its ends gives $(4\pi\Delta)^{-1}$ per remaining gap. The free times can be replaced by these gaps with Jacobian one. The fixed sizes and removed heat factors together contribute at most $C^k e^{-2\mathfrak s(I)/\tau}$ after squaring. By the inequality on the full set,
+\[
+            \sum_{\rm remaining}x_i
+                    \le \mathfrak s(I)+\sum_{i\notin I}y_i .
+\]
+Multiply the bound by $\exp((\mathfrak s(I)+\sum_{i\notin I}y_i-\sum_{\rm remaining}x_i)/2)\ge1$ and use $e^{-2\mathfrak s(I)/\tau+\mathfrak s(I)/2}\le e^{-b/\tau}$. The remaining integrals are bounded by $2$ per variable after extracting the constant $\lambda M_0^\tau/(4\pi)$ per free size and gap. This proves \eqref{eq:fixed} with $C_1$ independent of $n_0,P,Q$.
+
+\smallskip
+\noindent\emph{Fourth moments and normal approximation.}
+For an individual ordered integral we have
+\begin{equation}\label{eq:four}
+       \E I_k(F_k)^4\le C_2^k(v_J^2+v_J R_k).
+\end{equation}
+In the product of four copies every distinct variable must appear at least twice and at most once per copy. For simple kernels on disjoint time cells this follows by expanding the centered Poisson moments into partitions without singletons. Strict ordering determines each identification once we list, in time order, the subsets of the four copies using each variable. There are at most $\sum_{j\le4k}15^j$ such lists.
+
+Take absolute values in one such integral, dropping extra time-order restrictions between copies. Group the first two copies and the last two. Integrate the variables private to each pair and apply Cauchy--Schwarz in the variables shared by the pairs. In one pair let $u$ be its private variables, $w$ the shared variables present in both copies, and $x,y$ those present in just one of the copies. Its squared factor is at most
+\[
+ \int\left(\int |F_k(u,w,x)F_k(u,w,y)|\dd\eta^u\right)^2
+           \dd\eta^{w,x,y}
+       \le\int A_1(w)A_2(w)\dd\eta^w ,
+\]
+where $A_i$ integrates the square in copy $i$ with $w$ held fixed in its own positions. The bound is $v_J^2$ if $w$ is empty and $R_k v_J$ otherwise. The same argument holds for the other pair. For general kernels, truncate on sets of finite intensity, take conditional averages on finite partitions and retain distinct ordered time cells. Jensen's inequality preserves the bounds on all squared marginals. Approximation in $L^2$ and Fatou's lemma give \eqref{eq:four}.
+
+Let $S_J$ be the sum on $J$. These variables are centered and independent, with $\sum_J \E S_J^2\le C$. By \eqref{eq:four},
+\[
+     \sum_J\E S_J^4\le C_3^n
+       \left(\tau^P+(\lambda\tau)^{-1}e^{-b/\tau}\right).
+\]
+After fixing $n_0$, $C_3^n$ grows at most as a fixed power of $1/\tau$. Choose $P$ and then $Q>P+5$ so the bound is $O(\tau^{6D_1+6})$. Independence gives $\E S^4\le C$.
+
+Replace each $S_J$ by an independent centered normal variable of equal variance. Convolving a $1$-Lipschitz function with a Gaussian density of standard deviation $\delta$ changes it by $O(\delta)$ and bounds its third derivative by $C\delta^{-2}$. By Taylor expansion to order two, the total error is at most
+\[
+ C\delta+C\delta^{-2}
+       \left(\sum_J\E S_J^2\sum_J\E S_J^4\right)^{1/2}.
+\]
+Here the normal third absolute moments are bounded by the same expression by moment comparison. Take $\delta=\tau^{D_1}$ to obtain \eqref{eq:restrictedCLT}. Use \eqref{eq:L1signed}, \eqref{eq:restricted}, the coupling by the same $G$ for the two normal variables and $a/\sqrt{\lambda\tau}=1+O(\tau\LL)$ to obtain \eqref{eq:linearCLT}.
+\end{proof}
+
+
+\section{The solution at a point}\label{sec:point}
+
+
+
+Let $X_1$ be the solution at $(1,0)$ with initial condition one. For $b>0$ put
+$(s,y,v)=(b\widehat s,\sqrt b\,\widehat y,b\widehat v)$.
+In the new coordinates the intensity is multiplied by $b^{2-\alpha}$
+and each factor $v\rho_\Delta$ is unchanged. Thus the rescaled
+parameter is $\lambda b^\tau$. By time reversal in \eqref{eq:Zcut}, the total mass started from one point has the same law as the solution at a point with initial condition one.
+
+\LeanMark{lem:flat}{Covered}
+\begin{lemma}\label{lem:flat}
+Let $c\tau^D\le\lambda\le\bar g<g_*$ for fixed $c,D>0$. Then
+\begin{equation}\label{eq:strongflat}
+ \dW(X_1,H_\lambda)\le C\sqrt{\lambda\tau\LL}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We measure time backwards from $(1,0)$. Put $b_j=e^{-j}$, $J=\lceil5\LL/\tau\rceil$ and consider the disjoint intervals $(b_j/e,b_j]$, $0\le j<J$. Rescale each to $(1/e,1]$ and apply Lemma~\ref{lem:normal} with first end $\rho_{1/e}$ and second end one. The initial heat factor at rescaled time $s$ is $\rho_s$. Write $\lambda_j=\lambda e^{-j\tau}$ and let $T_j$ denote the restricted sum $S$ multiplied by $\sqrt{\lambda_j\tau}$. Use the same restriction parameters for every $j$, with lower exponent $D+6$ and $D_1=2D+20$. The variables $T_j$ are independent since the time intervals are disjoint. The norms of the end functions in the rescaled variables have a common upper bound. Since $\int_{1/e}^1\int \rho_s^2=1/(4\pi)$, their variances $v_j$ satisfy
+\begin{align}
+ v_j&=\tau\mathcal C(\lambda_j/(4\pi))+O(\lambda_j\tau^2\LL)
+            \asymp\lambda_j\tau,\qquad \E T_j^4\le C v_j^2,\notag\\
+ \sum_{j<J}v_j&=A_\lambda+O(\lambda\tau\LL),\qquad
+                      \sum_{j<J} v_j^2\le C\lambda^2\tau .\label{eq:vsum}
+\end{align}
+For the sum use the left Riemann sum for the decreasing function $\mathcal C(\lambda e^{-s}/(4\pi))$, whose integral on $(0,\infty)$ is $A_\lambda$ by \eqref{eq:series}. Its tail beyond $J\tau$ is $O(\lambda e^{-J\tau})$.
+
+Set $P=\prod_{j<J}(1+T_j)$ and let $Y_1$ be \eqref{eq:Y} for $X_1$ with $M=M_0$. Then $\E P^2=e^{A_\lambda}+O(\lambda\tau\LL)$. All subproducts have bounded fourth moments because $\E(1+T_j)^4\le1+C v_j$.
+
+\smallskip
+\noindent\emph{Comparison in mean square.}
+For $I\subset\{0,\ldots,J-1\}$ put $T_I=\prod_{j\in I}T_j$, $v_I=\prod_{j\in I}v_j$. If the indices in $I$ are pairwise at distance at least $m_0=\lceil C_0\LL\rceil$, then
+\begin{equation}\label{eq:mixed}
+              |\E[Y_1 T_I]-v_I|\le C\tau^{D+5}v_I .
+\end{equation}
+For every $I$ the mixed moment is nonnegative. To prove both assertions, concatenate the ordered integrals on the disjoint intervals. By isometry the mixed moment is the integral of the product of two nonnegative deterministic kernels.
+
+In the original variables, a group in interval $j$ has its vertex and internal gap variables increased by $j\tau$ from those of \eqref{eq:strict}. For any $l\ge1$ selected vertices in that interval, the left hand side of \eqref{eq:cost} is at least $j\tau+(l+1)b$ before the auxiliary heights are sampled. The incoming gap, including a possible gap from zero, is at least $b_j/(2e)$ by the separation of the intervals. Its deterministic height is at most $j\tau+\tau\log(2e)$. Each merged incoming height is bounded by the corresponding incoming height before merging. If $E_i\le e^{b/(2\tau)}$ on every gap, the increase in each height is at most $b/2$. These inequalities give the fixed-endpoint restriction for every subset. Hence $1-\chi\le nJ\exp(-e^{b/(2\tau)})$.
+
+The remaining difference is the first heat kernel of each occupied interval after the first. If $(u,y)$ is the preceding last vertex and $(s,x)$ the new first one, the ratio is $\rho_{s-u}(x-y)/\rho_s(x)$ with $u/s\le e^{1-m_0}$. The Gaussian formula gives
+\[
+ \left|\log\frac{\rho_{s-u}(x-y)}{\rho_s(x)}\right|
+    \le C e^{-m_0/2}\left(1+\frac{|x|^2}{s}+\frac{|y|^2}{u}\right).
+\]
+Conditional on the sizes and times, the normalized squared product kernels give independent Gaussian increments of half the elapsed variance within each interval, starting from zero. In particular every $|x|^2/s$ has a common finite exponential moment of some positive order. By Jensen's inequality for the average of at most $2J$ such terms and $|e^v-1|\le |v|e^{|v|}$, the mean absolute error of the product of ratios is $O(J e^{-m_0/2})$. Taking $C_0$ sufficiently large proves \eqref{eq:mixed}.
+
+The products $T_I$ are orthogonal, $\E[PT_I]=v_I$, and the sum of $v_I$ over the sets failing the separation condition is at most
+\[
+          \prod_j(1+v_j)\sum_{i<j,\ j-i<m_0}v_iv_j
+                                \le C\lambda^2\tau\LL .
+\]
+Use \eqref{eq:mixed} on the other sets, nonnegativity on these sets and \eqref{eq:squarepoint} to expand the square. This yields
+\begin{equation}\label{eq:flatL2}
+                   \E|Y_1-P|^2\le C\lambda\tau\LL .
+\end{equation}
+
+\smallskip
+\noindent\emph{The lognormal law.}
+Use independent quantile couplings of $T_j$ with $N_j$ of law $\mathrm{Normal}(0,v_j)$. By \eqref{eq:restrictedCLT} and telescoping the products, the mean absolute difference of $P$ from $\prod_j(1+N_j)$ is at most $C\tau^{D_1}\sum_j\sqrt{\lambda_j\tau}\le C\lambda\tau^3$. The other factors have bounded product second moments. On the same Gaussian space let $v=\sum_j v_j$ and
+$L=\exp(\sum_j N_j-v/2)$. Independence gives
+\[
+ \E\left|\prod_j(1+N_j)-L\right|^2
+    =e^v-\prod_j(1+v_j)=O\left(\sum_j v_j^2\right),
+\]
+since $\E[(1+N_j)e^{N_j-v_j/2}]=1+v_j$.
+Couple $L$ and $H_\lambda$ using the same standard normal. Their
+squared distance in mean is $e^v+e^{A_\lambda}
+-2e^{\sqrt{v A_\lambda}}\le C|v-A_\lambda|$, since the three
+exponents lie in a common bounded interval between $v$ and $A_\lambda$.
+Use \eqref{eq:vsum}, Cauchy--Schwarz and \eqref{eq:flatL2}. The
+remaining error $\E|X_1-Y_1|$ is at most $C\lambda\tau$ by
+\eqref{eq:L1signed}. Summing these bounds proves \eqref{eq:strongflat}.
+\end{proof}
+
+
+\section{Spatial convergence}\label{sec:norm}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+If $g>0$, the Cram\'er--Wold theorem and \eqref{eq:linearCLT}
+give the limits of the integrals against test functions. For a fixed point we
+scale the time interval to one. The parameter becomes $\lambda t^\tau\to g$, and
+Lemma~\ref{lem:flat} gives $u_\alpha(t,x)\law H_g$.
+If $g=0$, \eqref{eq:smallratio} gives $u_\alpha(t,x)\to1$ in probability.
+We first prove the convergence in $H^{-r}_{\loc}$ for $g=0$.
+
+\smallskip
+\noindent\emph{The case $g=0$.}
+Fix $r>0$ and $1<l<2$ such that $2/l-1<r$. The Sobolev inequality
+and duality give $L^l(\R^2)\hookrightarrow H^{-r}(\R^2)$.
+For $\varphi\in C_c^\infty(\R^2)$ put
+\[
+  F(s,y)(x)=\varphi(x)\rho_{t-s}(x-y)
+                                  \one_{\{0<s<t\}} .
+\]
+Then $F\in L^1\cap L^2$ in $(s,y)$ with values in $H^{-r}$. Indeed, for $0<w\le t$ set
+$J_w(y)=\|\varphi(\cdot)\rho_w(\cdot-y)\|_l$. Then
+\[
+ \|J_w\|_2\le\|\varphi\|_2\|\rho_w\|_l\le C w^{-1+1/l},
+ \qquad \|J_w\|_1\le C_t(1+w^{-1+1/l}).
+\]
+The first bound follows by applying Young's inequality to $J_w^l$.
+For the second use Cauchy--Schwarz on a fixed enlargement of the
+support of $\varphi$ and Gaussian decay outside it.
+The square of the first bound is time integrable since $l<2$.
+
+We remove the jumps $v>1$ from the solution. By \eqref{eq:small},
+the expected $H^{-r}$ norm of $\varphi(u_\alpha(t)-U(t))/a$ is at most
+$C K^{1/l}/a=C\tau^{1/l}a^{\alpha/l-1}=o(1)$.
+For $v\le1$ we replace $U(s,y)$ by one. By \eqref{eq:small} with
+$p=2-\tau/2$ and Lyapunov's inequality,
+\[
+ J\big(F(U-1)\big)\le C\lambda^{\alpha/p}
+           \int\|F(s,y)\|_{H^{-r}}^\alpha\dd s\dd y
+       \le C'\lambda^{\alpha/p}.
+\]
+Thus \eqref{eq:amp} bounds the normalized error by $C\lambda^{1/p}$.
+The linear integral over $v>1$ is at most $CK/a$ in expected norm. For
+$\epsilon>0$ let $U_\epsilon$ be the solution with jumps in $(\epsilon,1]$.
+By Fubini's theorem, the Hilbert-valued integral with $U_\epsilon$ is the mild
+equation multiplied by $\varphi$. As $\epsilon\downarrow0$,
+\eqref{eq:contraction} gives $U_\epsilon\to U$
+in the uniform $\mathbb L^p$ norm at fixed $\alpha$, and
+\eqref{eq:amp} controls the change of integrand. For the integral over
+$v\le\epsilon$, split at $v\|FU\|_{H^{-r}}=1$.
+The small part tends to zero in $\mathbb L^2$ and the large part in
+$\mathbb L^1$ by dominated convergence in the two bounds following
+\eqref{eq:amp}, since $J(FU)<\infty$.
+Equation~\eqref{eq:gauss1} now gives
+the convergence of $\varphi(u_\alpha(t)-1)/a$. The same argument for direct
+sums gives joint convergence for finitely many $\varphi$, times and functions
+$B_{t,h}$, with one white noise. We conclude as in the proof of
+Proposition~\ref{prop:noise-limit}.
+
+\smallskip
+\noindent\emph{The case $g>0$.}
+Fix $r,l,\varphi$ as above. Proposition~\ref{prop:p} and Tonelli's
+theorem give $u_\alpha(t)\in L^l_{\loc}$ almost surely for small $\tau$.
+To prove tightness we first estimate the variance.
+For a test function $j$, case \textup{(a)} of \eqref{eq:seriesbound}, keeping the last time free, gives
+\begin{equation}\label{eq:linearvar}
+       \Var Y\le C\lambda\tau\|\phi\|_\infty^2
+                       \int_0^t\|P_v j\|_2^2\dd v .
+\end{equation}
+
+Use the periodic Fourier basis $e_k$ of a square containing the support
+of $\varphi$ in its interior, $k\in\mathbb Z^2$. For distributions supported
+on this compact set, the periodic and Euclidean Sobolev norms are
+equivalent by localization and periodization. Put
+$h_k=\varphi\overline{e_k}$ and $F_\alpha=u_\alpha(t)-1$.
+Take $Z_k=(Y-\E Y)/a$ in case \textup{(a)} of \eqref{eq:Y} with
+$M=M_0$, $\phi=1$, $h=h_k$, using real and imaginary parts.
+Equations~\eqref{eq:L1signed} and \eqref{eq:linearvar} give
+\begin{equation}\label{eq:Fourier}
+ \E|\langle h_k,F_\alpha\rangle/a-Z_k|\le C\tau^{3/2},
+ \qquad \E|Z_k|^2\le C/(1+|k|^2).
+\end{equation}
+Indeed $a\asymp\sqrt\tau$ and Plancherel in \eqref{eq:linearvar}
+gives the weight $C_t/(1+|\zeta|^2)$. Translate by the frequency
+$\zeta_k$ of $e_k$ and use $1+|k|^2\le C(1+|\zeta|^2)
+(1+|\zeta-\zeta_k|^2)$ and $\varphi\in H^1$.
+The same bound for $V(t)$ follows from \eqref{eq:kernel}.
+Up to frequency $N_1=\tau^{-1/8}$ the sum of the first absolute errors in \eqref{eq:Fourier} tends to zero. For $n<|k|\le N_1$ the squared weighted norm of the approximations has expectation bounded by
+$C\sum_{|k|>n}(1+|k|^2)^{-1-r}$, which tends to zero as $n\to\infty$.
+
+
+For higher frequencies take $Y_x$ in case \textup{(b)} with
+$M=e^{b_0/\tau}$. Replacing $u_\alpha(t,x)$ by $Y_x$ changes
+$\varphi(u_\alpha(t)-1)/a$ by $o(1)$ in expected $H^{-r}$ norm,
+by Proposition~\ref{prop:p} and the embedding from $L^l$.
+Choose $B>\max(1,1/(2r))$, $N_2=\tau^{-B}$,
+$R_0=\tau^{2B+2}$. Let $Y'_x$ be the conditional expectation of
+$Y_x$ given the noise within distance $R_0$ of $x$ during the last
+$R_0^4$ units of time. On each compact set of $x$ we take jointly
+measurable versions of both fields. Indeed, the ordered kernels and
+their restrictions to these cylinders are measurable in $x$ and the
+integration variables. Approximation by simple functions and the
+isometry give measurable limits in $L^2(\dd x\otimes\Pp)$ by
+Lemma~\ref{lem:approx}. For almost every $x$, these versions
+agree almost surely with the original random variables. We have
+\[
+ \mathop{\rm ess\,sup}_x\E|Y_x-Y'_x|^2\le C_B\lambda\tau\LL,
+ \qquad \mathop{\rm ess\,sup}_x\Var Y'_x\le C\lambda .
+\]
+The conditional expectation keeps exactly the ordered kernels supported on this set.
+The restriction in time changes $Y_x$ in mean square by at most $C_B\lambda\tau\LL$ by
+Lemma~\ref{lem:approx}. For the remaining terms the squared heat
+kernels, after normalization, give Brownian increments of half the
+time variances. The probability of leaving the ball is bounded by
+$C\exp(-c/R_0^2)$ by the one-dimensional reflection principle
+on each coordinate. Since $\chi$ depends only on times and sizes,
+this factor multiplies the bound for the sum of the squared norms.
+
+By Parseval, the expected squared $H^{-r}$ norm above $N_1$ of
+$\varphi(Y-Y')/a$ is at most $C\LL N_1^{-2r}$. Above $N_2$ the
+corresponding bound for $\varphi(Y'-1)/a$ is $C\tau^{-1}N_2^{-2r}$.
+For almost every pair with $|x-y|>2R_0$, the variables $Y'_x,Y'_y$
+are independent because the two cylinders are disjoint.
+Integrating their covariance over the remaining pairs bounds the sum
+of the normalized coefficient variances up to $N_2$ by
+$C\tau^{-1}N_2^2 R_0^2$. All three bounds tend to zero.
+Let $\Pi_n$ be the projection onto the frequencies $|k|\le n$.
+Combining these bounds with \eqref{eq:Fourier} gives, for every
+$\eta>0$,
+\[
+ \lim_{n\to\infty}\limsup_{\alpha\uparrow2}
+ \Pp\left(\left\|(I-\Pi_n)\frac{\varphi F_\alpha}{a}
+             \right\|_{H^{-r}}>\eta\right)=0 .
+\]
+Here the norm is the periodic Sobolev norm on the square.
+For fixed $n$ the projected fields converge in law by the convergence
+against the finitely many tests $h_k$, $|k|\le n$. The tail estimate
+therefore gives tightness in $H^{-r}$ after localization.
+Choose $\varphi_j\in C_c^\infty(\R^2)$ equal to one on the ball of
+radius $j$, with $\varphi_{j+1}=1$ on $\supp\varphi_j$.
+As in the proof of Proposition~\ref{prop:noise-limit}, tightness for
+each $\varphi_j$ gives tightness in $H^{-r}_{\loc}(\R^2)$, jointly
+for finitely many times. The limits against smooth tests determine
+the joint law.
+
+Finally take $0\ne\chi\in C_c^\infty(\R^2)$, a real trigonometric
+orthonormal basis on a square containing its support, and
+$Z_j=\langle\chi e_j,V(t)\rangle$. Parseval and Tonelli give
+\[
+ \sum_j\E Z_j^2=\sigma_g^2\|\chi\|_2^2\int_0^t\frac{\dd v}{4\pi v}
+ =\infty .
+\]
+If $\Sigma_n$ is the covariance matrix of the first $n$ coefficients, then
+\[
+       \E e^{-\sum_{j=1}^n Z_j^2}
+          =\det(I+2\Sigma_n)^{-1/2}
+          \le(1+2\operatorname{tr}\Sigma_n)^{-1/2}\longrightarrow0 .
+\]
+Thus $\sum_j Z_j^2=\infty$ almost surely, so $V(t)\notin L^2_{\loc}$ almost surely.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+Fix finitely many $(t_i,h_i)$ and put
+\[
+ B=\sum_i c_i B_{t_i,h_i},\qquad
+ Y_\alpha=\sum_i c_i\frac{\langle h_i,u_\alpha(t_i)-1\rangle}{a},
+ \qquad J_\alpha(F)=r_\alpha\xi^{(\alpha)}(F).
+\]
+We compute the limit of $Y_\alpha+J_\alpha(F)$. By linearity, $F$
+may itself be a linear combination of such functions. If $g=0$, the
+first part of the proof of Theorem~\ref{th:main}
+gives $Y_\alpha-J_\alpha(B)\to0$ in probability. For bounded
+integrable $h_i$ that argument uses only
+$\|P_s h_i\|_p\le\|h_i\|_p$ for $p=1,\alpha$.
+Apply \eqref{eq:gauss1} to $B+F$.
+
+Suppose $0<g<g_*$. First take $F$ bounded with bounded support and
+choose $T$ larger than all $t_i$ and the time support of
+$F$. Use the sum $S=\sum_J S_J$ constructed in Lemma~\ref{lem:normal}
+with $\phi_i=1$ and $r_i=0$. By \eqref{eq:L1signed},
+\eqref{eq:restricted} and $a/\sqrt{\lambda\tau}\to1$,
+$Y_\alpha-S\to0$ in probability and
+$\E S^2\to\sigma_g^2\|B\|_2^2$. Write $w=r_\alpha z=v/a$.
+The image of $N$ has intensity $\dd s\dd y\,\tau w^{-1-\alpha}\dd w$.
+For the order-one term of $S$ there is no time gap in
+\eqref{eq:strict}. The only restriction is
+\[
+             w\le d_\tau=M_0 e^{-2b/\tau}/a.
+\]
+Since $b=Q\tau\LL$ and $a\sim\sqrt{g\tau}$, we have $d_\tau\to0$
+and $d_\tau^\tau\to1$.
+
+Let $J_\alpha^d(F)$ denote the compensated integral defining
+$J_\alpha(F)$ restricted to $w\le d_\tau$. The part with
+$d_\tau<w\le1$ has variance $(1-d_\tau^\tau)\|F\|_2^2$. The part
+with $w>1$ has first absolute moment at most
+$2\tau\|F\|_1/(\alpha-1)$. Both tend to zero. By orthogonality of
+ordered integrals of different orders, only the first term of $S$
+contributes to the cross moment. Its kernel is $awB/\sqrt{\lambda\tau}$
+for $w\le d_\tau$. Hence
+\[
+ \E\big[J_\alpha^d(F)^2\big]=d_\tau^\tau\|F\|_2^2,\qquad
+ \E\big[S J_\alpha^d(F)\big]
+     =\frac{a\,d_\tau^\tau}{\sqrt{\lambda\tau}}\int FB
+     \longrightarrow\int FB .
+\]
+
+Split $J_\alpha^d(F)=\sum_J U_J$ over the same time intervals as
+$S$. The pairs $(S_J,U_J)$ are independent across intervals.
+Expanding the fourth moment of the compensated Poisson integral gives
+\[
+ \sum_J\E U_J^4
+   =3\sum_J(\E U_J^2)^2+
+       \frac{\tau d_\tau^{4-\alpha}}{4-\alpha}\|F\|_4^4
+   \longrightarrow0,
+\]
+since $\max_J\E U_J^2\le C_F\tau^P$. The proof of
+Lemma~\ref{lem:normal} gives $\sum_J\E S_J^4\to0$. Thus
+$\sum_J\E|S_J+U_J|^4\to0$ and the sum of the variances tends to
+\[
+             \|F+B\|_2^2+(\sigma_g^2-1)\|B\|_2^2 .
+\]
+The Lindeberg condition follows by bounding the truncated second
+moments at level $\delta>0$ by $\delta^{-2}$ times the fourth
+moments. If the limiting variance is zero, use the second moment
+directly. This proves the asserted Gaussian limit for the sum.
+
+Approximate an arbitrary $F$ by bounded functions of bounded
+support in $L^1\cap L^2$. Interpolation gives convergence in
+$L^\alpha$ uniformly for $\alpha$ near two. By \eqref{eq:amp}
+the error in $J_\alpha(F)$ tends to zero in $L^1$, uniformly in $\alpha$.
+For $W(F)$ we use the Gaussian isometry.
+The Cram\'er--Wold theorem gives the joint convergence for finitely many $F$ and $(t_i,h_i)$.
+
+For countably many times, fix any sequence $\alpha_n\uparrow2$
+and choose $1<l<2$ with $2/l-1<r$. Discard finitely many indices so
+that $\alpha_n>(2+l)/2$. We first verify that every remaining field
+belongs to $H^{-r}_{\loc}$ at all times in $I$ on a common event of
+probability one for that field. Fix $n$ and $t\in I$. Subdivide $[0,t]$
+into finitely many intervals of length $\Delta$ so small that
+$g_{\alpha_n}\Delta^{2-\alpha_n}$ satisfies the smallness condition
+in \eqref{eq:small} at unit time with $q=l$. Scaling gives a finite
+$\mathbb L^l$ bound for the ratio of each transition density to its
+heat kernel, uniformly in its endpoints. By \eqref{eq:flow} the
+ratio over $[0,t]$ is an average of products of these ratios with
+respect to the intermediate Brownian bridge locations. Independence
+of disjoint time intervals and Minkowski's inequality bound its norm
+by the product of the individual bounds. Integrate the starting
+point against the heat kernel and apply Tonelli on compact sets.
+This gives $u_{\alpha_n}(t)\in L^l_{\loc}$ almost surely, which
+suffices by the Sobolev embedding above. We intersect these events over
+$t\in I$.
+
+The noise laws are tight by \eqref{eq:noise-limit}. For each fixed
+$t\in I$, Theorem~\ref{th:main} gives tightness along the sequence
+on a horizon $T>t$. Choose compact sets with error
+probabilities summing to less than $\delta$. Their product is compact.
+The integrals against functions in $C_c^\infty$ determine the joint law on these
+separable spaces. By the convergence for finitely many functions, every
+subsequential limit is the one in the theorem.
+\end{proof}
+
+
+\section{Sharpness of the coupling for nonnegative test functions}\label{sec:sharp}
+
+\subsection{Log-concavity of the distribution function}
+
+\LeanMark{lem:cdf}{Covered}
+\begin{lemma}\label{lem:cdf}
+For $h\ge0$ with $\int h>0$, the distribution function of $\langle h,u_\alpha(t)\rangle$ is log-concave. If $Y=c(\langle h,u_\alpha(t)\rangle-\langle h,1\rangle)$ with $c>0$ and $m=\E|Y|/2$, then
+\begin{equation}\label{eq:smallball}
+         \Pp(|Y|\le r)\le \frac{2r}{m-r},\qquad 0<r<m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $l>0$ replace each $v$ by $b_l(v)=v\exp(- (l/v)^\alpha)$, also in its compensator. This function is integrable against $K v^{-1-\alpha}\dd v$. Formula \eqref{eq:Zcut} thus applies by monotone summation of its positive terms. First keep only the jumps in a bounded space-time box, with the same exponential factor. Divide the box into finitely many cells of positive volume $c_j$ and keep the largest original jump in each cell. The maxima are independent and have the representation
+\[
+               V_j=(Kc_j/\alpha)^{1/\alpha}E_j^{-1/\alpha}
+\]
+with independent exponential variables of mean one. Given the maxima their locations are independent and uniform in their cells.
+
+Average the resulting mass over these locations. It is a polynomial with nonnegative coefficients in the variables $b_l(V_j)$, since a jump is used at most once per ordered product. Its coefficients are finite by integration of the heat chain. The function
+\[
+     E_j\longmapsto\log b_l(V_j)
+       =\text{constant}-\alpha^{-1}\log E_j-
+                                   \alpha l^\alpha E_j/(Kc_j)
+\]
+is convex. Products and sums of positive log-convex functions are log-convex, the latter by H\"older's inequality. Thus the conditional mass $T(E)$ is convex. Its distribution function is the integral in $E$ of
+\[
+          \one_{\{E_j>0\ \forall j,\ T(E)\le u\}}\exp(-\textstyle\sum_j E_j).
+\]
+The epigraph of $T$ is convex. Multiplying the integrand by $e^{-u}$
+gives a log-concave function of $(E,u)$ with finite positive integral
+$\E e^{-T(E)}$, since $T\ge0$. By Pr\'ekopa's theorem
+\cite[Theorem~3.3]{SW}, its marginal $e^{-u}\Pp(T(E)\le u)$ is
+log-concave. Multiplication by $e^u$ preserves log-concavity.
+
+Under nested refinements of the cells with mesh tending to zero, each individual jump eventually becomes its cell maximum. Indeed only finitely many larger jumps occur in the box. Hence the mass using maxima before averaging increases to the full mass in the box in $\mathbb L^1(\Pp)$. The sigma-fields generated by the maxima increase and determine all points of $\cN$, by considering the finite sets above each positive rational level. Conditional expectation is a contraction, so martingale convergence gives the same $\mathbb L^1(\Pp)$ limit for the averaged masses. Increase the box by monotone convergence. Finally let $l\downarrow0$. For $v\le L$ use \eqref{eq:contraction} on short intervals with the additional factor controlled by
+$\int_0^L|v-b_l(v)|^p K v^{-1-\alpha}\dd v\to0$, $\alpha<p<2$. The tail $v>L$ is bounded by \eqref{eq:compare} since $b_l(v)\le v$. Thus the original mass is recovered in $\mathbb L^1(\Pp)$. Log-concavity of distribution functions passes to these limits by taking continuity points and then moving all arguments down from the right.
+
+Let $F$ be the distribution function of $Y$. Since $\E Y_- = m$,
+$\int_{-\infty}^{-r}F(v)\dd v\ge m-r>0$, so $\log F$ is finite and continuous on a neighborhood of $[-r,r]$. If $d=(\log F(r)-\log F(-r))/(2r)>0$, concavity gives
+$F(v)\le F(-r)e^{d(v+r)}$ for $v<-r$. Integration yields $d\le1/(m-r)$, also valid if $d=0$. Now $F(r)-F(-r)\le2rd$ proves \eqref{eq:smallball}.
+\end{proof}
+
+\subsection{A pointwise estimate for large couplings}
+
+The next estimate holds for all $1<\alpha<2$.
+
+\LeanMark{prop:diverging}{Covered}
+\begin{proposition}\label{prop:diverging}
+Let $u_0\equiv1$ and $S_\alpha(t,x)=\E[\min(u_\alpha(t,x),1)]$.
+There is an absolute constant $C$ such that, for every $t>0$,
+$x\in\R^2$ and $\beta_\alpha>0$,
+\[
+    S_\alpha(t,x)^6\,t^\tau g_\alpha \le C.
+\]
+In particular, if $t_\alpha^\tau g_\alpha\to\infty$, then
+$u_\alpha(t_\alpha,x_\alpha)\to0$ in probability for every choice
+of $x_\alpha\in\R^2$.
+\end{proposition}
+
+\begin{proof}
+Fix $\alpha,\beta=\beta_\alpha,t,x$ and keep only the jumps $z>l>0$ in
+\eqref{eq:noise}. Write $u_l$ for the resulting solution, with the
+compensator restricted to the same jumps. Set
+\[
+  \Psi_l(s,y)=\rho_{t-s}(x-y)u_l(s,y),\qquad
+  X_s=\int_0^s\!\int_{\R^2}\!\int_l^\infty
+       \beta z\Psi_l(r,y)\,\Nt(\dd r,\dd y,\dd z).
+\]
+We use the predictable version in the integral. Since $\E u_l=1$
+and $\int_l^\infty z\,\nu_\alpha(\dd z)<\infty$, $X$ is an
+integrable martingale of finite variation. The mild equation gives
+$X_t=u_l(t,x)-1$. For each deterministic $s\in(0,t)$, the semigroup
+identity and Fubini's theorem give
+$\int\Psi_l(s,y)\dd y=1+X_{s-}$ almost surely.
+
+Let $F(v)=\sqrt{1+v^2}$ and $D(v,w)=F(v+w)-F(v)-wF'(v)$.
+Write $C_R=2(1+R)^2(2+R)$. For $|v|\le R$ and $w\ge0$,
+\[
+    w^2\le (1+w)C_R D(v,w).
+\]
+Indeed $F(v)D(v,w)=F(v)F(v+w)-1-v(v+w)$. Multiply by
+$F(v)F(v+w)+1+v(v+w)$ and use
+$|1+v(v+w)|\le F(v)F(v+w)$ and $F(v+w)\le(2+R)(1+w)$.
+Consequently, for $p,b\ge0$ and $H>0$ with $bH\le1$,
+\[
+   H(p-H)_+ b^2\le 2C_R D(v,bp),\qquad |v|\le R,
+\]
+since $(1+bp)H\le2p$ when $p\ge H$. By the change of variables
+formula for jumps and compensation, the nonnegative function
+\[
+   G_l(s)=\E\int_{\R^2}\!\int_l^\infty
+             D(X_{s-},\beta z\Psi_l(s,y))\,\nu_\alpha(\dd z)\dd y
+\]
+satisfies $\int_0^tG_l(s)\dd s=\E F(X_t)-1\le \E|X_t|\le2$.
+Here $|F'|\le1$ justifies compensation.
+
+Put $L(v)=F(-1)+1+v-F(v)$. For $u\ge0$,
+$\min(u,1)\le L(u-1)\le 2u$ and $L(u-1)\le3$.
+The first inequality follows by considering $u\le1$ and $u\ge1$
+separately. The upper bounds follow from $|F'|\le1$ and $F(v)\ge|v|$.
+By concavity,
+$S_l:=\E[\min(u_l(t,x),1)]\le\E L(X_{s-})$.
+For $\delta>0$ take $\eta=\delta^2/(8\pi)$ and $H=\eta/(t-s)$.
+Writing $r=t-s$, we get
+\[
+  \E\int\min(\Psi_l(s,y),H)\dd y
+     \le\int\min(\rho_r(x-y),H)\dd y
+     \le\int\sqrt{H\rho_r(x-y)}\dd y=\delta .
+\]
+The last integrand is $\delta\rho_{2r}(x-y)$.
+On $\{|X_{s-}|>R\}$ use $L\le3$ and $\E|X_{s-}|\le 3$.
+On its complement use $L(X_{s-})\le 2\int\Psi_l(s,y)\dd y$.
+Subtracting $\min(\Psi_l,H)$ and applying the bound for $D$ gives
+\[
+  (S_l-9/R-2\delta)H
+    \int_l^{1/(\beta H)}(\beta z)^2\,\nu_\alpha(\dd z)
+     \le 4C_R G_l(s)
+\]
+whenever $l<1/(\beta H)$. As $l\downarrow0$ the integral in $z$
+multiplied by $H$ tends to $a_\alpha^\alpha H^{\alpha-1}$.
+Also $S_l\to S_\alpha(t,x)$ by $\mathbb L^1$ convergence.
+Apply Fatou's lemma to $G_l$ and integrate in $s$. Since
+$\int_0^t(t-s)^{1-\alpha}\dd s=t^\tau/\tau$, we obtain
+\[
+    (S_\alpha(t,x)-9/R-2\delta)\,\eta^{\alpha-1}t^\tau g_\alpha
+       \le 8C_R .
+\]
+For $S=S_\alpha(t,x)>0$ choose $R=36/S$ and $\delta=S/8$.
+Then $C_R\le C S^{-3}$ and $\eta^{\alpha-1}\ge\eta\ge cS^2$.
+This proves the estimate. The convergence in probability follows from
+$\min(\varepsilon,1)\Pp(u_\alpha(t,x)\ge\varepsilon)\le S_\alpha(t,x)$.
+\end{proof}
+
+\subsection{Divergence of the spatial averages}
+
+\LeanMark{prop:escape}{Covered}
+\begin{proposition}\label{prop:escape}
+Let $a_\alpha\to0$ and suppose $S_\alpha(s,y)\to0$ for every $s>0$
+and $y\in\R^2$. If $h\ge0$ and $\int h>0$, the variables $Y_\alpha$
+of Theorem~\ref{th:sharp} satisfy
+$\Pp(|Y_\alpha|\le r)\to0$ for every $r>0$. In particular this
+holds if $g_\alpha\to\infty$ and $a_\alpha\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $m=\int h$, $B=B_{t,h}$, $\Psi_l=B u_l$ and $\Psi=B u_\alpha$.
+We now use the martingale
+$X_s=\int_{(0,s]\times\R^2\times(l,\infty)} r_\alpha z\Psi_l\,\dd\Nt$.
+Its terminal value is $Y_{\alpha,l}=\langle h,u_l(t)-1\rangle/a_\alpha$
+and $\int\Psi_l(s,y)\dd y=m+a_\alpha X_{s-}$ at each fixed $0<s<t$.
+For fixed $R,H>0$, the preceding estimate for $D$, with
+$b=r_\alpha z$, gives
+\[
+  H\int_l^{1/(r_\alpha H)} (r_\alpha z)^2\nu_\alpha(\dd z)
+  \int_0^t\!\int\E[\one_{\{|X_{s-}|\le R\}}(\Psi_l-H)_+]\dd y\dd s
+      \le 2 C_R\E|Y_{\alpha,l}|.
+\]
+The factor before the space-time integral tends to $H^{1-\tau}$
+as $l\downarrow0$. On $\{|X_{s-}|\le R\}$ split $\Psi_l$ at height $H$.
+On the complement use $m\le(m/R)|X_{s-}|$. Since
+$\E|X_{s-}|\le 1+\E|Y_{\alpha,l}|$, for $H^{-\tau}>1/2$ this yields
+\begin{equation}\label{eq:balance}
+ t\left[m-(m/R+a_\alpha)(1+\E|Y_\alpha|)\right]
+ \le \int_0^t\!\int\E\min(\Psi,H)\dd y\dd s
+        +\frac{4C_R}{H}\E|Y_\alpha|.
+\end{equation}
+Here we passed to the limit in $\E|Y_{\alpha,l}|$ and $\E\min(\Psi_l,H)$ by
+$\mathbb L^1$ convergence and the integrable bound $2B$ for
+$\E|\Psi_l-\Psi|$.
+
+If $\E|Y_\alpha|\le K$ on a subsequence, first choose $R$ so that
+$(1+K)m/R<m/2$ and then $H$ so that $4C_R K/H<tm/4$.
+For these choices $H^{-\tau}>1/2$ eventually. The integral in
+\eqref{eq:balance} tends to zero by dominated convergence, since its
+integrand is bounded by $B$ and also by $(B+H)S_\alpha(s,y)$.
+This contradicts \eqref{eq:balance}. Thus $\E|Y_\alpha|\to\infty$,
+and Lemma~\ref{lem:cdf} gives the first claim. The last one follows
+from Proposition~\ref{prop:diverging}.
+\end{proof}
+
+\subsection{Tightness and the limiting coefficient}
+
+Suppose $\liminf g_\alpha\ge g_*$. For $0<g'<g_*$ choose
+$\beta'_\alpha=(g'\tau^2/\alpha)^{1/\alpha}$.
+Eventually $\beta'_\alpha\le\beta_\alpha$. Split the Poisson measure
+in the coordinates $v=\beta_\alpha z$ into two independent measures
+with intensity coefficients $g'\tau^2$ and $(g_\alpha-g')\tau^2$.
+Conditional averaging over the second component gives the solution
+with coupling $\beta'_\alpha$. This follows first from \eqref{eq:Zcut}
+and then in $\mathbb L^1$ as the cut-off tends to zero. Jensen's inequality for
+$u\mapsto\min(u,1)$ and the pointwise part of Theorem~\ref{th:main} give
+\[
+    \limsup_{\alpha\uparrow2} S_\alpha(s,y)\le \E\min(H_{g'},1).
+\]
+By \eqref{eq:constants}, $A_{g'}\to\infty$ as $g'\uparrow g_*$.
+Using the same normal variable for all $g'$ gives $H_{g'}\to0$
+almost surely. Bounded convergence gives $S_\alpha(s,y)\to0$.
+If in addition $a_\alpha\to0$, Proposition~\ref{prop:escape} gives
+$|Y_\alpha|\to\infty$ in probability. The condition $a_\alpha\to0$ is needed.
+For example, if $\beta_\alpha=1$, then $g_\alpha\to\infty$ and
+$a_\alpha\to\infty$, so $\E|Y_\alpha|\le2\|h\|_1/a_\alpha\to0$.
+
+Now assume $a_\alpha\to0$. If
+$\limsup\lambda<g_*$, the means $\E|Y_\alpha|$ are bounded for
+$\alpha$ sufficiently close to two. If these means were unbounded
+on every interval $(2-\delta,2)$ with $0<\delta<1$, we could choose
+$\alpha_n\uparrow2$ with $\E|Y_{\alpha_n}|\to\infty$. Lemma~\ref{lem:cdf} gives
+$\Pp(|Y_{\alpha_n}|\le R)\to0$ for every $R>0$. This contradicts
+Theorem~\ref{th:main} on a subsequence along which $g_{\alpha_n}$
+converges to a limit below $g_*$. Markov's inequality now gives
+tightness. If $\limsup\lambda\ge g_*$, take a sequence with
+$\liminf\lambda\ge g_*$ and apply the previous paragraph.
+
+For the converse, start with arbitrary $\beta_\alpha>0$ and suppose
+$Y_\alpha\law\sigma_g W(B_{t,h})$ with $0\le g<g_*$.
+Since $Y_\alpha\ge-\langle h,m_t\rangle/a$ and the limiting Gaussian
+has positive variance, we must have $a\to0$. Tightness then gives
+$\limsup\lambda<g_*$. For any subsequential limit $g'$ of $\lambda$,
+Theorem~\ref{th:main} implies $\sigma_{g'}=\sigma_g$. Strict increase
+gives $g'=g$, so $\lambda\to g$. Conversely, this condition suffices
+by Theorem~\ref{th:main}. Finally,
+\[
+ \lambda=\alpha(\beta_\alpha/\tau)^\alpha\,\tau^{-\tau},
+ \qquad \tau^{-\tau}\longrightarrow1,
+\]
+so $\lambda\to g$ is equivalent to $\beta_\alpha/\tau\to\sqrt{g/2}$,
+also for $g=0$.
+This proves Theorem~\ref{th:sharp} except for \eqref{eq:sharpW}.
+
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:sharpW}}{the bounds in first Wasserstein distance}}\label{sec:linear-rate}
+
+Fix $t>0$ and let $h$ be bounded, Borel and integrable with
+$\|h\|_2>0$. Write
+$\lambda=g_\alpha\to0$, $b=\tau+\lambda$,
+$h_s=P_{t-s}h$, $B=B_{t,h}$ and $v_0=\|B\|_2^2$.
+Since $h_s\to h$ in $L^2$ as $s\uparrow t$, we have $v_0>0$.
+Put $H_s=P_{t-s}|h|$, so $|h_s|\le H_s$,
+$\|H_s\|_1=\|h\|_1$ and $\|H_s\|_\infty\le\|h\|_\infty$.
+Also $a^\alpha=\lambda\tau$, so eventually $a\le\sqrt{\lambda\tau}\le b/2$. Write $e=(s,y,w)$ with $w=v/a$ and put $q_e=w B(s,y)$. For fixed $M\ge1$ let
+\[
+ \eta_M(\dd e)=\dd s\dd y\,\one_{\{0<w\le M\}}\tau w^{-1-\alpha}\dd w
+       \quad (0<s<t).
+\]
+Write $\widetilde N_M$ for the compensated measure in these variables, $Y_M$ for $Y_\alpha$ with this cut-off and $J_M=\int q_e\dd\widetilde N_M$. Let $J_\infty$ be the same integral over all $w>0$. By \eqref{eq:compare} and the first moment bound for the linear integral,
+\begin{equation}\label{eq:Mtau}
+ \E|Y_\alpha-Y_M|+\E|J_\infty-J_M|\le C\tau M^{1-\alpha}.
+\end{equation}
+Here $C$ is independent of $M$. The constants below may depend on $M$.
+
+\smallskip
+\noindent\emph{The terms of order two and higher.}
+Use the ordered expansion of $Y_M$, whose $k$th kernel is \eqref{eq:free} with $\phi=u_0$, $v_i=aw_i$ and an overall divisor $a$. Write $R_{\ge3}$ for the sum of orders $k\ge3$. For $p=2-\tau/2$,
+\begin{equation}\label{eq:sharp-higher}
+                  \E|R_{\ge3}|^p\le C_M\lambda^2 .
+\end{equation}
+Indeed $\int_0^M w^p\tau w^{-1-\alpha}\dd w=2M^{\tau/2}$. Apply \eqref{eq:type} successively, bounding $m$ by its supremum and integrating $|h_s|^p$ at the last time. Each internal heat kernel costs at most $C/\tau$ by \eqref{eq:heatpower}. The $p$th moment of order $k$ is thus at most $C_M^k(a^p/\tau)^{k-1}$, and $a^p/\tau\le\lambda$. Summing the norms proves \eqref{eq:sharp-higher} and justifies removal of the lower cut-off.
+
+In order two put $\delta=\tau^{1/4}$ and keep the kernel
+\[
+  F(e,e')=a w w' m_s(y)\rho_{s'-s}(y'-y)h_{s'}(y')
+                \one_{\{s'-s\ge aww'/\delta\}},\qquad s<s'.
+\]
+Extend $F$ by symmetry and put $R_2=\int_{s<s'}F(e,e')\dd\widetilde N_M(e)\dd\widetilde N_M(e')$. The preceding $p$th moment estimate at $k=2$ gives $\E|R_2|^p\le C_M\lambda$, since the restriction only decreases the integral of the absolute kernel to the power $p$. The deleted term has first absolute moment at most $C_M a^2/\delta=o(b)$. Indeed the spatial integral of the absolute heat product is at most $\|h\|_1$ by $|h_{s'}|\le H_{s'}$ and $m_s=1$, and the deleted time interval has length at most $aww'/\delta$. Expand both compensated measures and use $\int_0^M w^2\tau w^{-1-\alpha}\dd w=M^\tau$. We have proved
+\begin{equation}\label{eq:YMR}
+                Y_M=J_M+R_2+R_{\ge3}+o_{\mathbb L^1(\Pp)}(b).
+\end{equation}
+
+Let $\chi_M(u)=\E e^{iuJ_M}$. The difference formula used in \eqref{eq:duality} gives
+\begin{equation}\label{eq:tiltedD}
+       \big|\E[e^{iuJ_M}R_{\ge3}]\big|\le C_{M,u}a^2 .
+\end{equation}
+Indeed each insertion multiplies the exponential by $e^{iuq_e}$, so its difference contributes $e^{iuq_e}-1$, bounded by $C_u w$. The integral at order $k$ is bounded by $a^{k-1}C_{M,u}^k t^k/k!$ by heat composition. This calculation holds first at a positive lower cut-off on the ordered kernels, then by \eqref{eq:sharp-higher} and dominated convergence.
+
+\smallskip
+\noindent\emph{The squared norm of the second term.}
+Put $D_M(e)=\int |F(e,e')q_{e'}|\dd\eta_M(e')$ and write
+$q(e)=q_e$. In estimates involving these two functions the norm
+$\|\cdot\|_2$ is taken with respect to $\eta_M$. We claim that
+\begin{align}
+ \E R_2^2&=\frac{2v_0}{4\pi}\lambda+o(b), \qquad
+ \iint(w+w')F(e,e')^2\dd\eta_M(e)\dd\eta_M(e')=O_M(\tau\lambda),\label{eq:Rvar}\\
+ \E R_2^4&=o(\lambda),\qquad
+ \|D_M\|_{L^2(\eta_M)}\le C_M a .
+ \label{eq:Rfour}
+\end{align}
+For a time gap $0<r<t$, let
+\[
+ L(r)=\int_0^{t-r}\!\int m_s(y)^2 P_{r/2}(h_{s+r}^2)(y)\dd y\dd s .
+\]
+For $s<t$, $h_{s+r}\to h_s$ in $L^2$, so their squares converge in $L^1$. By contraction and strong continuity in $L^1$, $P_{r/2}(h_{s+r}^2)\to h_s^2$. Boundedness of $m$ and $\|h_s\|_2\le\|h\|_2$ give $L(r)\to v_0$ by dominated convergence. With $\omega(\dd w)=\tau w^{-1+\tau}\one_{(0,M]}(w)\dd w$, isometry gives
+\[
+ \E R_2^2=\frac{a^2}{4\pi}
+          \iint\omega(\dd w)\omega(\dd w')
+                 \int_{aww'/\delta}^{t} L(r)\frac{\dd r}{r}.
+\]
+For small $\tau$ the lower limit is less than $t$ for all the sizes. With $L$ replaced by one the integral without the prefactor is
+\[
+         M^{2\tau}\left(\log\frac{t\delta}{aM^2}+\frac2\tau\right).
+\]
+Here $a^2/\tau=\lambda a^\tau=\lambda+o(b)$ and $a^2|\log a|=o(b)$. For the estimate on $a^2/\tau$ use $1-a^\tau\le\tau|\log a|$ if $\lambda\ge\tau^2$, and $\lambda=o(b)$ otherwise. The contribution from $r$ bounded away from zero is $O_M(a^2)$. This proves the first estimate of \eqref{eq:Rvar}. With an extra $w$ the size integral is bounded by $C_M(1+\tau|\log a|)$ since $\int w(1+|\log w|)\dd\omega=O_M(\tau)$. Use $a^2=\lambda\tau a^\tau$ and $\sup_{0<a\le1}a^\tau\tau|\log a|<\infty$ for the second estimate.
+
+The same computation with one vertex fixed, bounding both ends by their suprema, gives
+\[
+ \int F(e,e')^2\dd\eta_M(e')\le C_M a^2 w^2
+       (\tau^{-1}+|\log a|+|\log w|)\le C_M\lambda .
+\]
+Also $|F|\le C\delta$ and $\E R_2^2\le C_M\lambda$. The argument for \eqref{eq:four} applies with $k=2$, $v_J\le C_M\lambda$ and $R_k\le C_M(\lambda+\delta^2)$, using respectively the integral of $F^2$, the one-vertex bound and the supremum bound. It gives $\E R_2^4\le C_M\lambda(\lambda+\delta^2)$. Finally
+for $e'=(s',y',w')$,
+\[
+ D_M(e')=\int |F(e,e')q_e|\dd\eta_M(e)\le C_M a w' H_{s'}(y').
+\]
+When $s<s'$, bound $|h_s|$ by $\|h\|_\infty$ and integrate the heat
+kernel in $y$. When $s>s'$, use $h_s^2\le\|h\|_\infty H_s$ and
+$P_{s-s'}H_s=H_{s'}$. Since $\int w'^2 H_{s'}(y')^2\dd\eta_M(e')\le M^\tau t\|h\|_2^2$,
+squaring and integrating proves \eqref{eq:Rfour}.
+
+\smallskip
+\noindent\emph{The upper bound.}
+Take $M=1$ and put $Z=J_1+R_2$. By \eqref{eq:Mtau}, \eqref{eq:sharp-higher} and \eqref{eq:YMR}, $\E|Y_\alpha-Z|\le Cb$. For a smooth $1$-Lipschitz function $l$ use the bounded solution of
+\[
+          v_0\Phi'(x)-x\Phi(x)=l(x)-\E l(\sqrt{v_0}G).
+\]
+The norms of $\Phi,\Phi',\Phi''$ are bounded in terms of $v_0$. Indeed after rescaling to $v_0=1$ one may take
+$\Phi(x)=-\int_0^1\E l'(rx+\sqrt{1-r^2}G)\dd r$.
+Gaussian integration by parts verifies the equation and bounds $\Phi'$ by $\E|G|\int_0^1r(1-r^2)^{-1/2}\dd r$. Since $\Phi''-x\Phi'=\Phi+l'$, multiply by $e^{-x^2/2}$ and integrate from $x$ to $\infty$ for $x\ge0$ and from $-\infty$ to $x$ for $x<0$. The Gaussian tail bound gives $|x\Phi'(x)|\le\|\Phi\|_\infty+1$, hence the bound on $\Phi''$.
+
+Insertion of a jump gives $D_eZ=q_e+D_eR_2$ and $D_eR_2=\int F(e,e')\dd\widetilde N_1(e')$. By the Mecke formula and Taylor's inequality,
+\[
+ \left|\E[J_1\Phi(Z)]-v_0\E\Phi'(Z)\right|
+ \le C\E\left|\int q_eD_eR_2\dd\eta_1(e)\right|
+          +C\int |q_e|\E|D_eZ|^2\dd\eta_1(e)\le C(a+\tau).
+\]
+The first bound uses $\int q_e^2\dd\eta_1=v_0$. By isometry and
+symmetry, the first expectation on the right is at most $\|D_1\|_2$.
+For the remaining integral use $|q_e|\le w\|h\|_\infty$,
+\eqref{eq:Rvar} and $\int |q_e|^3\dd\eta_1=O(\tau)$. Also
+\[
+ |\E[R_2\Phi(Z)]|\le C\E R_2^2+|\E[R_2\Phi(J_1)]|
+         \le C\lambda+C\iint |F(e,e')q_e q_{e'}|\dd\eta_1(e)\dd\eta_1(e')
+         \le C(\lambda+a).
+\]
+Here the double difference of $\Phi(J_1)$ is bounded by $\|\Phi''\|_\infty |q_e q_{e'}|$. The difference identities follow by expansion on finite cells, and pass to the limit by isometry and the integrable bounds above. The Stein equation proves the upper bound, since a Lipschitz function can be approximated by smooth functions with the same Lipschitz constant.
+
+\smallskip
+\noindent\emph{The lower bound.}
+Fix $M\ge1$ and $u>0$. Then \eqref{eq:sharp-higher}, \eqref{eq:YMR} and \eqref{eq:tiltedD} give
+\begin{equation}\label{eq:cosD}
+\LeanMarkDisplay{eq:cosD}{Covered}
+ \E e^{iuY_M}=\chi_M(u)+iu\E[e^{iuJ_M}R_2]
+                 -\tfrac12u^2\E[e^{iuJ_M}R_2^2]+o(b).
+\end{equation}
+Indeed the remainder on expanding in $R_{\ge3}$ is at most $C_u\E|R_{\ge3}|^p$. Use $|e^{iux}-1|\le C_u |x|^{p-1}$ for the product of the two increments. The mixed error is bounded by $C_u\E[|R_2|^{p-1}|R_{\ge3}|]=O_M(\lambda^{1+1/p})$ by H\"older. The third absolute moment of $R_2$ is $o(\lambda)$ by \eqref{eq:Rvar} and \eqref{eq:Rfour}.
+
+Put $\Delta_e=e^{iuq_e}-1$. The first mixed expectation in \eqref{eq:cosD} equals
+\[
+       \chi_M(u)\int_{s<s'} F(e,e')\Delta_e\Delta_{e'}\dd\eta_M(e)\dd\eta_M(e').
+\]
+The integral is $O_{M,u}(a)$ and its imaginary part is $O_{M,u}(a\tau)$. Indeed replacing $\Delta_e$ by $iuq_e$ gives one extra factor $w$ in the bound, and $\int w\dd\omega=O_M(\tau)$. Since $\chi_M(u)\to e^{-u^2v_0/2}$ by \eqref{eq:gauss1} and \eqref{eq:Mtau}, the real part after multiplication by $iu$ is $o(b)$.
+
+For the second mixed expectation apply the double difference formula
+to $e^{iuJ_M}R_2$. First restrict both kernels to a set of finite
+intensity. As these sets exhaust the domain, the restricted integrals
+converge to $J_M$ and $R_2$ in $L^2$ by isometry. In particular the
+squares of the second integrals converge in $L^1$. The absolute bounds
+below justify dominated convergence after taking expectations. After division of the difference by $e^{iuJ_M}$ its four terms are
+\[
+ \Delta_e\Delta_{e'}R_2+
+ e^{iuq_e}\Delta_{e'}D_eR_2+
+ e^{iuq_{e'}}\Delta_eD_{e'}R_2+
+ e^{iu(q_e+q_{e'})}F(e,e').
+\]
+Multiply by $e^{iuJ_M}F(e,e')$, take expectations and integrate
+over $s<s'$ against $\eta_M\otimes\eta_M$. The first term is
+$O_{M,u}(a^2)$ by the formula for $\E[e^{iuJ_M}R_2]$ and the bound
+$\int |q_e|D_M(e)\dd\eta_M(e)\le\|q\|_2\|D_M\|_2=O_M(a)$.
+For the second term use
+\[
+ \E[e^{iuJ_M}D_eR_2]
+   =\chi_M(u)\int F(e,e'')\Delta_{e''}\dd\eta_M(e'').
+\]
+Its modulus is at most $|u|D_M(e)$ since $|\Delta_e|\le |u q_e|$.
+The contribution is therefore bounded in absolute value by
+\[
+ u^2\iint |F(e,e')q_{e'}|D_M(e)\dd\eta_M(e')\dd\eta_M(e)
+ =u^2\|D_M\|_2^2=O_{M,u}(a^2)
+\]
+by \eqref{eq:Rfour}. Symmetry gives the same bound for the third
+term. These majorants are unchanged when both kernels are restricted
+to a set of finite intensity.
+In the last term, replacing $e^{iu(q_e+q_{e'})}$ by one gives an error $O_{M,u}(\tau\lambda)$ by \eqref{eq:Rvar}. Thus the second mixed expectation is $\chi_M(u)\E R_2^2+o(b)$.
+
+Use \eqref{eq:Mtau} in \eqref{eq:cosD} for both $Y_M$ and $J_M$, first letting $\alpha\uparrow2$ and then $M\to\infty$. The error divided by $b$ from these replacements has limit superior at most $C_u/M$. Therefore
+\[
+ \Re\E e^{iuY_\alpha}=\Re\E e^{iuJ_\infty}-
+          u^2e^{-u^2v_0/2}\frac{v_0}{4\pi}\lambda+o(b).
+\]
+In the exponent of $J_\infty$ subtract the quadratic term on $w\le1$. Its integral is $-u^2v_0/2$. In the remaining integral divide by $\tau$ and use dominated convergence, with bounds $C_u|w B|^3$ at zero and $C_u w|B|$ at infinity before integration in size. These bounds are integrable against $w^{-1-\alpha}\dd w\dd y\dd s$
+uniformly for $3/2\le\alpha<2$, since $B\in L^1\cap L^\infty$. Set
+\[
+ C_B=\int_0^t\!\int_{\R^2}\!\int_0^\infty
+   \left(\cos(wB)-1+\tfrac12(wB)^2\one_{\{w\le1\}}\right)
+                                  \frac{\dd w}{w^3}\dd y\dd s .
+\]
+Changing $w$ to $uw$ moves the quadratic cut-off from $1$ to $u$. Taking real parts after exponentiation gives
+\[
+ \frac{\E\cos(uY_\alpha)-e^{-u^2v_0/2}}{u^2 e^{-u^2v_0/2}}
+    =\tau\left(C_B+\tfrac12v_0\log u\right)
+                     -\frac{v_0}{4\pi}\lambda+o(b).
+\]
+Write $D=v_0/(4\pi)>0$ and $L=v_0\log(2)/2>0$.
+If $x=\tau C_B-D\lambda$ and $y=\tau(C_B+L)-D\lambda$, then
+$y-x=L\tau$ and $C_B y-(C_B+L)x=DL\lambda$. Hence
+\[
+ DL(\tau+\lambda)\le(2D+|C_B|+|C_B+L|)\max(|x|,|y|).
+\]
+More generally, if $|x|,|y|\le B_0 w+\epsilon(\tau+\lambda)$,
+then, writing $C_0=2D+|C_B|+|C_B+L|$, we have
+\begin{equation}\label{eq:twofreq}
+\LeanMarkDisplay{eq:twofreq}{Covered}
+ (DL-C_0\epsilon)(\tau+\lambda)\le C_0B_0 w .
+\end{equation}
+Here $w=\dW(Y_\alpha,W(B_{t,h}))$ and the two Lipschitz functions
+$\cos(ux)/u$, $u=1,2$, allow a fixed $B_0$.
+The two remainders are $o(\tau+\lambda)$, so at least one normalized
+difference at $u=1,2$ has absolute value at least $c b$ for small $\tau$. This proves the lower bound in \eqref{eq:sharpW}.\qed
+
+
+
+\subsection{A second proof of the lower bound}\label{sec:convex}
+
+When $\int h>0$, the lower bound also follows with a single
+Lipschitz function for all sufficiently small $\tau$ and $\lambda$.
+
+\LeanMark{prop:rate}{Covered}
+\begin{proposition}\label{prop:rate}
+Let $t>0$ and let $h$ be a bounded integrable Borel function with
+$\int h>0$. If $g_\alpha\to0$, then \eqref{eq:sharpW} holds with
+constants depending only on $t$ and $h$.
+\end{proposition}
+
+\begin{proof}
+Since $\int h>0$ implies $\|h\|_2>0$, the upper bound follows
+from Section~\ref{sec:linear-rate}. We prove the lower bound.
+
+We keep only the jumps $l<w\le M$, in the notation of
+Section~\ref{sec:linear-rate}, with $M\ge2$, $M^\tau\le2$ and
+$aM\le1$. Let $Y$ and $J$ be $Y_M$ and $J_M$ with only these jumps,
+put $X=Y-J$, and write $\mu$ for the restriction of $\eta_M$.
+All estimates below hold for sufficiently small $l>0$, depending on
+$\alpha$. Their constants are independent of $M$ and $l$.
+For $e=(s,y,w)$ and $e'=(s',y',w')$ let
+\[
+ K(e,e')=aww'\rho_{s'-s}(y'-y) B(s',y')\one_{\{s<s'\}}.
+\]
+For $p=2-\tau/2$, the estimate leading to \eqref{eq:sharp-higher},
+starting at order two, gives $\E|X|^p\le C\lambda$.
+Here the size integral at each vertex is at most
+$2M^{\tau/2}\le 2\sqrt2$.
+For a bounded twice differentiable $f$ with bounded derivatives we have
+\[
+ |\E[X f(J)]|
+ \le \|f''\|_\infty\iint |K(e,e')q_e q_{e'}|\dd\mu(e)\dd\mu(e')
+ \le C a\|f''\|_\infty.
+\]
+Indeed, apply the Mecke formula to the last compensated integral of
+$X$ and then to the preceding one. The resulting integrand is $K$
+times the expectation of the product of the predictable solution at
+$(s,y)$ and the second difference of $f(J)$ with increments $q_e,q_{e'}$.
+Bound this difference by $\|f''\|_\infty |q_e q_{e'}|$ and use
+positivity and mean one. The size integrals are at most $M^{2\tau}$,
+and the space integrals are bounded using $\|h\|_\infty$ and $v_0$.
+
+We first show that there are $c_1,R>0$ such that, for
+$\tau\le\lambda$,
+\[
+ \E[X^2\one_{\{|X|\le R,\ |J|\le R\}}]\ge c_1\lambda.
+\]
+Choose $d,r>0$ so that the integral of $B^2$ over
+$\{d\le s'<t,\ |y'|\le r,\ B(s',y')>0\}$ is positive.
+Let $L$ agree with $K$ on this set subject to
+\[
+  w,w'\le e^{-2/\tau},\qquad e^{-1/\tau}\le s'-s\le\min(1,d/2),
+  \qquad |y-y'|\le\sqrt{s'-s},
+\]
+and be zero elsewhere. Write $U$ for its ordered double compensated
+integral. For fixed $l>0$, the kernel $L$ is bounded and supported
+on a product of sets of finite intensity. The counts on these sets
+have moments of all orders. Since $X\in\mathbb L^p$, H\"older's
+inequality gives absolute integrability of each term in the
+expansion of $XU$. Apply the Mecke formula twice. The mixed difference
+$D_eD_{e'}$ annihilates $J$. For $s<s'$, \eqref{eq:insert} and the
+mean heat kernels on the three disjoint time intervals give
+$\E[D_eD_{e'}Y]=K(e,e')$. The inserted sizes contribute
+$(aw)(aw')/a=aww'$. Thus
+\[
+ \E[XU]=\iint K L\dd\mu\dd\mu=\iint L^2\dd\mu\dd\mu
+       \ge c_2 a^2/\tau\ge c_3\lambda.
+\]
+Indeed each size integral tends to $e^{-2}$ as $l\downarrow0$.
+The integral of $\rho_v^2$ over the ball of radius $\sqrt v$ is a
+positive constant times $1/v$. Also $a^2/\tau=\lambda a^\tau$
+and $a\ge\tau^2$ when $\tau\le\lambda$ and $a\le1$.
+
+The squared norm of $L$ and the integral of its square with either
+vertex fixed are bounded by $C a^2/\tau\le C\lambda$. Moreover
+$\|L\|_\infty\le Ca e^{-3/\tau}$. The four-copy bound
+\eqref{eq:four} gives $\E U^4\le C\lambda^2$.
+Thus $X/\sqrt\lambda$ is bounded in
+$\mathbb L^{3/2}$ and $U/\sqrt\lambda$ in $\mathbb L^4$.
+Their product is bounded in $\mathbb L^{12/11}$. Since
+$\E J^2\le2v_0$, H\"older's inequality and Markov's inequality
+make the contribution of $\{|X|>R\}\cup\{|J|>R\}$ to $\E[XU]$
+at most $c_3\lambda/2$ for fixed large $R$. Cauchy--Schwarz on
+the remaining set proves the claim.
+
+Now put $F(x)=\arctan(ux)$ and $H(x)=xF(x)-v_0F'(x)$.
+Gaussian integration by parts gives $\E H(W(B))=0$. For
+$u>0$ with $6v_0u^2\le1$, differentiation gives
+\[
+ \|H'\|_\infty\le \pi/2+2,\qquad
+ H''(x)\ge\frac{u}{(1+u^2x^2)^2},\qquad
+ \|H'''\|_\infty\le12u^2.
+\]
+By the Mecke formula,
+$\E[J F(J)]=\int q_e\E[F(J+q_e)-F(J)]\dd\mu(e)$.
+Every integrand is nonnegative. Keeping just $w\le2$ and using
+$\|F''\|_\infty\le2u^2$ gives
+\[
+ \E H(J)\ge v_0(2^\tau-l^\tau-1)\E F'(J)-Cu^2\tau
+          \ge c_4 u\tau-Cu^2\tau .
+\]
+Here $\int_{w\le2}|q_e|^3\dd\mu(e)\le C\tau$,
+$\E F'(J)\ge u(1-u^2\E J^2)\ge u/2$ and we take
+$l^\tau\le\tau\log(2)/2$.
+
+For $2uR\le1$, convexity and the bound on $H''$ give
+\[
+ \E H(Y)\ge \E H(J)+\E[XH'(J)]
+       +\tfrac18 u\E[X^2\one_{\{|X|\le R,\ |J|\le R\}}].
+\]
+The bound on $|\E[X f(J)]|$ with $f=H'$ gives
+$|\E[XH'(J)]|\le Cu^2a$. For $\lambda<\tau$ use only the term
+$c_4u\tau$. For $\tau\le\lambda$ use also the lower bound on the
+truncated second moment. As $a\le\tau+\lambda$, a fixed sufficiently
+small $u$ yields $\E H(Y)\ge c_5(\tau+\lambda)$. For fixed
+$\alpha,M$ let $l\downarrow0$. The contraction argument following
+\eqref{eq:contraction}, with upper cutoff $aM$ in the $v$ variable,
+gives convergence in $\mathbb L^1$ after integration against $h$.
+The Lipschitz bound on $H$ passes the inequality to $Y_M$.
+Choose $M$ large enough
+that the loss in \eqref{eq:Mtau}, multiplied by $\pi/2+2$, is at
+most $c_5\tau/2$ for all $\alpha$ sufficiently close to two. For
+this fixed $M$ the initial conditions $M^\tau\le2$ and $aM\le1$
+hold for $\alpha$ close to two. The function $H/(\pi/2+2)$ is $1$-Lipschitz and proves the lower bound.
+\end{proof}
+
+\clearpage
+\appendix
+\section{Scope of the formal verification}\label{sec:formal}
+\subsection{Coverage by result}
+The left margin marks follow the convention of Jim\'enez and Mian
+\cite[Appendix~B]{JM}. Click a mark to reach the corresponding row.
+The first column links back to the statement. A display inside a
+theorem inherits its mark. The table also lists the separately marked
+displays in the text.
+
+\emph{Covered} means that Lean proves the statement in the formulation
+specified in the row. A proof in Lean may use a different argument
+from the one in the text. All declaration names are relative to
+\texttt{NonlinearEW} unless otherwise indicated.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}l l >{\raggedright\arraybackslash}p{0.626\linewidth}@{}}
+\toprule
+\textbf{Result} & \textbf{Status} & \textbf{Scope of the formal proof}\\
+\midrule
+\endhead
+\LeanDisplayRow{eq:noise-limit}{Covered}{\texttt{StrongSpace.\allowbreak{}noise\_driven} identifies the limit in $H^{-q}_{\loc}$ for $q>3/2$ with white noise.}
+\LeanRow{Theorem}{th:main}{\texttt{FlatCase.\allowbreak{}main} combines the spatial and pointwise limits. \texttt{StrongSpace.\allowbreak{}distribution\_driven} represents each integral of the limit against a test function as a heat integral. \texttt{StrongSpace.\allowbreak{}distribution\_measure\_ext} gives uniqueness of the joint law.}
+\LeanRow{Theorem}{th:sharp}{\texttt{FlatCase.\allowbreak{}sharp} gives the threshold and rate for $h\ge0$ with $\int h>0$. \texttt{FlatCase.\allowbreak{}ew\_iff} gives the converse for $0\le g<g_*$. \texttt{FlatCase.\allowbreak{}signed\_rate} includes $h$ of any sign with $\|h\|_2>0$.}
+\LeanRow{Theorem}{th:joint}{\texttt{FlatCase.\allowbreak{}joint\_tested} gives the joint law for $h$ of any sign. \texttt{FlatCase.\allowbreak{}joint\_positive} proves convergence in the product of local Sobolev spaces. \texttt{Coupled.\allowbreak{}independent} gives independence of the two white noises.}
+\LeanDisplayRow{eq:normalized-exponent}{Covered}{\texttt{symbol\_integral}, \texttt{symbol\_formula} and \texttt{tendsto\_symbol} give the normalized exponent and its limit for real arguments.}
+\LeanRow{Proposition}{prop:noise-limit}{\texttt{Hilbert.\allowbreak{}half\_space\_limit} treats families of Hilbert space integrals on $D$. \texttt{StrongSpace.\allowbreak{}noise\_driven} gives local Sobolev convergence.}
+\LeanRow{Lemma}{lem:series}{\texttt{Positive.\allowbreak{}series} sums both series. \texttt{Positive.\allowbreak{}polynomial\_tails} gives the bounds up to each smaller radius.}
+\LeanRow{Lemma}{lem:approx}{\texttt{Positive.\allowbreak{}region\_eventually} gives the parameter range. \texttt{Ordered.\allowbreak{}AdmissibleData} includes the cases \textup{(a)}, \textup{(b)} and \textup{(c)}. \texttt{Ordered.\allowbreak{}AdmissibleData.\allowbreak{}window\_error} treats nonnegative data. Signed bounds follow by decomposition.}
+\LeanRow{Lemma}{lem:bad}{\texttt{Positive.\allowbreak{}bad\_bound} gives the estimate for $M\ge1$, including the two fixed endpoints.}
+\LeanRow{Proposition}{prop:p}{\texttt{Ordered.\allowbreak{}uniform\_bridge\_estimate} chooses $C_p,c_p$ before $\tau$ and the approximation before the noise and the endpoints. \texttt{Ordered.\allowbreak{}ExpData} gives the point, relative and signed estimates.}
+\LeanRow{Lemma}{lem:normal}{\texttt{Positive.\allowbreak{}spatial\_normal} proves the estimates for signed end functions and variable times. \texttt{Positive.\allowbreak{}normal\_approximation} allows a uniform bound on the sum of the absolute coefficients.}
+\LeanRow{Lemma}{lem:flat}{\texttt{Ordered.\allowbreak{}Rate.\allowbreak{}strongflat} proves \eqref{eq:strongflat} uniformly in the stated range. \texttt{Ordered.\allowbreak{}mild\_point} gives the limit at each fixed point.}
+\LeanRow{Lemma}{lem:cdf}{\texttt{Cells.\allowbreak{}full\_mix} gives log-concavity. \texttt{Cells.\allowbreak{}properties} and \texttt{Concentration.\allowbreak{}small\_ball} give the bound at any positive scale.}
+\LeanRow{Proposition}{prop:diverging}{In \texttt{Compensator.\allowbreak{}Point}, \texttt{score\_power} gives the sixth-power bound and \texttt{pointwise} allows varying times and positions.}
+\LeanRow{Proposition}{prop:escape}{\texttt{Compensator.\allowbreak{}balance} gives \eqref{eq:balance}. \texttt{Compensator.\allowbreak{}escape} and \texttt{Compensator.\allowbreak{}Point.\allowbreak{}escape\_atTop} give the two assertions.}
+\LeanDisplayRow{eq:cosD}{Covered}{\texttt{Sharp.\allowbreak{}Expansion.\allowbreak{}second\_order} gives the expansion at fixed $M$. \texttt{Sharp.\allowbreak{}Correction.\allowbreak{}mixed\_cap} bounds the two mixed terms in its real part.}
+\LeanDisplayRow{eq:twofreq}{Covered}{\texttt{FlatCase.\allowbreak{}frequency\_expansion} proves the expansion at each $u>0$. \texttt{FlatCase.\allowbreak{}frequency\_lower} uses $u=1,2$ for the mild solution.}
+\LeanRow{Proposition}{prop:rate}{\texttt{Sharp.\allowbreak{}Bias.\allowbreak{}uniform\_rate} gives constants independent of the parameter sequence. \texttt{Sharp.\allowbreak{}witness\_energy} gives the pairing with $U$. \texttt{Sharp.\allowbreak{}Thin.\allowbreak{}dense\_second} bounds the contribution on a bounded set. \texttt{Sharp.\allowbreak{}Bias.\allowbreak{}band\_lower} uses the function $H$.}
+
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{The objects in the formal statements}
+The source directory \texttt{lean/} contains the Lean~4 project for
+this version. It imports the
+\href{https://github.com/JuanJimenez961/stablePAM-lean/tree/2869ddcdb821634f435cc014be8bed6bbe61d618}{StablePAM library}
+described in \cite[Appendix~B]{JM} at the revision specified
+in \texttt{lake-manifest.json}. The library supplies the Poisson
+measure framework, the cutoff solution and the definition of first
+Wasserstein distance by couplings.
+
+\paragraph{Noise.}
+The general theorems allow, for each index $n$, a probability space and an
+$s$-finite random measure kernel satisfying the Mecke identity
+with intensity $\dd s\,\dd y\,\alpha_n z^{-1-\alpha_n}\dd z$.
+The time variable of the library ranges over $\R$.
+We extend $B_{t,h}$ by zero outside $(0,t)$.
+The probability spaces can vary with $n$. For each $n$ all
+random variables use the same random measure.
+
+For a deterministic function, \texttt{IsIntegral} requires a measurable,
+integrable random variable and convergence of the signed compensated
+cutoff integrals in $L^1$. The factor
+$((2-\alpha_n)/\alpha_n)^{1/\alpha_n}$ multiplies the integrand.
+\texttt{exists\_integral} gives existence and the characteristic function.
+For finitely many functions $B_i$, \texttt{Joint.\allowbreak{}noise\_limit} gives a centered
+multivariate Gaussian limit with Gram matrix $\big(\int B_i B_j\big)_{i,j}$.
+This includes singular covariance matrices.
+
+\paragraph{Solution.}
+\texttt{White.\allowbreak{}Profile.\allowbreak{}full} uses a measurable lower limit along the cut-offs
+$1/(k+1)$. The declarations \texttt{step\_ae} and \texttt{full\_l1} in that
+namespace prove almost sure and $L^1$ convergence at deterministic
+points. For the initial function one, \texttt{flat\_eq} identifies the
+limit almost surely with \texttt{StablePAM.\allowbreak{}solLimit}. For each deterministic point,
+\texttt{Flat.\allowbreak{}flat\_mild} proves equality almost surely with a predictable
+version satisfying the mild equation. By Fubini's theorem this
+suffices after integration in space.
+
+\paragraph{Construction of the noises.}
+\texttt{Configuration.\allowbreak{}mecke} proves the Mecke identity for a Poisson
+measure on a complete probability space. On this space the
+\texttt{LevyIntegration} library gives the predictable integral.
+\texttt{FlatCase.\allowbreak{}mild} identifies the stochastic convolution with
+$u_\alpha(t,x)-1$. The drift compensates the jumps above one.
+\texttt{FlatCase.\allowbreak{}initial} and \texttt{FlatCase.\allowbreak{}mass} give the initial condition
+and the mean.
+
+The construction of \texttt{Canonical.\allowbreak{}W} uses an orthonormal basis of
+the real $L^2$ space and independent standard Gaussian variables
+on a completed product space. For $g_\alpha\to0$, \texttt{FlatCase.\allowbreak{}joint}
+uses this same white noise for the limit of the stable noise and for the heat integrals.
+
+\paragraph{Joint law at positive coupling.}
+In Theorem~\ref{th:joint}, \texttt{Coupled.\allowbreak{}W} and \texttt{Coupled.\allowbreak{}W'} use the two
+coordinates of a product of independent copies of the Gaussian space.
+Here \texttt{Coupled.\allowbreak{}output} is the sum of the first heat integral and
+$\sqrt{\sigma_g^2-1}$ times the second.
+For $g>0$, \texttt{CoupledFirst.\allowbreak{}l1\_bound} compares $r_\alpha\xi^{(\alpha)}(F)$ with
+the integral of order one for $w\le d_\tau$. \texttt{CoupledLaw.\allowbreak{}project}
+gives the limit of each mixed linear combination and
+\texttt{CoupledLaw.\allowbreak{}vector\_all} includes $g=0$.
+The proof of \texttt{FlatCase.\allowbreak{}joint\_positive} uses these finite vectors and
+tightness of the two marginal laws. \texttt{Coupled.\allowbreak{}noise\_cutoff} and
+\texttt{Coupled.\allowbreak{}output\_cutoff} represent the localizations as Hilbert space
+integrals.
+
+\paragraph{Test functions.}
+A \texttt{Flat.\allowbreak{}Probe} records a positive time and a real, measurable,
+bounded, integrable function on $\R^2$. The code splits the initial
+condition into positive and negative parts. \texttt{Flat.\allowbreak{}Probe.\allowbreak{}field} shows
+that these parts give $u_\alpha$ and zero.
+\texttt{Flat.\allowbreak{}Probe.\allowbreak{}normalization} identifies the centered integral divided
+by $a_\alpha$. \texttt{Flat.\allowbreak{}Probe.\allowbreak{}kernel} identifies
+$\one_{\{0<s<t\}}P_{t-s}h(y)$.
+
+\subsection{The rates in first Wasserstein distance}
+For $g_\alpha\to0$, \texttt{Flat.\allowbreak{}wasserstein\_limit} proves convergence
+in first Wasserstein distance when $\|B_{t,h}\|_2>0$.
+For a bounded integrable kernel with positive variance,
+\texttt{Stein.\allowbreak{}linear} bounds the distance for the first stochastic
+integral above and below by constant multiples of $2-\alpha$.
+For $g_\alpha=o(\tau^2)$, \texttt{Flat.\allowbreak{}wasserstein\_small} gives that
+order for $Y_\alpha$ as well. For $g_\alpha\to0$ and $\|h\|_2>0$,
+\texttt{FlatCase.\allowbreak{}signed\_rate} gives the order $\tau+g_\alpha$.
+Its lower bound uses the characteristic function.
+\texttt{Sharp.\allowbreak{}Expansion.\allowbreak{}retained\_variance} proves \eqref{eq:Rvar}.
+\texttt{Sharp.\allowbreak{}Expansion.\allowbreak{}second\_fourth\_limit} and
+\texttt{Sharp.\allowbreak{}Expansion.\allowbreak{}absolute\_contraction\_square}
+give \eqref{eq:Rfour}. The latter bounds the integral of $D_M^2$.
+The signed contraction is bounded by $D_M$ in absolute value.
+At fixed $M$, \texttt{Sharp.\allowbreak{}Correction.\allowbreak{}one\_limit} and
+\texttt{Sharp.\allowbreak{}Correction.\allowbreak{}two\_limit} evaluate the real contributions of
+the two mixed terms in \eqref{eq:cosD}. After removal of the upper
+cutoff, \texttt{Sharp.\allowbreak{}Correction.\allowbreak{}nonlinear\_limit} gives the term
+$-u^2e^{-u^2v_0/2}v_0g_\alpha/(4\pi)$.
+\texttt{Sharp.\allowbreak{}Correction.\allowbreak{}linear\_real} treats $J_\infty$.
+For $\int h>0$, \texttt{Sharp.\allowbreak{}Bias.\allowbreak{}uniform\_rate} gives the second proof, as in
+Section~\ref{sec:convex}.
+
+\paragraph{Lemmas~\ref{lem:normal} and \ref{lem:flat}.}
+In Lemma~\ref{lem:normal} the formal proof fixes
+$M_0$ by \texttt{Positive.\allowbreak{}minimumCap} at $(T,\bar g)$ and uses
+the sum $S$ with both end functions evaluated at the last vertex, as
+after \eqref{eq:strict} in the text. The weighted estimate for $\mathcal E(s-w)-\mathcal E(s)$ applies even when
+$\phi$ is only bounded and the integrable end is $h$. It gives a
+squared error of order $w$ after integration in time.
+
+In Lemma~\ref{lem:flat}, \texttt{Ordered.\allowbreak{}Rate.\allowbreak{}strongflat} compares
+products over disjoint time intervals against Lipschitz functions.
+The formal proof trims the time intervals and uses a different number
+of them. It proves the bound \eqref{eq:strongflat}.
+
+\paragraph{The spatial and pointwise laws.}
+Lean uses the Fourier kernel $e^{-2\pi i x\cdot\xi}$.
+The change $\zeta=2\pi\xi$ gives equivalent Sobolev norms since
+$1+4\pi^2|\xi|^2$ and $1+|\xi|^2$ are comparable. The topology and the
+white noise covariance are the same in both conventions.
+\texttt{StrongSpace.\allowbreak{}Sample} identifies the spatial coordinates with the
+normalized predictable solution. \texttt{StrongSpace.\allowbreak{}LimitLaw} specifies
+the joint laws of the integrals against smooth and Borel functions.
+\texttt{Positive.\allowbreak{}joint\_limit} proves convergence of the finite vectors.
+The proof of \texttt{Ordered.\allowbreak{}mild\_point} uses products over independent
+time intervals. \texttt{Ordered.\allowbreak{}subcritical\_laws} supplies the pointwise input to
+\texttt{Thinning.\allowbreak{}escape\_of\_laws}, which yields the assertion at and above
+$g_*$ when $a_\alpha\to0$.
+
+\subsection{Reproducing the verification}
+The toolchain is Lean~4.36.0. From the \texttt{lean/} directory run
+\begingroup\small
+\begin{verbatim}
+lake exe cache get
+lake build NonlinearEW
+lake env lean Audit.lean
+lake env lean AllAxioms.lean
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose --fresh NonlinearEW
+\end{verbatim}
+\endgroup
+The first audit checks the quantifiers in the bridge estimates,
+constructs examples of admissible noises at each index and prints
+selected theorem statements. The second counts
+each declaration once and checks all of them, including private theorems, for axioms
+other than \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The reports are in \texttt{verification/}.
+The last command replays the library in a fresh kernel.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.25em}
+
+\bibitem[BCL23]{BCL23}
+Q.~Berger, C.~Chong, and H.~Lacoin, \emph{The stochastic heat equation with multiplicative L\'evy noise: existence, moments, and intermittency}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~3, 2215--2299. \href{https://doi.org/10.1007/s00220-023-04768-9}{DOI}. \href{https://arxiv.org/abs/2111.07988}{Preprint}.
+
+\bibitem[CSZ20]{CSZ20}
+F.~Caravenna, R.~Sun, and N.~Zygouras, \emph{The two-dimensional KPZ equation in the entire subcritical regime}, Ann.\ Probab.\ \textbf{48} (2020), no.~3, 1086--1127. \href{https://doi.org/10.1214/19-AOP1383}{DOI}.
+
+\bibitem[CSZ23]{CSZ23}
+F.~Caravenna, R.~Sun, and N.~Zygouras, \emph{The critical 2d stochastic heat flow}, Invent.\ Math.\ \textbf{233} (2023), no.~1, 325--460. \href{https://doi.org/10.1007/s00222-023-01184-7}{DOI}.
+
+
+\bibitem[CD20]{CD}
+C.~Chong and T.~Delerue,
+\emph{Normal approximation of the solution to the stochastic heat equation
+with L\'evy noise},
+Stoch. Partial Differ. Equ. Anal. Comput. \textbf{8} (2020), 362--401.
+\href{https://arxiv.org/abs/1812.00644}{arXiv:1812.00644}.
+
+\bibitem[DSX25]{DSX}
+C.-S.~Deng, R.~L.~Schilling and L.~Xu,
+\emph{Optimal Wasserstein-1 distance between SDEs driven by Brownian
+motion and stable processes},
+Bernoulli \textbf{31} (2025), 1834--1857.
+\href{https://arxiv.org/abs/2302.03372}{arXiv:2302.03372}.
+
+\bibitem[FW26]{FW}
+H.~Fu and L.~Wan,
+\emph{From L\'evy jumps to Gaussian fluctuations: A weak error analysis},
+Statist. Probab. Lett. \textbf{238} (2026), 110855.
+\href{https://doi.org/10.1016/j.spl.2026.110855}{doi:10.1016/j.spl.2026.110855}.
+
+\bibitem[JM26]{JM}
+J.~J.~Jim\'enez and B.~Mian,
+\emph{Heavy-tailed spatial fluctuations for the parabolic Anderson model
+with $\alpha$-stable L\'evy noise}, preprint (2026).
+\href{https://arxiv.org/abs/2612.19663v1}{arXiv:2612.19663v1}.
+
+\bibitem[LFL23]{LFL}
+T.~Li, H.~Fu and X.~Liu,
+\emph{On the limit distribution for stochastic differential equations
+driven by cylindrical non-symmetric $\alpha$-stable L\'evy processes},
+Stoch. Dyn. \textbf{23} (2023), 2340006.
+\href{https://arxiv.org/abs/2302.08693}{arXiv:2302.08693}.
+
+\bibitem[LP18]{LP}
+G.~Last and M.~Penrose, \emph{Lectures on the Poisson Process}, Institute of Mathematical Statistics Textbooks, vol.~7, Cambridge University Press, Cambridge, 2018. \href{https://doi.org/10.1017/9781316104477}{DOI}.
+
+\bibitem[NN23]{NN}
+S.~Nakajima and M.~Nakashima, \emph{Fluctuations of two-dimensional stochastic heat equation and KPZ equation in subcritical regime for general initial conditions}, Electron.\ J.\ Probab.\ \textbf{28} (2023), paper no.~1. \href{https://doi.org/10.1214/22-EJP885}{DOI}.
+
+\bibitem[SW14]{SW}
+A.~Saumard and J.~A.~Wellner, \emph{Log-concavity and strong log-concavity: a review}, Stat.\ Surv.\ \textbf{8} (2014), 45--114. \href{https://doi.org/10.1214/14-SS107}{DOI}.
+
+\end{thebibliography}
+\end{document}

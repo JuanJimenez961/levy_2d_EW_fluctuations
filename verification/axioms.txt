@@ -1,0 +1,1117 @@
+'NonlinearEW.White.Profile.flat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.Profile.full_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.Profile.full_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.normalized_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.tendsto_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.gaussian_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.Data.affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.Data.affine_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.Probe.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.Probe.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.Probe.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.weak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonlinearEW.Flat.joint_limit.{u_2, u_3} {ι : Type u_2} [Fintype ι] [DecidableEq ι] {α β : ℕ → ℝ} {Ω : ℕ → Type u_3}
+  [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] (D : ι → Flat.Probe)
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds 0)) :
+  MeasureTheory.TendstoInDistribution (fun n => Joint.vector fun i => (D i).fluctuation (N n) (α n) (β n)) Filter.atTop
+    id P
+    (ProbabilityTheory.multivariateGaussian 0
+      (Matrix.of fun i j => ∫ (q : StablePAM.SpaceTime 2), (D i).phi q * (D j).phi q))
+'NonlinearEW.Stein.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.wasserstein_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.wasserstein_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.two_frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonlinearEW.Flat.wasserstein_limit.{u_1} (D : Flat.Probe) {α β : ℕ → ℝ} {Ω : ℕ → Type u_1}
+  [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds 0))
+  (hv : 0 < D.data.o.asTest.variance) :
+  Filter.Tendsto
+    (fun n =>
+      StablePAM.wassersteinOne (MeasureTheory.Measure.map (D.fluctuation (N n) (α n) (β n)) (P n))
+        (ProbabilityTheory.gaussianReal 0 D.data.o.asTest.variance))
+    Filter.atTop (nhds 0)
+'NonlinearEW.exists_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Joint.joint_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.remove_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.compInt_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.Profile.tested_remainder_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.Profile.tested_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.Profile.step_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.Data.oneCost_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Joint.noise_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonlinearEW.Joint.noise_limit.{u_1, u_3} {ι : Type u_1} [Fintype ι] {d : ℕ} [DecidableEq ι] {α : ℕ → ℝ}
+  {Ω : ℕ → Type u_3} [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) (StablePAM.Atom (Fin d → ℝ))}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] {X : ι → (n : ℕ) → Ω n → ℝ} (B : ι → Test d)
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity d (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hX : ∀ (i : ι) (n : ℕ), NonlinearEW.IsIntegral (B i) (α n) (N n) (P n) (X i n)) :
+  MeasureTheory.TendstoInDistribution (fun n => Joint.vector fun i => X i n) Filter.atTop id P
+    (ProbabilityTheory.multivariateGaussian 0 (Joint.gram B))
+'NonlinearEW.symbol_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.symbol_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.White.centered_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.comparison_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.wasserstein_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonlinearEW.Flat.wasserstein_small.{u_1} {α β : ℕ → ℝ} (D : Flat.Probe) {Ω : ℕ → Type u_1}
+  [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n)) / (2 - α n) ^ 2) Filter.atTop (nhds 0))
+  (hv : 0 < D.data.o.asTest.variance) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ENNReal.ofReal (c * (2 - α n)) ≤
+              StablePAM.wassersteinOne (MeasureTheory.Measure.map (D.fluctuation (N n) (α n) (β n)) (P n))
+                (ProbabilityTheory.gaussianReal 0 D.data.o.asTest.variance) ∧
+            StablePAM.wassersteinOne (MeasureTheory.Measure.map (D.fluctuation (N n) (α n) (β n)) (P n))
+                (ProbabilityTheory.gaussianReal 0 D.data.o.asTest.variance) ≤
+              ENNReal.ofReal (C * (2 - α n))
+'NonlinearEW.Flat.wasserstein_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.errorScale_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonlinearEW.Flat.wasserstein_power.{u_1} {α β : ℕ → ℝ} (D : Flat.Probe) {Ω : ℕ → Type u_1}
+  [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds 0))
+  (hv : 0 < D.data.o.asTest.variance) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        StablePAM.wassersteinOne (MeasureTheory.Measure.map (D.fluctuation (N n) (α n) (β n)) (P n))
+            (ProbabilityTheory.gaussianReal 0 D.data.o.asTest.variance) ≤
+          ENNReal.ofReal (C * Flat.errorScale (α n) (β n))
+'NonlinearEW.White.Data.oneCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Stein.compared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.perturbed_wasserstein_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.joint_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Transport.levy_to_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Transport.mild_daniell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Configuration.mecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Canonical.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Canonical.heat_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.joint_cutoff_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.joint_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.JointSample.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Band.nested_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Marked.compensated_power_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.compInt_power_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.cutlemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.flat_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.point_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.error_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.variance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.mild_weak_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.mild_small_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sobolev.local_noise_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.noise_distribution_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.noise_cutoff_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.noise_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.NoiseSample.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Companion.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.spatial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.spatial_ew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.LimitLaw.no_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.scalar_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Threshold.joint_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Threshold.scalar_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.mild_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.point_lognormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sobolev.Planar.local_mild_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sobolev.Combined.joint_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.sigma_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Canonical.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.distribution_driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.distribution_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.distribution_measure_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.joint_driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.spatial_cutoff_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.spatial_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.DistributionSample.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Companion.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Threshold.gaussian_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Threshold.unmodified_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Threshold.tightness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Threshold.critical_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Threshold.scale_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.subcritical_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Cells.properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Concentration.small_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Cells.small_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.strictMonoOn_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.sharp_upper_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Bias.uniform_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.Point.escape_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Thinning.escape_of_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.ew_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.coupling_gaussian_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.slope_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.linear_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.betaStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.linear_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.signed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.eventual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Hilbert.exists_integrals_gaussian_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Hilbert.joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Hilbert.driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Hilbert.countable_driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.StrongSpace.noise_driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Hilbert.half_space_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Hilbert.half_space_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Hilbert.IsIntegral.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.polynomial_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.A_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.AdmissibleData.point_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.AdmissibleData.spatial_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.region_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.admissible_of_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.Endpoint.of_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.Endpoint.of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.AdmissibleData.signed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.AdmissibleData.signed_spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.AdmissibleData.bridge_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.AdmissibleData.point_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.AdmissibleData.bridge_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.AdmissibleData.window_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.bad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.proposition_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.bridge_prop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.uniform_bridge_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.ExpData.relative_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.ExpData.bridge_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.ExpData.point_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.ExpData.signed_point_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.ExpData.signed_spatial_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.uniform_bridge_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.PowerWindow.point_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.PowerWindow.test_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.approximant_exp_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.Moment.orderedL2_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.tuned_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.tuned_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.tuned_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.observed_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.spatial_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.normal_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.Observations.Estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.Observations.S_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.Observations.S_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.Observations.S_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.Observations.X_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.Approach.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.Approach.point_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.flat_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.Rate.strongflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Ordered.Rate.strongflat_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.characteristic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.lost_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.kept_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.fixed_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.smooth_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.second_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.retained_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.second_fourth_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.retained_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.absolute_contraction_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.weightedMass_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Expansion.keptMass_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.mixed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.one_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.two_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.capped_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.nonlinear_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.Point.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.Point.score_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.Point.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Bias.sharp_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Bias.band_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Thin.dense_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Bias.linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Bias.normalized_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Cells.full_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Cells.logCDF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.frequency_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.frequency_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.linear_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.real_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.frequency_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.Correction.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.joint_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.joint_tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.FlatCase.extra_noise_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Coupled.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Coupled.output_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Coupled.projected_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.CoupledFirst.l1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.CoupledLaw.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.CoupledLaw.vector_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Coupled.space_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Coupled.noise_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Coupled.output_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Coupled.mixed_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Transport.daniell_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Transport.raw_isIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Transport.compensated_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Transport.input_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Transport.white_joint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Flat.joint_noise_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.tendsto_sigma_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Positive.tendsto_sigma_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.Root.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.Root.past_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Compensator.Point.collapse_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Thinning.collapse_of_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Thinning.score_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.witness_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlinearEW.Sharp.tangent_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonlinearEW.FlatCase.joint_positive.{u_1, u_2} {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2)
+  (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2)) {g : ℝ} (hg : g ∈ Set.Ico 0 Positive.critical)
+  (hl : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds g)) {ι : Type u_1} {κ : Type u_2}
+  [Countable ι] [Countable κ] {T : ι → ℝ} {q r : ℝ} (hq : 3 / 2 < q) (hr : 0 < r) (ht : ∀ (i : ι), 0 < T i)
+  (D : κ → Flat.Probe) :
+  ∃ X Y,
+    (∀ (n : ℕ), StrongSpace.JointSample (FlatCase.N (α n)) (FlatCase.P (α n)) (α n) (β n) hq ht D (X n)) ∧
+      Measurable Y ∧
+        (∀ (c : Sobolev.Combined.Choice ι κ),
+            StrongSpace.jointRead c ∘ Y =ᵐ[Coupled.probability] Coupled.mixed g ht D c) ∧
+          (∀ᵐ (ω : Coupled.Ω) ∂Coupled.probability,
+              StrongSpace.RealAction (Y ω).1.action ∧
+                StrongSpace.PositiveSupport (Y ω).1.action ∧
+                  ∀ (i : ι),
+                    StrongSpace.RealAction ((Y ω).2.1 i).action ∧
+                      ¬Sobolev.Multiplier.SquareLocal ((Y ω).2.1 i).action) ∧
+            MeasureTheory.TendstoInDistribution X Filter.atTop Y (fun n => FlatCase.P (α n)) Coupled.probability
+NonlinearEW.FlatCase.joint_tested.{u_1, u_2} {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2)
+  (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2)) {g : ℝ} (hg : g ∈ Set.Ico 0 Positive.critical)
+  (hl : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds g)) {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (G : ι → Test 2) (hG : ∀ (i : ι), Transport.future (G i))
+  (D : κ → Flat.Probe) :
+  ∃ X,
+    (∀ (i : ι) (n : ℕ), (FlatCase.ξ ⋯ ⋯).Extension (Transport.input (FlatCase.Ω (α n)) (α n) (G i)) (X i n)) ∧
+      MeasureTheory.TendstoInDistribution
+        (fun n => Joint.vector (Sum.elim (fun i => X i n) fun j => FlatCase.observed (α n) (β n) (D j))) Filter.atTop
+        (Joint.vector (Sum.elim (fun i => Coupled.W (G i)) fun j => Coupled.output g (D j))) (fun n => FlatCase.P (α n))
+        Coupled.probability
+NonlinearEW.CoupledLaw.vector_all.{u_3, u_4, u_5} {Ω : ℕ → Type u_3} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) (StablePAM.Atom Positive.Plane)}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] {α β : ℕ → ℝ} {g : ℝ}
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hl : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds g))
+  (hg₀ : g ∈ Set.Ico 0 Positive.critical) {I : Type u_4} {K : Type u_5} [Fintype I] [DecidableEq I] [Fintype K]
+  [DecidableEq K] (G : I → Test 2) (hG : ∀ (i : I), Transport.future (G i)) (D : K → Flat.Probe)
+  (X : I → (n : ℕ) → Ω n → ℝ) (hX : ∀ (i : I) (n : ℕ), NonlinearEW.IsIntegral (G i) (α n) (N n) (P n) (X i n)) :
+  MeasureTheory.TendstoInDistribution
+    (fun n => Joint.vector (Sum.elim (fun i => X i n) fun j => (D j).fluctuation (N n) (α n) (β n))) Filter.atTop
+    (Joint.vector (Sum.elim (fun i => Coupled.W (G i)) fun j => Coupled.output g (D j))) P Coupled.probability
+NonlinearEW.Coupled.output_cutoff.{u, w} {ι : Type u} {κ : Type w} {T : ι → ℝ} {r : ℝ} {D : κ → Flat.Probe} {q g₀ : ℝ}
+  {ht : ∀ (i : ι), 0 < T i} {Y : Coupled.Ω → StrongSpace.JointState ι κ q r} (hm : Measurable Y)
+  (hY :
+    ∀ (c : Sobolev.Combined.Choice ι κ), StrongSpace.jointRead c ∘ Y =ᵐ[Coupled.probability] Coupled.mixed g₀ ht D c)
+  (hr : 0 < r) (i : ι) (φ : Sobolev.Cutoff Sobolev.Space2) :
+  ∃ U,
+    Hilbert.IsWhiteIntegral (Sobolev.Planar.heatInput hr φ ⋯) (Canonical.W 2) U ∧
+      (fun ω => ((Y ω).2.1 i).sectionAt φ) =ᵐ[Coupled.probability] fun ω => U ω.1 + √(Positive.variance g₀ - 1) • U ω.2
+NonlinearEW.FlatCase.frequency_expansion {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2)
+  (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds 0)) (D : Flat.Probe) {u : ℝ}
+  (hu : 0 < u) :
+  Filter.Tendsto
+    (fun n =>
+      Sharp.Correction.frequencyError D (MeasureTheory.Measure.map (FlatCase.observed (α n) (β n) D) (FlatCase.P (α n)))
+        (2 - α n) (α n * β n ^ α n / (2 - α n) ^ 2) u)
+    Filter.atTop (nhds 0)
+NonlinearEW.FlatCase.frequency_lower {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2)
+  (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds 0)) (D : Flat.Probe)
+  (hh : 0 < ∫ (x : Space 2), D.h x ^ 2) :
+  0 < Sharp.Correction.frequencyGap D ∧
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ENNReal.ofReal (Sharp.Correction.frequencyGap D * (2 - α n + α n * β n ^ α n / (2 - α n) ^ 2)) ≤
+        StablePAM.wassersteinOne (MeasureTheory.Measure.map (FlatCase.observed (α n) (β n) D) (FlatCase.P (α n)))
+          (MeasureTheory.Measure.map (FlatCase.V 0 D) (Canonical.probability 2))
+NonlinearEW.FlatCase.signed_rate {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2)
+  (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds 0)) (D : Flat.Probe)
+  (hh : 0 < ∫ (x : Space 2), D.h x ^ 2) :
+  0 < Sharp.Correction.frequencyGap D ∧
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      have B := 2 - α n + α n * β n ^ α n / (2 - α n) ^ 2;
+      have d :=
+        StablePAM.wassersteinOne (MeasureTheory.Measure.map (FlatCase.observed (α n) (β n) D) (FlatCase.P (α n)))
+          (MeasureTheory.Measure.map (FlatCase.V 0 D) (Canonical.probability 2));
+      ENNReal.ofReal (Sharp.Correction.frequencyGap D * B) ≤ d ∧ d ≤ ENNReal.ofReal (Sharp.upperConst D * B)
+NonlinearEW.Sharp.Correction.nonlinear_limit.{u_2} {Ω : ℕ → Type u_2} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z} [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  {α β : ℕ → ℝ} (D : Flat.Probe)
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds 0)) (u : ℝ) :
+  Filter.Tendsto
+    (fun n =>
+      ((Sharp.Correction.fullCF D (P n) (N n) (α n) (β n) u).re - (signedCF D.data.o.asTest (α n) u).re +
+          Sharp.Correction.nonlinearTerm D u (g (α n) (White.strength (α n) (β n)))) /
+        (2 - α n + g (α n) (White.strength (α n) (β n))))
+    Filter.atTop (nhds 0)
+NonlinearEW.Sharp.Expansion.retained_variance.{u_1} (D : Flat.Probe) {M : ℝ} {Ω : ℕ → Type u_1}
+  [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] {α β : ℕ → ℝ}
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds 0)) (hM : 1 ≤ M) :
+  Filter.Tendsto
+      (fun n =>
+        (∫ (ω : Ω n),
+              Sharp.Expansion.second D (P n) (N n) (α n) (β n) (Sharp.Expansion.ceiling (α n) M)
+                  (Sharp.Expansion.gap (α n)) ω ^
+                2 ∂P n -
+            ↑D.data.o.asTest.variance / (2 * Real.pi) * g (α n) (White.strength (α n) (β n))) /
+          (2 - α n + g (α n) (White.strength (α n) (β n))))
+      Filter.atTop (nhds 0) ∧
+    (fun n => Sharp.Expansion.symmetricWeightedMass D (α n) (β n) M) =O[Filter.atTop] fun n =>
+      (2 - α n) * g (α n) (White.strength (α n) (β n))
+NonlinearEW.Sharp.Expansion.retained_contraction {α β M : ℝ} (D : Flat.Probe) (hα : 1 < α) (h₂ : α < 2) (hβ : 0 < β)
+  (hM : 1 ≤ M) :
+  MeasureTheory.MemLp (Sharp.Expansion.contracted D α β M) 2 (StablePAM.intensity 2 α) ∧
+    (MeasureTheory.eLpNorm (Sharp.Expansion.contracted D α β M) 2 (StablePAM.intensity 2 α)).toReal ≤
+      √(Sharp.Expansion.contractionConstant D M) * White.fluctScale α β
+NonlinearEW.Sharp.Expansion.absolute_contraction_square {α β M : ℝ} (D : Flat.Probe) (hα : 1 < α) (h₂ : α < 2)
+  (hβ : 0 < β) (hM : 1 ≤ M) :
+  Sharp.Correction.Budget (StablePAM.intensity 2 α)
+    (fun z =>
+      (∫ (y : StablePAM.Atom (Fin 2 → ℝ)),
+          |Sharp.Expansion.symmetricKept D α β M z y *
+              Sharp.q D α 0 (Sharp.Expansion.ceiling α M) y| ∂StablePAM.intensity 2 α) ^
+        2)
+    (Sharp.Expansion.contractionConstant D M * White.fluctScale α β ^ 2)
+NonlinearEW.Sharp.Expansion.second_fourth_limit.{u_1} (D : Flat.Probe) {M : ℝ} {Ω : ℕ → Type u_1}
+  [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] {α β : ℕ → ℝ}
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds 0)) (hM : 1 ≤ M) :
+  Filter.Tendsto
+    (fun n =>
+      (∫ (ω : Ω n),
+          Sharp.Expansion.second D (P n) (N n) (α n) (β n) (Sharp.Expansion.ceiling (α n) M) (Sharp.Expansion.gap (α n))
+              ω ^
+            4 ∂P n) /
+        g (α n) (White.strength (α n) (β n)))
+    Filter.atTop (nhds 0)
+NonlinearEW.StrongSpace.spatial_cutoff_white.{u, w, u_1} {ι : Type u} {κ : Type w} {T : ι → ℝ} {r : ℝ}
+  {D : κ → Flat.Probe} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {ξ : LevyIntegration.Noise 2 P}
+  {W : ξ.Isonormal} {g₀ : ℝ} {ht : ∀ (i : ι), 0 < T i} (hr : 0 < r) {Y : Ω → StrongSpace.DistributionState ι κ r}
+  (hm : Measurable Y)
+  (hY : ∀ (c : StrongSpace.Choice ι κ), StrongSpace.evaluate c ∘ Y =ᵐ[P] StrongSpace.ew W g₀ (StrongSpace.probe ht D c))
+  (i : ι) (φ : Sobolev.Cutoff Sobolev.Space2) :
+  Hilbert.IsWhiteIntegral (StrongSpace.heatResponse g₀ hr ⋯ φ) W fun ω => ((Y ω).1 i).sectionAt φ
+NonlinearEW.Hilbert.IsIntegral.normalization.{u_1, u_3} {d : ℕ} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [MeasurableSpace H] [BorelSpace H] {F : Hilbert.Input d H} {α β : ℝ} {Ω : Type u_3}
+  [MeasurableSpace Ω] {N : ProbabilityTheory.Kernel Ω (StablePAM.Atom (Fin d → ℝ))} {P : MeasureTheory.Measure Ω}
+  {X : Ω → H} (hX : Hilbert.IsIntegral F α N P X) (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity d α))
+  (ha : 1 < α) (hb : α < 2) (hβ : 0 < β) :
+  ProbabilityTheory.SatisfiesMecke (N.map ⇑(Hilbert.rescale d hβ)) P (Hilbert.rescaledIntensity d α β) ∧
+    ∃ Z V,
+      Hilbert.IsRawIntegral F (StablePAM.intensity d α) N P Z ∧
+        Hilbert.IsRawIntegral F (Hilbert.rescaledIntensity d α β) (N.map ⇑(Hilbert.rescale d hβ)) P V ∧
+          ∀ (ω : Ω), X ω = noiseScale α • Z ω ∧ X ω = (scale α (α * β ^ α))⁻¹ • V ω
+NonlinearEW.FlatCase.mild {α β : ℝ} (ha : 1 < α) (hb : α < 2) (hβ : 0 < β) (t : NNReal) (x : Space 2) :
+  (FlatCase.ξ ha hb).DaniellIntegrable (Transport.integrand α β (FlatCase.N α) (↑t, x)) ∧
+    (FlatCase.ξ ha hb).Extension (Transport.integrand α β (FlatCase.N α) (↑t, x)) fun ω => FlatCase.u α β t x ω - 1
+NonlinearEW.FlatCase.mass {α β : ℝ} (ha : 1 < α) (hb : α < 2) (hβ : 0 < β) (t : NNReal) (x : Space 2) :
+  MeasureTheory.Integrable (FlatCase.u α β t x) (FlatCase.P α) ∧
+    ∫ (ω : FlatCase.Ω α), FlatCase.u α β t x ω ∂FlatCase.P α = 1
+NonlinearEW.FlatCase.joint.{u_1, u_2} {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2)
+  (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2)) {ι : Type u_1} {κ : Type u_2} [Countable ι]
+  [Countable κ] {T : ι → ℝ} {q r : ℝ} (hl : Filter.Tendsto (fun n => β n / (2 - α n)) Filter.atTop (nhds 0))
+  (hq : 3 / 2 < q) (hr : 0 < r) (ht : ∀ (i : ι), 0 < T i) (D : κ → Flat.Probe) :
+  ∃ X Y,
+    (∀ (n : ℕ), StrongSpace.JointSample (FlatCase.N (α n)) (FlatCase.P (α n)) (α n) (β n) hq ht D (X n)) ∧
+      Measurable Y ∧
+        (∀ (c : Sobolev.Combined.Choice ι κ),
+            StrongSpace.jointRead c ∘ Y =ᵐ[Canonical.probability 2]
+              Transport.white (Canonical.W 2) (Sobolev.Combined.kernel ht D c)) ∧
+          (∀ᵐ (ω : Canonical.Ω 2) ∂Canonical.probability 2,
+              ∀ (i : ι), ¬Sobolev.Multiplier.SquareLocal ((Y ω).2.1 i).action) ∧
+            MeasureTheory.TendstoInDistribution X Filter.atTop Y (fun n => FlatCase.P (α n)) (Canonical.probability 2)
+NonlinearEW.FlatCase.tested.{u_1} {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2)
+  (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2)) {g : ℝ} (hg : g ∈ Set.Ico 0 Positive.critical)
+  (hl : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds g)) {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] (D : ι → Flat.Probe) :
+  MeasureTheory.TendstoInDistribution (fun n => Joint.vector fun i => FlatCase.observed (α n) (β n) (D i)) Filter.atTop
+    (Joint.vector fun i => FlatCase.V g (D i)) (fun n => FlatCase.P (α n)) (Canonical.probability 2)
+NonlinearEW.FlatCase.main.{u_1, u_2} {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2)
+  (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2)) {g : ℝ} (hg : g ∈ Set.Ico 0 Positive.critical)
+  (hl : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds g)) {ι : Type u_1} {κ : Type u_2}
+  [Countable ι] [Countable κ] {T : ι → ℝ} {r : ℝ} (hr : 0 < r) (ht : ∀ (i : ι), 0 < T i) (D : κ → Flat.Probe) :
+  (∃ X Y,
+      (∀ (n : ℕ), StrongSpace.DistributionSample (FlatCase.N (α n)) (FlatCase.P (α n)) (α n) (β n) ht D (X n)) ∧
+        Measurable Y ∧
+          (∀ (c : StrongSpace.Choice ι κ),
+              StrongSpace.evaluate c ∘ Y =ᵐ[Canonical.probability 2] FlatCase.V g (StrongSpace.probe ht D c)) ∧
+            (∀ᵐ (ω : Canonical.Ω 2) ∂Canonical.probability 2,
+                ∀ (i : ι), ¬Sobolev.Multiplier.SquareLocal ((Y ω).1 i).action) ∧
+              MeasureTheory.TendstoInDistribution X Filter.atTop Y (fun n => FlatCase.P (α n))
+                (Canonical.probability 2)) ∧
+    ∀ (t : NNReal),
+      0 < t →
+        ∀ (x : Space 2),
+          MeasureTheory.TendstoInDistribution (fun n => FlatCase.u (α n) (β n) t x) Filter.atTop (Thinning.lognormal g)
+            (fun n => FlatCase.P (α n)) (ProbabilityTheory.gaussianReal 0 1)
+NonlinearEW.FlatCase.sharp {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n)
+  (h : Filter.Tendsto α Filter.atTop (nhds 2)) (D : Flat.Probe) (hn : ∀ (x : Space 2), 0 ≤ D.h x)
+  (hm : 0 < ∫ (x : Space 2), D.h x) :
+  have Y := fun n => FlatCase.observed (α n) (β n) D;
+  have G := fun n => α n * β n ^ α n / (2 - α n) ^ 2;
+  (Filter.Tendsto (fun n => (α n * β n ^ α n / (2 - α n)) ^ (α n)⁻¹) Filter.atTop (nhds 0) →
+      (MeasureTheory.IsTightMeasureSet (Set.range fun n => MeasureTheory.Measure.map (Y n) (FlatCase.P (α n))) ↔
+          Threshold.below G) ∧
+        (Threshold.above G →
+          ∀ (R : ℝ),
+            0 < R → Filter.Tendsto (fun n => (FlatCase.P (α n)).real {ω | |Y n ω| ≤ R}) Filter.atTop (nhds 0))) ∧
+    (MeasureTheory.TendstoInDistribution Y Filter.atTop (FlatCase.V 0 D) (fun n => FlatCase.P (α n))
+          (Canonical.probability 2) ↔
+        Filter.Tendsto G Filter.atTop (nhds 0)) ∧
+      (Filter.Tendsto G Filter.atTop (nhds 0) →
+        ∃ c C,
+          0 < c ∧
+            c < C ∧
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                have rate := 2 - α n + G n;
+                have distance :=
+                  StablePAM.wassersteinOne (MeasureTheory.Measure.map (Y n) (FlatCase.P (α n)))
+                    (MeasureTheory.Measure.map (FlatCase.V 0 D) (Canonical.probability 2));
+                ENNReal.ofReal (c * rate) ≤ distance ∧ distance ≤ ENNReal.ofReal (C * rate))
+NonlinearEW.FlatCase.ew_iff {α β : ℕ → ℝ} (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n)
+  (h : Filter.Tendsto α Filter.atTop (nhds 2)) {g : ℝ} (hg : g ∈ Set.Ico 0 Positive.critical) (D : Flat.Probe)
+  (hn : ∀ (x : Space 2), 0 ≤ D.h x) (hm : 0 < ∫ (x : Space 2), D.h x) :
+  MeasureTheory.TendstoInDistribution (fun n => FlatCase.observed (α n) (β n) D) Filter.atTop (FlatCase.V g D)
+      (fun n => FlatCase.P (α n)) (Canonical.probability 2) ↔
+    Filter.Tendsto (fun n => β n / (2 - α n)) Filter.atTop (nhds √(g / 2))
+NonlinearEW.Positive.spatial_normal.{u, v} {G T D D₁ c₀ H V R : ℝ} (hG : G ∈ Set.Ioo 0 Positive.critical) (hT : 0 < T)
+  (hD : 0 < D) (hD₁ : 0 < D₁) (hc₀ : 0 < c₀) (hH : 0 ≤ H) (hV : 0 ≤ V) (hR : 0 ≤ R) (m : ℕ) :
+  ∃ s C,
+    0 < C ∧
+      ∀ᶠ (τ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ (α β κ : ℝ),
+          2 - α = τ →
+            0 < β →
+              c₀ * τ ^ D ≤ κ →
+                κ ≤ G →
+                  α * β ^ α = κ * τ ^ 2 →
+                    ∃ (r : Positive.Ready ⋯ α β κ (Positive.minimumCap T G / β) T G s.slack s.K c₀),
+                      ∀ {Ω : Type u} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                        [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+                        {N : ProbabilityTheory.Kernel Ω (StablePAM.Atom Positive.Plane)}
+                        [inst_2 : ProbabilityTheory.IsSFiniteKernel N]
+                        (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α)) {ι : Type v}
+                        [inst_3 : Fintype ι] (a : ι → Positive.Input T H V) (c : ι → ℝ) (hm : Fintype.card ι ≤ m)
+                        (hc : ∀ (i : ι), |c i| ≤ R), ∃ S, Positive.Observations.Estimates a c ⋯ hN r D₁ C S
+NonlinearEW.Ordered.Rate.strongflat.{u_2} {G D c : ℝ} (hG : G < Positive.critical) (hc : 0 < c) (hD : 0 < D) :
+  ∃ B,
+    0 < B ∧
+      ∀ᶠ (τ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ (α β κ : ℝ),
+          2 - α = τ →
+            0 < β →
+              c * τ ^ D ≤ κ →
+                κ ≤ G →
+                  α * β ^ α = κ * τ ^ 2 →
+                    ∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                      [MeasureTheory.IsProbabilityMeasure P] {N : ProbabilityTheory.Kernel Ω White.Profile.Z}
+                      [ProbabilityTheory.IsSFiniteKernel N],
+                      ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α) →
+                        StablePAM.wassersteinOne
+                            (MeasureTheory.Measure.map (fun ω => StablePAM.predictableSolution α β N (1, ω) 0) P)
+                            (MeasureTheory.Measure.map (Thinning.lognormal κ) (ProbabilityTheory.gaussianReal 0 1)) ≤
+                          ENNReal.ofReal (B * Ordered.Rate.flatRate κ τ)
+NonlinearEW.Companion.main.{u_1, u_2, u_3} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z} [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  {α β : ℕ → ℝ} (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n)))
+  (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n)
+  (h : Filter.Tendsto α Filter.atTop (nhds 2)) {g₀ : ℝ} (hg : g₀ ∈ Set.Ico 0 Positive.critical)
+  (hl : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds g₀)) {ι : Type u_2} {κ : Type u_3}
+  [Countable ι] [Countable κ] {r : ℝ} (hr : 0 < r) {T : ι → ℝ} (ht : ∀ (i : ι), 0 < T i) (D : κ → Flat.Probe) :
+  (∃ X ν,
+      (∀ (n : ℕ), StrongSpace.Sample (N n) (P n) (α n) (β n) ht D (X n)) ∧
+        StrongSpace.LimitLaw g₀ ht D ↑ν ∧
+          (∀ᵐ (v : StrongSpace.State ι κ r) ∂↑ν, ∀ (i : ι), ¬StrongSpace.LocalL2 (v.1 i)) ∧
+            MeasureTheory.TendstoInDistribution X Filter.atTop id P ↑ν) ∧
+    ∀ (t : ℝ) (ht : 0 < t) (x : Space 2),
+      MeasureTheory.TendstoInDistribution (fun n ω => StablePAM.predictableSolution (α n) (β n) (N n) (⟨t, ⋯⟩, ω) x)
+        Filter.atTop (Thinning.lognormal g₀) P (ProbabilityTheory.gaussianReal 0 1)
+NonlinearEW.Companion.sharp.{u_1} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z} [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  {α β : ℕ → ℝ} (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n)))
+  (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n)
+  (h : Filter.Tendsto α Filter.atTop (nhds 2)) (D : Flat.Probe) (hn : ∀ (x : Space 2), 0 ≤ D.h x)
+  (hm : 0 < ∫ (x : Space 2), D.h x) :
+  have Y := fun n => Flat.mildObservation D (N n) (α n) (β n);
+  have G := fun n => α n * β n ^ α n / (2 - α n) ^ 2;
+  let law := ProbabilityTheory.gaussianReal 0 D.data.o.asTest.variance;
+  (Filter.Tendsto (fun n => White.fluctScale (α n) (β n)) Filter.atTop (nhds 0) →
+      (MeasureTheory.IsTightMeasureSet (Set.range fun n => MeasureTheory.Measure.map (Y n) (P n)) ↔ Threshold.below G) ∧
+        (Threshold.above G →
+          ∀ (R : ℝ), 0 < R → Filter.Tendsto (fun n => (P n).real {ω | |Y n ω| ≤ R}) Filter.atTop (nhds 0))) ∧
+    (MeasureTheory.TendstoInDistribution Y Filter.atTop id P law ↔ Filter.Tendsto G Filter.atTop (nhds 0)) ∧
+      (Filter.Tendsto G Filter.atTop (nhds 0) →
+        ∃ c C,
+          0 < c ∧
+            c < C ∧
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                have rate := 2 - α n + G n;
+                have distance := StablePAM.wassersteinOne (MeasureTheory.Measure.map (Y n) (P n)) law;
+                ENNReal.ofReal (c * rate) ≤ distance ∧ distance ≤ ENNReal.ofReal (C * rate))
+NonlinearEW.Threshold.joint_mild.{u_1, u_2} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) (Compensator.Jump 2)}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] {α β : ℕ → ℝ}
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (hα : ∀ (n : ℕ), 1 < α n)
+  (h₂ : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (ht : Filter.Tendsto α Filter.atTop (nhds 2)) {ι : Type u_2}
+  [Fintype ι] [DecidableEq ι] (D : ι → Flat.Probe) {r : ℝ} (hr : r ∈ Set.Ico 0 Positive.critical)
+  (hl : Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds r)) :
+  MeasureTheory.TendstoInDistribution (fun n => Joint.vector fun i => Flat.mildObservation (D i) (N n) (α n) (β n))
+    Filter.atTop id P
+    (ProbabilityTheory.multivariateGaussian 0
+      (Matrix.of fun i j => Positive.variance r * ∫ (q : StablePAM.SpaceTime 2), (D i).phi q * (D j).phi q))
+NonlinearEW.Threshold.gaussian_iff.{u_1} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) (Compensator.Jump 2)}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] {α β : ℕ → ℝ}
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (hα : ∀ (n : ℕ), 1 < α n)
+  (h₂ : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (ht : Filter.Tendsto α Filter.atTop (nhds 2)) (D : Flat.Probe)
+  (hn : ∀ (x : Space 2), 0 ≤ D.h x) (hμ : 0 < ∫ (x : Space 2), D.h x) {r : ℝ} (hr : r ∈ Set.Ico 0 Positive.critical) :
+  MeasureTheory.TendstoInDistribution (fun n => Flat.mildObservation D (N n) (α n) (β n)) Filter.atTop id P
+      (ProbabilityTheory.gaussianReal 0 ((Positive.variance r).toNNReal * Sharp.variance D)) ↔
+    Filter.Tendsto (fun n => α n * β n ^ α n / (2 - α n) ^ 2) Filter.atTop (nhds r)
+NonlinearEW.Ordered.mild_point.{u_1} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z} [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  {α β : ℕ → ℝ} {v : ℝ} (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n)))
+  (ha : ∀ (n : ℕ), 1 < α n) (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n)
+  (ht : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hk : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds v))
+  (hv : v ∈ Set.Ico 0 Positive.critical) (t : ℝ) (hpos : 0 < t) (x : Space 2) :
+  MeasureTheory.TendstoInDistribution (fun n ω => StablePAM.predictableSolution (α n) (β n) (N n) (⟨t, ⋯⟩, ω) x)
+    Filter.atTop (Thinning.lognormal v) P (ProbabilityTheory.gaussianReal 0 1)
+NonlinearEW.StrongSpace.spatial_ew.{u, w, u_1, u_2, u_3} {ι : Type u} {κ : Type w} {T : ι → ℝ} {r : ℝ} [Countable ι]
+  [Countable κ] {α β : ℕ → ℝ} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z} [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2)) {g₀ : ℝ}
+  (hg₀ : g₀ ∈ Set.Ico 0 Positive.critical)
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds g₀)) (hr : 0 < r)
+  (ht : ∀ (i : ι), 0 < T i) (D : κ → Flat.Probe) {Ω' : Type u_2} [MeasurableSpace Ω'] {P' : MeasureTheory.Measure Ω'}
+  {ξ : LevyIntegration.Noise 2 P'} (W : ξ.Isonormal) :
+  ∃ X ν,
+    (∀ (n : ℕ), StrongSpace.Sample (N n) (P n) (α n) (β n) ht D (X n)) ∧
+      StrongSpace.LimitLaw g₀ ht D ↑ν ∧
+        (∀ {J : Type u_3} [Fintype J] (c : J → StrongSpace.Choice ι κ),
+            MeasureTheory.Measure.map (Joint.vector (StrongSpace.read ∘ c)) ↑ν =
+              MeasureTheory.Measure.map (Joint.vector fun j => StrongSpace.ew W g₀ (StrongSpace.probe ht D (c j))) P') ∧
+          (∀ᵐ (v : StrongSpace.State ι κ r) ∂↑ν, ∀ (i : ι), ¬StrongSpace.LocalL2 (v.1 i)) ∧
+            MeasureTheory.TendstoInDistribution X Filter.atTop id P ↑ν
+NonlinearEW.Sharp.Expansion.second_order.{u_1} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z} [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  {α β : ℕ → ℝ} {M : ℝ} (D : Flat.Probe)
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds 0)) (hM : 1 ≤ M) (u : ℝ) :
+  Filter.Tendsto
+    (fun n => Sharp.Expansion.difference D (P n) (N n) (α n) (β n) M u / ↑(g (α n) (White.strength (α n) (β n))))
+    Filter.atTop (nhds 0)
+NonlinearEW.Flat.flat_mild.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {N : ProbabilityTheory.Kernel Ω White.Profile.Z}
+  [ProbabilityTheory.IsSFiniteKernel N] {α β : ℝ} (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α))
+  (ha : 1 < α) (hb : α < 2) (hβ : 0 ≤ β) :
+  (Measurable fun v => StablePAM.predictableSolution α β N v.1 v.2) ∧
+    ∀ (t : NNReal) (x : Space 2),
+      (White.Profile.flat.full N α β (↑t, x) =ᵐ[P] fun ω => StablePAM.predictableSolution α β N (t, ω) x) ∧
+        (∃! I,
+            MeasureTheory.TendstoInMeasure P (fun a => StablePAM.predictableCutoffConvolution N α β a (↑t, x))
+              (nhdsWithin 0 (Set.Ioi 0)) ↑I) ∧
+          ∀ (I : Ω →ₘ[P] ℝ),
+            MeasureTheory.TendstoInMeasure P (fun a => StablePAM.predictableCutoffConvolution N α β a (↑t, x))
+                (nhdsWithin 0 (Set.Ioi 0)) ↑I →
+              ∀ᵐ (ω : Ω) ∂P, StablePAM.predictableSolution α β N (t, ω) x = 1 + ↑I ω
+NonlinearEW.Transport.mild_daniell.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] [P.IsComplete] {α : ℝ} {N : ProbabilityTheory.Kernel Ω (Transport.Raw d)}
+  [ProbabilityTheory.IsSFiniteKernel N] (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity d α))
+  (ha : 1 < α) (hb : α < 2) {β : ℝ} (hd : ↑d * (α - 1) / 2 < 1) (hβ : 0 ≤ β) (t : NNReal) (x : Fin d → ℝ) :
+  (Transport.basis hN ha hb).DaniellIntegrable (Transport.integrand α β N (↑t, x)) ∧
+    (Transport.basis hN ha hb).Extension (Transport.integrand α β N (↑t, x)) fun ω =>
+      StablePAM.predictableSolution α β N (t, ω) x - 1
+NonlinearEW.Transport.levy_to_white.{u_1, u_2, u_3, u_4} {Ω₀ : Type u_1} [MeasurableSpace Ω₀]
+  {P₀ : MeasureTheory.Measure Ω₀} [MeasureTheory.IsProbabilityMeasure P₀] {ξ : LevyIntegration.Noise 2 P₀}
+  (W : ξ.Isonormal) {ι : Type u_2} {κ : Type u_3} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] {α β : ℕ → ℝ}
+  {Ω : ℕ → Type u_4} [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] [∀ (n : ℕ), (P n).IsComplete]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z} [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  (G : ι → Test 2) (hG : ∀ (i : ι), Transport.future (G i)) (D : κ → Flat.Probe)
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => β n / (2 - α n)) Filter.atTop (nhds 0)) :
+  ∃ X,
+    (∀ (i : ι) (n : ℕ), (Transport.basis ⋯ ⋯ ⋯).Extension (Transport.input (Ω n) (α n) (G i)) (X i n)) ∧
+      (∀ (n : ℕ) (t : NNReal) (x : Fin 2 → ℝ),
+          (Transport.basis ⋯ ⋯ ⋯).Extension (Transport.integrand (α n) (β n) (N n) (↑t, x)) fun ω =>
+            StablePAM.predictableSolution (α n) (β n) (N n) (t, ω) x - 1) ∧
+        (∀ (i : ι),
+            W.toGaussianWhite.Integral (LevyIntegration.deterministic (Transport.test (G i)))
+              (Transport.white W (G i))) ∧
+          (∀ (j : κ),
+              W.toGaussianWhite.Integral
+                (LevyIntegration.deterministic fun y => (D j).phi ((Transport.coordinates 2).symm y))
+                (Transport.ew W (D j))) ∧
+            MeasureTheory.TendstoInDistribution
+              (fun n => Joint.vector (Sum.elim (fun i => X i n) fun j => Flat.mildObservation (D j) (N n) (α n) (β n)))
+              Filter.atTop (Joint.vector (Sum.elim (fun i => Transport.white W (G i)) fun j => Transport.ew W (D j))) P
+              P₀
+NonlinearEW.Sobolev.Combined.joint_convergence.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1} {κ : Type u_2} {q r : ℝ}
+  {T : ι → ℝ} [Countable ι] [Countable κ] {Ω' : Type u_3} [MeasurableSpace Ω'] {P' : MeasureTheory.Measure Ω'}
+  {ξ : LevyIntegration.Noise 2 P'} {α β : ℕ → ℝ} {Ω : ℕ → Type u_4} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z} [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (h₂ : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds 0)) (hq : 3 / 2 < q)
+  (hr : 0 < r) (ht : ∀ (i : ι), 0 < T i) (D : κ → Flat.Probe) (W : ξ.Isonormal) :
+  ∃ X ν,
+    (∀ (n : ℕ), Sobolev.Combined.Sample (N n) (P n) (α n) (β n) hq ht D (X n)) ∧
+      Sobolev.Combined.LimitLaw hq hr ht D ↑ν ∧
+        (∀ {J : Type u_5} [Fintype J] (c : J → Sobolev.Combined.Choice ι κ),
+            MeasureTheory.Measure.map (Joint.vector fun j => Sobolev.Combined.read (c j)) ↑ν =
+              MeasureTheory.Measure.map (Joint.vector fun j => Transport.white W (Sobolev.Combined.kernel ht D (c j)))
+                P') ∧
+          MeasureTheory.TendstoInDistribution X Filter.atTop id P ↑ν
+NonlinearEW.Positive.series {z : ℝ} (hz : z ∈ Set.Ioo 0 Positive.radius) :
+  HasSum (fun k => Positive.d k * z ^ k) (Positive.A z * Real.exp (Positive.A z)) ∧
+    HasSum (fun k => Positive.dFixed k * z ^ k) (Real.exp (Positive.A z)) ∧
+      z * deriv Positive.A z = Positive.A z * Real.exp (Positive.A z) ∧
+        Positive.GeometricTails Positive.d z ∧ Positive.GeometricTails Positive.dFixed z
+NonlinearEW.Cells.properties.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {N : ProbabilityTheory.Kernel Ω Cells.Point}
+  [ProbabilityTheory.IsSFiniteKernel N] {α β t : ℝ}
+  (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α)) (ha : 1 < α) (hb : 0 ≤ β) {h : Space 2 → ℝ}
+  (hal : α < 2) (ht : 0 ≤ t) (hm : Measurable h) (hi : MeasureTheory.Integrable h MeasureTheory.volume) {a : ℝ}
+  (hpos : 0 < a) :
+  have Y := fun ω => (∫ (x : Space 2), h x * (White.Profile.flat.full N α β (t, x) ω - 1)) / a;
+  MeasureTheory.Integrable Y P ∧ ∫ (ω : Ω), Y ω ∂P = 0 ∧ ((∀ (x : Space 2), 0 ≤ h x) → Concentration.LogCDF P Y)
+NonlinearEW.Concentration.small_ball.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {Y : Ω → ℝ} {r : ℝ} (hi : MeasureTheory.Integrable Y P)
+  (h0 : ∫ (ω : Ω), Y ω ∂P = 0) (h : Concentration.LogCDF P Y) (hr : 0 < r) (hm : r < (∫ (ω : Ω), |Y ω| ∂P) / 2) :
+  P.real {ω | |Y ω| ≤ r} ≤ 2 * r / ((∫ (ω : Ω), |Y ω| ∂P) / 2 - r)
+NonlinearEW.Cells.small_ball.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {N : ProbabilityTheory.Kernel Ω Cells.Point}
+  [ProbabilityTheory.IsSFiniteKernel N] {α β r : ℝ}
+  (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α)) (ha : 1 < α) (hal : α < 2) (hβ : 0 < β)
+  (D : Flat.Probe) (hn : ∀ (x : Space 2), 0 ≤ D.h x) (hr : 0 < r)
+  (hm : r < (∫ (ω : Ω), |D.fluctuation N α β ω| ∂P) / 2) :
+  P.real {ω | |D.fluctuation N α β ω| ≤ r} ≤ 2 * r / ((∫ (ω : Ω), |D.fluctuation N α β ω| ∂P) / 2 - r)
+NonlinearEW.Sharp.sharp_upper_mild.{u_2} (D : Flat.Probe) {α β : ℕ → ℝ} {Ω : ℕ → Type u_2}
+  [(n : ℕ) → MeasurableSpace (Ω n)] {P : (n : ℕ) → MeasureTheory.Measure (Ω n)}
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)]
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (ha : ∀ (n : ℕ), 1 < α n)
+  (hb : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (h : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hg : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds 0))
+  (hh : 0 < ∫ (x : Space 2), D.h x) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        StablePAM.wassersteinOne (MeasureTheory.Measure.map (Flat.mildObservation D (N n) (α n) (β n)) (P n))
+            (ProbabilityTheory.gaussianReal 0 D.data.o.asTest.variance) ≤
+          ENNReal.ofReal (C * (2 - α n + g (α n) (White.strength (α n) (β n))))
+NonlinearEW.Sharp.Bias.uniform_rate.{u_1} (D : Flat.Probe) (hh : 0 < ∫ (x : Space 2), D.h x) :
+  ∃ c C,
+    0 < c ∧
+      c < C ∧
+        ∀ {α β : ℕ → ℝ} {Ω : ℕ → Type u_1} [inst : (n : ℕ) → MeasurableSpace (Ω n)]
+          {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+          {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) White.Profile.Z}
+          [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)],
+          (∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) →
+            (∀ (n : ℕ), 1 < α n) →
+              (∀ (n : ℕ), α n < 2) →
+                (∀ (n : ℕ), 0 < β n) →
+                  Filter.Tendsto α Filter.atTop (nhds 2) →
+                    Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop (nhds 0) →
+                      ∀ᶠ (n : ℕ) in Filter.atTop,
+                        have rate := 2 - α n + g (α n) (White.strength (α n) (β n));
+                        have distance :=
+                          StablePAM.wassersteinOne
+                            (MeasureTheory.Measure.map (Flat.mildObservation D (N n) (α n) (β n)) (P n))
+                            (ProbabilityTheory.gaussianReal 0 D.data.o.asTest.variance);
+                        ENNReal.ofReal (c * rate) ≤ distance ∧ distance ≤ ENNReal.ofReal (C * rate)
+NonlinearEW.Ordered.bridge_prop.{u_2} {T G ρ v : ℝ} (hG : 0 < G) (hρ : 0 < ρ) (hT : 0 < T)
+  (hm : G * Real.exp ρ < Positive.critical) (hp : 1 < v) (hp' : v < 2) :
+  ∀ᶠ (τ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (α β κ : ℝ),
+      2 - α = τ →
+        0 < κ →
+          κ ≤ G →
+            0 < β →
+              α * β ^ α = κ * τ ^ 2 →
+                ∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                  [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+                  {N : ProbabilityTheory.Kernel Ω (StablePAM.Atom (Fin 2 → ℝ))}
+                  [inst_2 : ProbabilityTheory.IsSFiniteKernel N]
+                  (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α)) (t : ℝ),
+                  0 < t →
+                    t ≤ T →
+                      ∀ (x y : Fin 2 → ℝ),
+                        MeasureTheory.eLpNorm (Ordered.ratio N α β 0 y (t, x)) (ENNReal.ofReal v) P ≤
+                            ENNReal.ofReal (Ordered.uniformMoment G ρ T ^ (1 / v)) ∧
+                          ∃ (h : Ordered.AdmissibleData α β (Ordered.physicalCap α β ρ) t T κ G),
+                            MeasureTheory.eLpNorm (Ordered.ratio N α β 0 y (t, x) - h.bridge hN x y) (ENNReal.ofReal v)
+                                P ≤
+                              Ordered.expBound G ρ T α v (Ordered.startOrder v) 1 (Ordered.bridgeVariance G ρ T)
+NonlinearEW.Ordered.uniform_bridge_estimate.{u_2} {G ρ T p : ℝ} (hG : 0 < G) (hρ : 0 < ρ) (hT : 0 < T)
+  (hm : G * Real.exp ρ < Positive.critical) (hp : 1 < p) (hp' : p < 2) :
+  ∃ C c,
+    0 < C ∧
+      0 < c ∧
+        ∀ᶠ (τ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∀ (α β κ : ℝ),
+            2 - α = τ →
+              0 < κ →
+                κ ≤ G →
+                  0 < β →
+                    α * β ^ α = κ * τ ^ 2 →
+                      ∀ (t : ℝ),
+                        0 < t →
+                          t ≤ T →
+                            ∃ (A : Ordered.AdmissibleData α β (Ordered.physicalCap α β ρ) t T κ G),
+                              ∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                                [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+                                {N : ProbabilityTheory.Kernel Ω (StablePAM.Atom (Fin 2 → ℝ))}
+                                [inst_2 : ProbabilityTheory.IsSFiniteKernel N]
+                                (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α)) (x y : Fin 2 → ℝ),
+                                MeasureTheory.eLpNorm (Ordered.ratio N α β 0 y (t, x)) (ENNReal.ofReal p) P ≤
+                                    ENNReal.ofReal C ∧
+                                  MeasureTheory.eLpNorm (Ordered.ratio N α β 0 y (t, x) - A.bridge hN x y)
+                                      (ENNReal.ofReal p) P ≤
+                                    ENNReal.ofReal (C * Real.exp (-c / τ))
+NonlinearEW.Ordered.uniform_bridge_power.{u_2} {T G r ρ : ℝ} (hG : 0 < G) (hρ : 0 < ρ) (hT : 0 < T)
+  (hm : G * Real.exp ρ < Positive.critical) (hr : 1 < r) (hr' : r < 2) :
+  ∀ᶠ (τ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (α β κ : ℝ),
+      2 - α = τ →
+        0 < κ →
+          κ ≤ G →
+            0 < β →
+              α * β ^ α = κ * τ ^ 2 →
+                ∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                  [MeasureTheory.IsProbabilityMeasure P] {N : ProbabilityTheory.Kernel Ω (StablePAM.Atom (Fin 2 → ℝ))}
+                  [ProbabilityTheory.IsSFiniteKernel N],
+                  ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α) →
+                    ∀ (s : ℝ) (y : Fin 2 → ℝ) (q : ℝ × (Fin 2 → ℝ)),
+                      s < q.1 →
+                        q.1 - s ≤ T →
+                          ∫⁻ (ω : Ω), ‖Ordered.ratio N α β s y q ω‖ₑ ^ r ∂P ≤
+                            ENNReal.ofReal (Ordered.uniformMoment G ρ T)
+NonlinearEW.Compensator.Point.score_power.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {N : ProbabilityTheory.Kernel Ω (Compensator.Jump 2)}
+  [ProbabilityTheory.IsSFiniteKernel N] {α β t : ℝ}
+  (hN : ProbabilityTheory.SatisfiesMecke N P (StablePAM.intensity 2 α)) (hα : 1 < α) (h₂ : α < 2) (hβ : 0 < β)
+  (ht : 0 < t) (x : Space 2) :
+  Thinning.score P N α β (t, x) ^ 6 * (t ^ (2 - α) * g α (White.strength α β)) ≤ Compensator.Point.powerConst
+NonlinearEW.Compensator.Point.escape_atTop.{u_1} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) (Compensator.Jump 2)}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] {α β : ℕ → ℝ}
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (hα : ∀ (n : ℕ), 1 < α n)
+  (h₂ : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (ht : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hs : Filter.Tendsto (fun n => White.fluctScale (α n) (β n)) Filter.atTop (nhds 0))
+  (hd : Filter.Tendsto (fun n => g (α n) (White.strength (α n) (β n))) Filter.atTop Filter.atTop) (D : Flat.Probe)
+  (hn : ∀ (x : Space 2), 0 ≤ D.h x) (hμ : 0 < Compensator.mass D) {r : ℝ} (hr : 0 < r) :
+  Filter.Tendsto (fun n => (P n).real {ω | |D.fluctuation (N n) (α n) (β n) ω| ≤ r}) Filter.atTop (nhds 0)
+NonlinearEW.Thinning.escape_of_laws.{u_1} {Ω : ℕ → Type u_1} [(n : ℕ) → MeasurableSpace (Ω n)]
+  {P : (n : ℕ) → MeasureTheory.Measure (Ω n)} [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)]
+  {N : (n : ℕ) → ProbabilityTheory.Kernel (Ω n) (Compensator.Jump 2)}
+  [∀ (n : ℕ), ProbabilityTheory.IsSFiniteKernel (N n)] {α β : ℕ → ℝ}
+  (hN : ∀ (n : ℕ), ProbabilityTheory.SatisfiesMecke (N n) (P n) (StablePAM.intensity 2 (α n))) (hα : ∀ (n : ℕ), 1 < α n)
+  (h₂ : ∀ (n : ℕ), α n < 2) (hβ : ∀ (n : ℕ), 0 < β n) (ht : Filter.Tendsto α Filter.atTop (nhds 2))
+  (hs : Filter.Tendsto (fun n => White.fluctScale (α n) (β n)) Filter.atTop (nhds 0))
+  (hc : Thinning.subcriticalLaws P N α)
+  (hg : ∀ v ∈ Set.Ioo 0 Positive.critical, ∀ᶠ (n : ℕ) in Filter.atTop, v ≤ g (α n) (White.strength (α n) (β n)))
+  (D : Flat.Probe) (hn : ∀ (x : Space 2), 0 ≤ D.h x) (hμ : 0 < Compensator.mass D) {r : ℝ} (hr : 0 < r) :
+  Filter.Tendsto (fun n => (P n).real {ω | |D.fluctuation (N n) (α n) (β n) ω| ≤ r}) Filter.atTop (nhds 0)
+SOURCE NonlinearEW.White.Profile.flat_eq NonlinearEW.PAMLimit
+SOURCE NonlinearEW.White.Profile.full_l1 NonlinearEW.PAMLimit
+SOURCE NonlinearEW.White.Profile.full_mean NonlinearEW.PAMLimit
+SOURCE NonlinearEW.normalized_coupling NonlinearEW.Scales
+SOURCE NonlinearEW.tendsto_symbol NonlinearEW.Symbol
+SOURCE NonlinearEW.gaussian_limit NonlinearEW.GaussianLimit
+SOURCE NonlinearEW.White.Data.affine_bound NonlinearEW.LinearObservation
+SOURCE NonlinearEW.White.Data.affine_comparison NonlinearEW.LinearPAM
+SOURCE NonlinearEW.Flat.Probe.field NonlinearEW.Flat
+SOURCE NonlinearEW.Flat.Probe.normalization NonlinearEW.Flat
+SOURCE NonlinearEW.Flat.Probe.kernel NonlinearEW.Flat
+SOURCE NonlinearEW.Flat.weak_iff NonlinearEW.Flat
+SOURCE NonlinearEW.Flat.joint_limit NonlinearEW.Flat
+SOURCE NonlinearEW.Stein.linear NonlinearEW.LinearWasserstein
+SOURCE NonlinearEW.Flat.wasserstein_bound NonlinearEW.FlatRates
+SOURCE NonlinearEW.Flat.wasserstein_limit NonlinearEW.FlatRates
+SOURCE NonlinearEW.Flat.two_frequencies NonlinearEW.FlatRates
+SOURCE NonlinearEW.exists_integral NonlinearEW.SignedIntegral
+SOURCE NonlinearEW.Joint.joint_of_comparison NonlinearEW.JointLaw
+SOURCE NonlinearEW.White.remove_high NonlinearEW.PAMLarge
+SOURCE NonlinearEW.White.peak_bound NonlinearEW.PAMMoment
+SOURCE NonlinearEW.compInt_uniform NonlinearEW.UniformPoisson
+SOURCE NonlinearEW.White.Profile.tested_remainder_eq NonlinearEW.TestedBand
+SOURCE NonlinearEW.White.Profile.tested_power NonlinearEW.TestedBand
+SOURCE NonlinearEW.White.Profile.step_ae NonlinearEW.PAMLimit
+SOURCE NonlinearEW.White.Data.oneCost_limit NonlinearEW.LinearRate
+SOURCE NonlinearEW.Joint.noise_limit NonlinearEW.JointLaw
+SOURCE NonlinearEW.symbol_formula NonlinearEW.Symbol
+SOURCE NonlinearEW.symbol_integral NonlinearEW.Symbol
+SOURCE NonlinearEW.White.centered_step NonlinearEW.PAMMoment
+SOURCE NonlinearEW.Flat.comparison_small NonlinearEW.FlatSmall
+SOURCE NonlinearEW.Flat.small_iff NonlinearEW.FlatSmall
+SOURCE NonlinearEW.Flat.wasserstein_small NonlinearEW.FlatSmall
+SOURCE NonlinearEW.Flat.wasserstein_power NonlinearEW.FlatPower
+SOURCE NonlinearEW.Flat.errorScale_limit NonlinearEW.FlatPower
+SOURCE NonlinearEW.White.Data.oneCost_eq NonlinearEW.LinearRate
+SOURCE NonlinearEW.Stein.compared NonlinearEW.LinearWasserstein
+SOURCE NonlinearEW.perturbed_wasserstein_lower NonlinearEW.Wasserstein
+SOURCE NonlinearEW.Flat.joint_mild NonlinearEW.MildBridge
+SOURCE NonlinearEW.Transport.levy_to_white NonlinearEW.EWWithBasis
+SOURCE NonlinearEW.Transport.mild_daniell NonlinearEW.PAMIntegral
+SOURCE NonlinearEW.FlatCase.joint NonlinearEW.FlatCaseThreshold
+SOURCE NonlinearEW.FlatCase.mild NonlinearEW.FlatCaseSolution
+SOURCE NonlinearEW.FlatCase.initial NonlinearEW.FlatCaseSolution
+SOURCE NonlinearEW.FlatCase.mass NonlinearEW.FlatCaseSolution
+SOURCE NonlinearEW.FlatCase.adapted NonlinearEW.FlatCaseSolution
+SOURCE NonlinearEW.FlatCase.nonnegative NonlinearEW.FlatCaseSolution
+SOURCE NonlinearEW.Configuration.mecke NonlinearEW.ConfigComplete
+SOURCE NonlinearEW.Canonical.W NonlinearEW.IsoWhite
+SOURCE NonlinearEW.Canonical.heat_integral NonlinearEW.CanonicalEW
+SOURCE NonlinearEW.FlatCase.tested NonlinearEW.FlatCase
+SOURCE NonlinearEW.StrongSpace.joint_cutoff_white NonlinearEW.StrongSpaceCutoffWhite
+SOURCE NonlinearEW.StrongSpace.joint_real NonlinearEW.StrongSpaceReality
+SOURCE NonlinearEW.StrongSpace.JointSample.real NonlinearEW.StrongSpaceReality
+SOURCE NonlinearEW.Band.nested_error NonlinearEW.NestedMarks
+SOURCE NonlinearEW.Marked.compensated_power_four NonlinearEW.LevyMoment
+SOURCE NonlinearEW.compInt_power_four NonlinearEW.MeckeMoment
+SOURCE NonlinearEW.Flat.cutlemma NonlinearEW.CutoffLemma
+SOURCE NonlinearEW.Flat.flat_mild NonlinearEW.MildBridge
+SOURCE NonlinearEW.Flat.point_estimate NonlinearEW.FlatError
+SOURCE NonlinearEW.Flat.error_estimate NonlinearEW.FlatError
+SOURCE NonlinearEW.Flat.variance_pos NonlinearEW.HeatVariance
+SOURCE NonlinearEW.Flat.mild_weak_rate NonlinearEW.MildBridge
+SOURCE NonlinearEW.Flat.mild_small_rate NonlinearEW.MildBridge
+SOURCE NonlinearEW.Sobolev.local_noise_convergence NonlinearEW.SobolevWhite
+SOURCE NonlinearEW.StrongSpace.noise_distribution_limit NonlinearEW.StrongSpaceNoiseLimit
+SOURCE NonlinearEW.StrongSpace.noise_cutoff_white NonlinearEW.StrongSpaceCutoffWhite
+SOURCE NonlinearEW.StrongSpace.noise_real NonlinearEW.StrongSpaceReality
+SOURCE NonlinearEW.StrongSpace.NoiseSample.real NonlinearEW.StrongSpaceReality
+SOURCE NonlinearEW.Companion.main NonlinearEW.Companion
+SOURCE NonlinearEW.StrongSpace.spatial_limit NonlinearEW.StrongSpaceMain
+SOURCE NonlinearEW.StrongSpace.spatial_ew NonlinearEW.StrongSpaceMain
+SOURCE NonlinearEW.StrongSpace.LimitLaw.no_density NonlinearEW.StrongSpaceEndpoint
+SOURCE NonlinearEW.Positive.joint_limit NonlinearEW.PositiveLimit
+SOURCE NonlinearEW.Positive.scalar_limit NonlinearEW.PositiveLimit
+SOURCE NonlinearEW.Threshold.joint_mild NonlinearEW.ThresholdSpatial
+SOURCE NonlinearEW.Threshold.scalar_mild NonlinearEW.ThresholdSpatial
+SOURCE NonlinearEW.Ordered.mild_point NonlinearEW.OrderedMildPoint
+SOURCE NonlinearEW.Ordered.point_lognormal NonlinearEW.OrderedLognormal
+SOURCE NonlinearEW.Sobolev.Planar.local_mild_convergence NonlinearEW.SobolevEW
+SOURCE NonlinearEW.Sobolev.Combined.joint_convergence NonlinearEW.SobolevJoint
+SOURCE NonlinearEW.Positive.sigma_formula NonlinearEW.PositiveConstants
+SOURCE NonlinearEW.FlatCase.main NonlinearEW.FlatCase
+SOURCE NonlinearEW.Canonical.spatial NonlinearEW.CanonicalEW
+SOURCE NonlinearEW.StrongSpace.distribution_driven NonlinearEW.StrongSpaceDriven
+SOURCE NonlinearEW.StrongSpace.distribution_limit NonlinearEW.StrongSpaceClassical
+SOURCE NonlinearEW.StrongSpace.distribution_measure_ext NonlinearEW.StrongSpaceUnique
+SOURCE NonlinearEW.StrongSpace.joint_driven NonlinearEW.StrongSpaceDriven
+SOURCE NonlinearEW.StrongSpace.spatial_cutoff_white NonlinearEW.StrongSpaceCutoffWhite
+SOURCE NonlinearEW.StrongSpace.spatial_real NonlinearEW.StrongSpaceReality
+SOURCE NonlinearEW.StrongSpace.DistributionSample.real NonlinearEW.StrongSpaceReality
+SOURCE NonlinearEW.Companion.sharp NonlinearEW.Companion
+SOURCE NonlinearEW.Threshold.gaussian_iff NonlinearEW.ThresholdTheorem
+SOURCE NonlinearEW.Threshold.unmodified_iff NonlinearEW.ThresholdTheorem
+SOURCE NonlinearEW.Threshold.tightness NonlinearEW.ThresholdTheorem
+SOURCE NonlinearEW.Threshold.critical_escape NonlinearEW.ThresholdTheorem
+SOURCE NonlinearEW.Threshold.scale_necessary NonlinearEW.ThresholdSupport
+SOURCE NonlinearEW.Ordered.subcritical_laws NonlinearEW.OrderedSubcritical
+SOURCE NonlinearEW.Cells.properties NonlinearEW.PAMConcentration
+SOURCE NonlinearEW.Concentration.small_ball NonlinearEW.SmallBall
+SOURCE NonlinearEW.Cells.small_ball NonlinearEW.PAMConcentration
+SOURCE NonlinearEW.Positive.strictMonoOn_sigma NonlinearEW.PositiveConstants
+SOURCE NonlinearEW.Sharp.sharp_upper_mild NonlinearEW.SharpUpper
+SOURCE NonlinearEW.Sharp.Bias.uniform_rate NonlinearEW.BiasRate
+SOURCE NonlinearEW.Compensator.Point.escape_atTop NonlinearEW.PointCollapse
+SOURCE NonlinearEW.Thinning.escape_of_laws NonlinearEW.ThinEscape
+SOURCE NonlinearEW.FlatCase.sharp NonlinearEW.FlatCaseThreshold
+SOURCE NonlinearEW.FlatCase.ew_iff NonlinearEW.FlatCase
+SOURCE NonlinearEW.Positive.coupling_gaussian_iff NonlinearEW.PositiveExample
+SOURCE NonlinearEW.Positive.slope_threshold NonlinearEW.PositiveExample
+SOURCE NonlinearEW.Positive.linear_example NonlinearEW.PositiveExample
+SOURCE NonlinearEW.Positive.betaStar_eq NonlinearEW.PositiveSigma
+SOURCE NonlinearEW.Positive.linear_coupling NonlinearEW.PositiveLinearCoupling
+SOURCE NonlinearEW.FlatCase.signed_rate NonlinearEW.FlatCaseFrequency
+SOURCE NonlinearEW.Sharp.eventual_upper NonlinearEW.SharpUpper
+SOURCE NonlinearEW.Hilbert.exists_integrals_gaussian_limit NonlinearEW.HilbertLimit
+SOURCE NonlinearEW.Hilbert.joint_limit NonlinearEW.HilbertJoint
+SOURCE NonlinearEW.Hilbert.driven NonlinearEW.HilbertDriven
+SOURCE NonlinearEW.Hilbert.countable_driven NonlinearEW.HilbertDriven
+SOURCE NonlinearEW.StrongSpace.noise_driven NonlinearEW.StrongSpaceDriven
+SOURCE NonlinearEW.Hilbert.half_space_limit NonlinearEW.HilbertHalfSpace
+SOURCE NonlinearEW.Hilbert.half_space_single NonlinearEW.HilbertHalfSpace
+SOURCE NonlinearEW.Hilbert.IsIntegral.normalization NonlinearEW.HilbertNormalization
+SOURCE NonlinearEW.Positive.series NonlinearEW.PositiveTails
+SOURCE NonlinearEW.Positive.polynomial_tails NonlinearEW.PositiveTails
+SOURCE NonlinearEW.Positive.A_characterization NonlinearEW.PositiveConstants
+SOURCE NonlinearEW.Ordered.AdmissibleData.point_approx NonlinearEW.OrderedApprox
+SOURCE NonlinearEW.Ordered.AdmissibleData.spatial_approx NonlinearEW.OrderedApprox
+SOURCE NonlinearEW.Positive.region_eventually NonlinearEW.PositiveRegion
+SOURCE NonlinearEW.Ordered.admissible_of_region NonlinearEW.OrderedUniform
+SOURCE NonlinearEW.Ordered.Endpoint.of_initial NonlinearEW.OrderedEndpoint
+SOURCE NonlinearEW.Ordered.Endpoint.of_test NonlinearEW.OrderedEndpoint
+SOURCE NonlinearEW.Ordered.AdmissibleData.signed_point NonlinearEW.OrderedUniform
+SOURCE NonlinearEW.Ordered.AdmissibleData.signed_spatial NonlinearEW.OrderedUniform
+SOURCE NonlinearEW.Ordered.AdmissibleData.bridge_uniform NonlinearEW.OrderedUniform
+SOURCE NonlinearEW.Ordered.AdmissibleData.point_fixed NonlinearEW.OrderedUniform
+SOURCE NonlinearEW.Ordered.AdmissibleData.bridge_fixed NonlinearEW.OrderedUniform
+SOURCE NonlinearEW.Ordered.AdmissibleData.window_error NonlinearEW.OrderedWindow
+SOURCE NonlinearEW.Positive.bad_bound NonlinearEW.PositiveBadBound
+SOURCE NonlinearEW.Ordered.proposition_power NonlinearEW.OrderedPropPower
+SOURCE NonlinearEW.Ordered.bridge_prop NonlinearEW.OrderedPropPower
+SOURCE NonlinearEW.Ordered.uniform_bridge_estimate NonlinearEW.OrderedPropPower
+SOURCE NonlinearEW.Ordered.ExpData.relative_exp NonlinearEW.OrderedExpNorm
+SOURCE NonlinearEW.Ordered.ExpData.bridge_exp NonlinearEW.OrderedExpNorm
+SOURCE NonlinearEW.Ordered.ExpData.point_exp NonlinearEW.OrderedExpNorm
+SOURCE NonlinearEW.Ordered.ExpData.signed_point_exp NonlinearEW.OrderedExpSpatial
+SOURCE NonlinearEW.Ordered.ExpData.signed_spatial_exp NonlinearEW.OrderedExpSpatial
+SOURCE NonlinearEW.Ordered.uniform_bridge_power NonlinearEW.OrderedUniformPower
+SOURCE NonlinearEW.Ordered.PowerWindow.point_relative NonlinearEW.OrderedProfilePower
+SOURCE NonlinearEW.Ordered.PowerWindow.test_moment NonlinearEW.OrderedProfilePower
+SOURCE NonlinearEW.Ordered.approximant_exp_norm NonlinearEW.OrderedExpBound
+SOURCE NonlinearEW.Positive.Moment.orderedL2_fourth NonlinearEW.PositiveFourthLimit
+SOURCE NonlinearEW.Positive.tuned_variance NonlinearEW.PositiveNormalRate
+SOURCE NonlinearEW.Positive.tuned_fourth NonlinearEW.PositiveNormalRate
+SOURCE NonlinearEW.Positive.tuned_normal NonlinearEW.PositiveNormalRate
+SOURCE NonlinearEW.Positive.observed_normal NonlinearEW.PositiveObserved
+SOURCE NonlinearEW.Positive.spatial_normal NonlinearEW.PositiveSpatialNormal
+SOURCE NonlinearEW.Positive.normal_approximation NonlinearEW.PositiveSpatialNormal
+SOURCE NonlinearEW.Positive.Observations.Estimates NonlinearEW.PositiveObservationResult
+SOURCE NonlinearEW.Positive.Observations.S_close NonlinearEW.PositiveObservationRate
+SOURCE NonlinearEW.Positive.Observations.S_fourth NonlinearEW.PositiveObservationRate
+SOURCE NonlinearEW.Positive.Observations.S_distance NonlinearEW.PositiveObservationRate
+SOURCE NonlinearEW.Positive.Observations.X_distance NonlinearEW.PositiveObservationRate
+SOURCE NonlinearEW.Ordered.Approach.recovery NonlinearEW.OrderedRecovery
+SOURCE NonlinearEW.Ordered.Approach.point_tests NonlinearEW.OrderedLognormal
+SOURCE NonlinearEW.Ordered.flat_point NonlinearEW.OrderedMildPoint
+SOURCE NonlinearEW.Ordered.Rate.strongflat NonlinearEW.OrderedStrongFlat
+SOURCE NonlinearEW.Ordered.Rate.strongflat_sequence NonlinearEW.OrderedStrongFlat
+SOURCE NonlinearEW.Sharp.Expansion.characteristic_limit NonlinearEW.ExpansionCharacteristic
+SOURCE NonlinearEW.Sharp.Expansion.second_order NonlinearEW.ExpansionCharacteristic
+SOURCE NonlinearEW.Sharp.Expansion.tilted NonlinearEW.ExpansionTilt
+SOURCE NonlinearEW.Sharp.Expansion.lost_one NonlinearEW.ExpansionDifference
+SOURCE NonlinearEW.Sharp.Expansion.kept_energy NonlinearEW.ExpansionEnergy
+SOURCE NonlinearEW.Sharp.Expansion.fixed_estimate NonlinearEW.ExpansionFixed
+SOURCE NonlinearEW.Sharp.Expansion.smooth_limit NonlinearEW.ExpansionSmooth
+SOURCE NonlinearEW.Sharp.Expansion.second_spec NonlinearEW.ExpansionFixed
+SOURCE NonlinearEW.Sharp.Expansion.retained_variance NonlinearEW.CorrectionEnergyRvar
+SOURCE NonlinearEW.Sharp.Expansion.second_moment NonlinearEW.CorrectionEnergySecond
+SOURCE NonlinearEW.Sharp.Expansion.second_fourth_limit NonlinearEW.CorrectionEnergyFourth
+SOURCE NonlinearEW.Sharp.Expansion.retained_contraction NonlinearEW.CorrectionEnergyContraction
+SOURCE NonlinearEW.Sharp.Expansion.absolute_contraction_square NonlinearEW.CorrectionEnergyContraction
+SOURCE NonlinearEW.Sharp.Expansion.weightedMass_limit NonlinearEW.CorrectionEnergy
+SOURCE NonlinearEW.Sharp.Expansion.keptMass_limit NonlinearEW.CorrectionEnergyKept
+SOURCE NonlinearEW.Sharp.Correction.mixed_cap NonlinearEW.CorrectionCap
+SOURCE NonlinearEW.Sharp.Correction.one_limit NonlinearEW.CorrectionLimits
+SOURCE NonlinearEW.Sharp.Correction.two_limit NonlinearEW.CorrectionLimits
+SOURCE NonlinearEW.Sharp.Correction.capped_limit NonlinearEW.CorrectionNonlinear
+SOURCE NonlinearEW.Sharp.Correction.transfer NonlinearEW.CorrectionTailLimit
+SOURCE NonlinearEW.Sharp.Correction.nonlinear_limit NonlinearEW.CorrectionNonlinear
+SOURCE NonlinearEW.Compensator.Point.score_bound NonlinearEW.PointFatou
+SOURCE NonlinearEW.Compensator.Point.score_power NonlinearEW.PointPower
+SOURCE NonlinearEW.Compensator.Point.pointwise NonlinearEW.PointCollapse
+SOURCE NonlinearEW.Sharp.Bias.sharp_mild NonlinearEW.BiasRate
+SOURCE NonlinearEW.Sharp.Bias.band_lower NonlinearEW.BiasBand
+SOURCE NonlinearEW.Sharp.Thin.dense_second NonlinearEW.SharpSecondDenseLimit
+SOURCE NonlinearEW.Sharp.Bias.linear_lower NonlinearEW.BiasLinear
+SOURCE NonlinearEW.Sharp.Bias.normalized_zero NonlinearEW.BiasGaussian
+SOURCE NonlinearEW.Compensator.balance NonlinearEW.PastEstimate
+SOURCE NonlinearEW.Compensator.escape NonlinearEW.PastCollapse
+SOURCE NonlinearEW.Cells.full_mix NonlinearEW.PAMConcentration
+SOURCE NonlinearEW.Cells.logCDF NonlinearEW.PAMConcentration
+SOURCE NonlinearEW.FlatCase.frequency_expansion NonlinearEW.FlatCaseFrequency
+SOURCE NonlinearEW.FlatCase.frequency_lower NonlinearEW.FlatCaseFrequency
+SOURCE NonlinearEW.Sharp.Correction.linear_real NonlinearEW.CorrectionLinear
+SOURCE NonlinearEW.Sharp.Correction.real_expansion NonlinearEW.CorrectionResult
+SOURCE NonlinearEW.Sharp.Correction.frequency_lower NonlinearEW.CorrectionFrequency
+SOURCE NonlinearEW.Sharp.Correction.lower_bound NonlinearEW.CorrectionResult
+SOURCE NonlinearEW.FlatCase.joint_positive NonlinearEW.FlatCaseCoupled
+SOURCE NonlinearEW.FlatCase.joint_tested NonlinearEW.FlatCaseCoupled
+SOURCE NonlinearEW.FlatCase.extra_noise_pos NonlinearEW.FlatCaseCoupled
+SOURCE NonlinearEW.Coupled.independent NonlinearEW.CoupledWhite
+SOURCE NonlinearEW.Coupled.output_law NonlinearEW.CoupledWhite
+SOURCE NonlinearEW.Coupled.projected_law NonlinearEW.CoupledWhite
+SOURCE NonlinearEW.CoupledFirst.l1_bound NonlinearEW.CoupledFirstBound
+SOURCE NonlinearEW.CoupledLaw.project NonlinearEW.CoupledProjection
+SOURCE NonlinearEW.CoupledLaw.vector_all NonlinearEW.CoupledVector
+SOURCE NonlinearEW.Coupled.space_limit NonlinearEW.CoupledSpace
+SOURCE NonlinearEW.Coupled.noise_cutoff NonlinearEW.CoupledSpaceCutoff
+SOURCE NonlinearEW.Coupled.output_cutoff NonlinearEW.CoupledSpaceCutoff
+SOURCE NonlinearEW.Coupled.mixed_real NonlinearEW.CoupledSpaceReal
+SOURCE NonlinearEW.Transport.daniell_stable NonlinearEW.StableDomain
+SOURCE NonlinearEW.Transport.raw_isIntegral NonlinearEW.StableRaw
+SOURCE NonlinearEW.Transport.compensated_eq NonlinearEW.SamePoisson
+SOURCE NonlinearEW.Transport.input_pair NonlinearEW.StableTests
+SOURCE NonlinearEW.Transport.white_joint_law NonlinearEW.GaussianWhite
+SOURCE NonlinearEW.Flat.joint_noise_mild NonlinearEW.MildBridge
+SOURCE NonlinearEW.Positive.tendsto_sigma_critical NonlinearEW.PositiveConstants
+SOURCE NonlinearEW.Positive.tendsto_sigma_zero NonlinearEW.PositiveConstants
+SOURCE NonlinearEW.Compensator.Root.weight_le NonlinearEW.JumpMoments
+SOURCE NonlinearEW.Compensator.Root.past_le NonlinearEW.JumpMoments
+SOURCE NonlinearEW.Compensator.Point.collapse_atTop NonlinearEW.PointCollapse
+SOURCE NonlinearEW.Thinning.collapse_of_laws NonlinearEW.ThinEscape
+SOURCE NonlinearEW.Thinning.score_mono NonlinearEW.ThinMonotone
+SOURCE NonlinearEW.Sharp.witness_energy NonlinearEW.SharpSecondPairing
+SOURCE NonlinearEW.Sharp.tangent_uniform NonlinearEW.SharpSecondTangentBound

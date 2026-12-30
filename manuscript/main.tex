@@ -1,0 +1,868 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs,array,tikz,tikzpagenodes}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Edwards-Wilkinson fluctuations of the 2d parabolic Anderson model with stable Levy noise at the critical index alpha = 2},pdfauthor={Juan Jimenez},pdfsubject={Flat initial condition. Preliminary manuscript v0.1.}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Nt}{\widetilde N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[2]{\|#1\|_{L^{#2}(\Pp)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{\Large\bfseries Edwards--Wilkinson fluctuations of the 2d parabolic Anderson model with stable L\'evy noise at the critical index $\alpha=2$}
+\author{Juan Jimenez}
+\date{\small Flat initial condition \enspace$\cdot$\enspace v0.1 \enspace$\cdot$\enspace Ongoing research}
+\makeatletter
+\let\lean@pending\@empty
+\newcommand{\LeanRecordStatus}[2]{\expandafter\gdef\csname lean@recorded@#1\endcsname{#2}}
+\newcommand{\LeanMark}[2]{\if@filesw\immediate\write\@auxout{\string\LeanRecordStatus{#1}{#2}}\fi\expandafter\gdef\csname lean@status@#1\endcsname{#2}\gdef\lean@pending{#1}}
+\newcommand{\LeanStatus}[1]{\csname lean@status@#1\endcsname}
+\newcommand{\LeanRowStatus}[1]{\ifcsname lean@recorded@#1\endcsname\csname lean@recorded@#1\endcsname\else\LeanStatus{#1}\fi}
+\let\lean@plainhead\thmhead@plain
+\renewcommand{\thmhead@plain}[3]{\ifx\lean@pending\@empty\else\makebox[0pt][r]{\smash{\normalfont\scriptsize\begin{tabular}[t]{@{}r@{}}\hyperlink{coverage.\lean@pending}{Lean}\\[-2pt]\hyperlink{coverage.\lean@pending}{\LeanStatus{\lean@pending}}\end{tabular}}\hspace{0.6em}}\global\let\lean@pending\@empty\fi\lean@plainhead{#1}{#2}{#3}}
+\let\thmhead\thmhead@plain
+\makeatother
+\newcommand{\LeanMarkDisplay}[2]{\tikz[remember picture,overlay]\node[anchor=east,inner sep=0pt,xshift=-0.6em] at (current page text area.west |- 0,0.25em) {\hypertarget{lean.#1}{}\normalfont\scriptsize\begin{tabular}{@{}r@{}}\hyperlink{coverage.#1}{Lean}\\[-2pt]\hyperlink{coverage.#1}{#2}\end{tabular}};}
+\newcommand{\LeanRow}[3]{\hypertarget{coverage.#2}{\hyperref[#2]{#1~\ref*{#2}}} & \LeanRowStatus{#2} & #3\\[2pt]}
+
+\newcommand{\LeanDisplayRow}[3]{\hypertarget{coverage.#1}{\hyperlink{lean.#1}{Display~(\ref*{#1})}} & #2 & #3\\[2pt]}
+
+\begin{document}
+\maketitle
+\vspace{-2.25\baselineskip}
+\begin{abstract}
+We study the 2d parabolic Anderson model with flat initial condition
+driven by $\alpha$-stable space-time white noise. As the stable index
+approaches two from below, we let the coupling tend to zero faster
+than $2-\alpha$. We prove that the centered and rescaled solution,
+tested in space, converges in law to the solution of the additive
+stochastic heat equation driven by Gaussian white noise. The convergence
+holds jointly for finitely many times and tests. For each fixed test
+we also obtain convergence in first Wasserstein distance.
+\end{abstract}
+
+\noindent\textit{Status.} This work is part of an ongoing research project.
+Under the guidance of Juan Jimenez, AI tools generated parts of the
+argument. Jimenez verified the main calculation, and Lean checked
+its formal proof.
+
+\noindent{\small The marks in the left margin link to the Lean
+coverage table in Appendix~\ref{sec:formal}.}
+\section{Introduction}
+
+For $1<\alpha<2$ and $\beta_\alpha>0$, we consider
+\begin{equation}\label{pam}
+ \partial_t u_\alpha=\tfrac12\Delta u_\alpha
+       +\beta_\alpha u_\alpha\,\dot\xi^{(\alpha)}
+ \quad\text{on }(0,\infty)\times\R^2,\qquad u_\alpha(0,x)=1.
+\end{equation}
+Let $D=(0,\infty)\times\R^2$. For each $\alpha$ we take a Poisson
+random measure $N=N_\alpha$ on $D\times(0,\infty)$ with intensity
+\[
+ \mu_\alpha(\dd s,\dd y,\dd z)=\dd s\,\dd y\,\nu_\alpha(\dd z),
+ \qquad \nu_\alpha(\dd z)=\alpha z^{-1-\alpha}\dd z,\quad z>0.
+\]
+The probability space may depend on $\alpha$. All observations at
+the same index use the same $N_\alpha$. We use its completed,
+right-continuous natural time filtration.
+Write $\Nt=N-\mu_\alpha$. For a real $F\in L^\alpha(D)$, the centered
+spectrally positive stable noise acts by
+\[
+ \xi^{(\alpha)}(F)=\int zF(s,y)\,\Nt(\dd s,\dd y,\dd z).
+\]
+We compensate all jumps. On $\{z|F|\le1\}$ the integral is defined
+in $L^2(\Pp)$, and on its complement both the sum and the compensator
+are absolutely integrable. Its characteristic function is
+\begin{equation}\label{cf}
+ \E e^{i\theta\xi^{(\alpha)}(F)}
+ =\exp\left\{\int_D\int_0^\infty
+ (e^{i\theta zF}-1-i\theta zF)\,\nu_\alpha(\dd z)\dd s\dd y\right\}.
+\end{equation}
+
+Let $W$ be Gaussian white noise on $D$, so that $W(F)$, $F\in L^2(D)$,
+is a centered Gaussian family with covariance $\int_D FG$ for the pair
+$F,G$. If $\tau=2-\alpha$ and $r_\alpha=(\tau/\alpha)^{1/\alpha}$, then
+\begin{equation}\label{noise}
+\LeanMarkDisplay{noise}{Covered}
+ r_\alpha\xi^{(\alpha)}(F)\ \Longrightarrow\ W(F)
+ \qquad(F\in L^1(D)\cap L^2(D))
+\end{equation}
+as $\alpha\uparrow2$. We prove this in Lemma~\ref{gaussian}.
+The endpoint is singular. Indeed, for
+$\rho_s(x)=(2\pi s)^{-1}\exp(-|x|^2/(2s))$,
+\[
+ \int_0^t\!\int_{\R^2}\rho_s(x)^2\dd x\dd s
+       =\int_0^t\frac{\dd s}{4\pi s}=\infty .
+\]
+Even the additive Gaussian convolution has no pointwise meaning
+as a Wiener integral in dimension two.
+
+Write $P_sh=\rho_s*h$. We use the mean-one solution of \eqref{pam}
+obtained by removing a lower jump cutoff, as in Section~\ref{construction}.
+For each fixed $t>0$ and $x\in\R^2$, the mild equation holds
+almost surely,
+\begin{equation}\label{mild}
+ u_\alpha(t,x)=1+\beta_\alpha\int_0^t\!\int_{\R^2}
+ \rho_{t-s}(x-y)u_\alpha(s,y)\,\xi^{(\alpha)}(\dd s,\dd y).
+\end{equation}
+The integrand uses the predictable version. For a predictable kernel
+$G$ with $\int_D|G|^\alpha\dd s\dd y<\infty$ almost surely, we
+integrate $zG$ against $\Nt$, splitting at $z|G|=1$ and
+localizing as in Section~\ref{construction}. We do not mollify the noise
+in space. For a bounded integrable real Borel function $h$, put
+\[
+ \langle u_\alpha(t)-1,h\rangle
+   =\int_{\R^2}h(x)(u_\alpha(t,x)-1)\dd x,\qquad
+ \Phi_{t,h}(s,y)=\one_{\{0<s<t\}}P_{t-s}h(y),
+\]
+where the kernel is zero outside the indicated interval. The field
+$V(t,h)=W(\Phi_{t,h})$ is the mild solution, tested in space, of
+\[
+ \partial_t V=\tfrac12\Delta V+\dot W,\qquad V(0)=0.
+\]
+In fact $\|\Phi_{t,h}\|_q^q\le t\|h\|_q^q$ for $1\le q\le2$ by
+contraction of the heat semigroup.
+
+\LeanMark{main}{Covered}
+\begin{theorem}\label{main}
+Suppose that $\alpha\uparrow2$ and
+\begin{equation}\label{window}
+ g_\alpha=\frac{\alpha\beta_\alpha^\alpha}{(2-\alpha)^2}\longrightarrow0,
+ \qquad
+ a_\alpha=\left(\frac{\alpha\beta_\alpha^\alpha}{2-\alpha}\right)^{1/\alpha}
+          =\frac{\beta_\alpha}{r_\alpha}.
+\end{equation}
+For any $m\ge1$, $t_1,\ldots,t_m>0$ and bounded integrable real Borel
+functions $h_1,\ldots,h_m$ on $\R^2$,
+\begin{equation}\label{ew}
+ \left(\frac{\langle u_\alpha(t_j)-1,h_j\rangle}{a_\alpha}\right)_{j=1}^m
+ \ \Longrightarrow\ \big(V(t_j,h_j)\big)_{j=1}^m .
+\end{equation}
+The same white noise drives every coordinate. In particular,
+\[
+ \E[V(t_i,h_i)V(t_j,h_j)]
+ =\int_0^{t_i\wedge t_j}\!\int_{\R^2}
+       P_{t_i-s}h_i(y)\,P_{t_j-s}h_j(y)\dd y\dd s .
+\]
+\end{theorem}
+
+The condition on $g_\alpha$ is equivalent to $\beta_\alpha=o(2-\alpha)$,
+since $g_\alpha=\alpha(\beta_\alpha/\tau)^\alpha\tau^{-\tau}$ and
+$\tau^{-\tau}\to1$. Also $a_\alpha^\alpha=\tau g_\alpha\to0$.
+For example, $\beta_\alpha=\tau^2$ gives $a_\alpha\sim\sqrt{2}\,\tau^{3/2}$.
+For every test $h$ in the theorem with $\|h\|_2>0$, the limit is
+nondegenerate by strong continuity of $P_s$ at zero in $L^2$.
+The theorem concerns spatial averages at finitely many times.
+Section~\ref{sec:distance} gives a quantitative comparison in first
+Wasserstein distance. The analytic companion studies the sharp rate
+and the case $\beta_\alpha/\tau\to b>0$ separately.
+
+\section{Previous work and preliminaries}\label{construction}
+
+\subsection{Gaussian limits for SDEs and semilinear equations}
+
+Li, Fu and Liu \cite[Theorems~2.1 and 2.2]{LFL} consider
+\[
+ \mathrm dX^\alpha_s=b(X^\alpha_s)\dd s+
+     \sigma(X^\alpha_{s-})\dd L^\alpha_s,\qquad X^\alpha_0=x\in\R^n,
+\]
+where $L^\alpha$ has independent, possibly asymmetric stable coordinates.
+Under their Assumption~2.1, which includes a Lipschitz diffusion
+coefficient and a local one-sided Lipschitz bound and polynomial
+growth for the drift, the solutions converge in law in the Skorokhod
+$J_1$ topology on $D([0,T],\R^n)$. In their normalization the limiting
+equation is
+\[
+ \mathrm dX_s=b(X_s)\dd s+\sqrt{2}\,\sigma(X_s)\dd B_s,
+ \qquad X_0=x,
+\]
+with $B$ a standard Brownian motion. Under their Assumption~2.2
+the weak error at fixed time is $O(2-\alpha)$ for tests of finite
+$C^{2,\gamma}$ norm, $0<\gamma\le1$. For both the coefficients and
+the tests, this norm includes the suprema of the function and its
+derivatives through order two and the H\"older seminorm of the second derivatives.
+For additive rotationally symmetric stable noise, Deng, Schilling
+and Xu \cite[Theorem~1.1]{DSX} obtain this order in first Wasserstein
+distance for equal starting points in fixed dimension, under their
+dissipativity and derivative bounds on the drift.
+
+Fu and Wan \cite{FW} study the semilinear equation on a separable
+Hilbert space $H$,
+\[
+ \mathrm dX^\alpha_s=(AX^\alpha_s+F(X^\alpha_s))\dd s+
+          \mathrm dL^\alpha_s,\qquad X^\alpha_0=x\in H .
+\]
+Here $A$ generates a strongly continuous semigroup. The limiting
+equation replaces the additive stable process by an $H$-valued
+Wiener process with the same spatial coefficients. Under the
+hypotheses of \cite{FW}, for fixed $T>0$ and $f\in C_b^3(H;\R)$,
+\[
+   |\E f(X_T^\alpha)-\E f(X_T)|\le C_{T,f,x}(2-\alpha).
+\]
+This estimate concerns smooth tests. A first Wasserstein estimate
+requires a bound uniform over all $1$-Lipschitz tests.
+
+For the heat equation on $[0,\pi]$ with zero Dirichlet boundary
+conditions, Chong and Delerue \cite[Theorem~2.1 and Remark~2.2]{CD}
+give a Lindeberg criterion for convergence to the equation driven
+by Gaussian white noise. Their theorem assumes a Lipschitz
+multiplicative coefficient nonzero at the zero initial state and
+finite variance for each approximating noise. In our normalization
+$w=r_\alpha z$, the size intensity is $\tau w^{-1-\alpha}\dd w$.
+Restricting to $w\le1$ gives variance one per unit volume, and for
+$0<\delta<1$,
+\[
+ \tau\int_\delta^1 w^{1-\alpha}\dd w=1-\delta^\tau\longrightarrow0 .
+\]
+This verifies the noise condition for the restricted jumps. In two
+dimensions the squared heat kernel has a divergent time integral.
+We therefore estimate the contribution of the solution inside the
+stochastic integral before passing to the limit.
+
+
+\subsection{Spatial averages at a fixed stable index}
+
+For $u_0\equiv1$, Jim\'enez and Mian
+\cite[Theorem~1.1]{JM} fix $1<\alpha<2$ in dimension two and let the
+observation box grow. Write $u^{(\beta_R)}$ for the solution at that
+index with coupling $\beta_R$. For bounded positive couplings and
+each fixed $t>0$, they prove
+\[
+ \frac{1}{\beta_R R^{2/\alpha}}
+ \int_{[-R,R]^2}(u^{(\beta_R)}(t,x)-1)\dd x
+  \quad\Longrightarrow\quad
+ \xi^{(\alpha)}(\one_{(0,t)\times[-1,1]^2})
+\]
+as $R\to\infty$ if and only if $\beta_R^\alpha\log R\to0$.
+In our theorem the spatial test stays fixed as $\alpha\uparrow2$.
+We use the same separation of the linear term from the remainder.
+The dependence of the bounds on $p-\alpha$ and $2-p$ matters
+because we take $\alpha<p<2$ with $p\uparrow2$.
+
+\subsection{The cutoff solutions}
+
+We use the series for the fully compensated equation in Jim\'enez and Mian
+\cite[(2.4)]{JM}, based on the construction of Berger, Chong and
+Lacoin \cite{BCL}. We give the argument for general sets of marks.
+
+Fix $\alpha$ and write $\beta=\beta_\alpha$. For a Borel set
+$I\subset(0,\infty)$ bounded away from zero, put
+$c_I=\beta\int_I z\,\nu_\alpha(\dd z)$. Define
+\begin{equation}\label{series}
+ u_I(t,x)=e^{-tc_I}\left(1+
+ \sum_{k\ge1}\ \sum_{\substack{0<s_1<\cdots<s_k<t\\ z_1,\ldots,z_k\in I}}
+ \prod_{j=1}^k \beta z_j\rho_{s_{j+1}-s_j}(y_{j+1}-y_j)\right).
+\end{equation}
+The inner sum runs over ordered atoms $(s_j,y_j,z_j)$ of $N$, with
+$(s_{k+1},y_{k+1})=(t,x)$. By the Poisson factorial moment formula
+and the unit mass of $\rho_s$, the expected $k$th sum is
+$(tc_I)^k/k!$. Thus $u_I\ge0$ and $\E u_I(t,x)=1$.
+
+Grouping the terms by the last atom gives the equation with heat
+semigroup $e^{-sc_I}P_s$ and uncompensated noise restricted to $I$.
+Using $e^{-rc_I}=1-c_I\int_0^r e^{-vc_I}\dd v$ and the semigroup
+property gives
+\begin{equation}\label{cut}
+ u_I(t,x)=1+\int_{(0,t)\times\R^2\times I}
+  \rho_{t-s}(x-y)u_I(s,y)\,\beta z\,\Nt(\dd s,\dd y,\dd z).
+\end{equation}
+All interchanges follow from Tonelli's theorem for the positive sums
+and $\E u_I=1$ for their compensators. For a set $A$ of finite mark
+and spatial intensity, $s\mapsto N((0,s)\times A)$ is left-continuous
+and adapted. By a monotone class argument the series with strict upper time
+bound $s$ is measurable with respect to the product of the predictable
+sigma-field and $\mathcal B(\R^2)$. We set nonfinite values of the
+series to zero on the predictable exceptional set, which is null at
+each deterministic point.
+
+We use the comparison argument of \cite[Lemma~2.1]{JM},
+where $I=(b,L]$ and $J=(b,\infty)$. If $I\subset J$, the terms using marks in $I$ also occur in $u_J$.
+Thus $u_J\ge e^{-tc_{J\setminus I}}u_I$ almost surely at each
+fixed $(t,x)$. Equality of the means gives
+\begin{equation}\label{remove}
+\LeanMarkDisplay{remove}{Covered}
+ \E|u_J(t,x)-u_I(t,x)|
+ =2\E(u_I(t,x)-u_J(t,x))_+\le 2tc_{J\setminus I}.
+\end{equation}
+
+In the moment estimate of \cite[(A.3)]{JM} we need a constant
+uniform as $p\uparrow2$. If $1<p<2$ and $F$ is real and predictable with
+$\E\int|F|^p\dd\mu_\alpha<\infty$, then
+\begin{equation}\label{type}
+\LeanMarkDisplay{type}{Covered}
+ \E\left|\int F\,\dd\Nt\right|^p
+       \le 4\E\int |F|^p\dd\mu_\alpha.
+\end{equation}
+Indeed, the derivative of $f(x)=|x|^p$ satisfies
+$|f'(x)-f'(y)|\le p2^{2-p}|x-y|^{p-1}$. Integration along a segment
+bounds $f(x+v)-f(x)-f'(x)v$ by $2^{2-p}|v|^p$.
+For bounded simple predictable integrands on sets of finite intensity,
+apply the chain rule between jumps and sum the jump increments.
+The first-order compensated integral has mean zero. Compensation of
+the remainders proves \eqref{type}. Approximation in
+$L^p(\Pp\otimes\mu_\alpha)$ gives the general case.
+
+For the lower cutoff, compare \cite[Lemma~2.2]{JM} at upper
+cutoff one. We keep $L$ explicit so that we can later take
+$L=\beta_\alpha^{-1}$.
+
+\LeanMark{cutlemma}{Covered}
+\begin{lemma}\label{cutlemma}
+For $L,T>0$ and $\alpha<p<2$, the fields $u_{(b,L]}$ converge as
+$b\downarrow0$ in the norm
+$\sup_{0<t\le T,x}\norm{u(t,x)}p$ to a field $U_L$.
+The fields $u_{(b,\infty)}$ converge in the corresponding $L^1$ norm
+to a nonnegative mean-one field $u_\alpha$, and
+\begin{equation}\label{large}
+ \E|u_\alpha(t,x)-U_L(t,x)|\le
+       2t\,\frac{\alpha\beta L^{1-\alpha}}{\alpha-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\mathcal K_I$ denote the stochastic convolution in \eqref{cut},
+with the input field in place of $u_I$. For $\lambda\ge0$ set
+$\|v\|_{p,\lambda}=\sup_{0<t\le T,x}e^{-\lambda t}\norm{v(t,x)}p$.
+Since $\int_{\R^2}\rho_s^p=H_p s^{1-p}$, where
+$H_p=p^{-1}(2\pi)^{1-p}$, \eqref{type} gives
+\begin{equation}\label{contraction}
+ \|\mathcal K_{(b,L]}v\|_{p,\lambda}^p
+ \le \frac{4\alpha\beta^p L^{p-\alpha}}{p-\alpha}\,
+       H_p\int_0^T e^{-p\lambda s}s^{1-p}\dd s\ \|v\|_{p,\lambda}^p .
+\end{equation}
+Choose $\lambda$ so that the coefficient is less than $2^{-p}$.
+For $0<b<L$ the Picard iterates starting from one are predictable
+by the same strict time ordering. The norm of the difference between
+iterates $n+1$ and $n$ is at most $2^{-n-1}$, starting at $n=0$.
+Their sum of absolute differences is integrable at every fixed point.
+Taking the limit where it exists and zero elsewhere gives a predictable
+solution of norm at most two by \eqref{contraction}.
+
+This solution agrees with \eqref{series}. Indeed, starting from a
+uniform bound $M$ on the mean absolute difference, iteration of
+\eqref{cut} gives the bound $M(2c_I t)^n/n!$ for every $n$.
+For $0<b'<b<L$ subtract the equations and apply \eqref{contraction}
+on the common band and on $(b',b]$. This gives
+\[
+ \|u_{(b,L]}-u_{(b',L]}\|_{p,\lambda}
+ \le \tfrac12\|u_{(b,L]}-u_{(b',L]}\|_{p,\lambda}
+       +O(b^{(p-\alpha)/p}).
+\]
+The weighted and unweighted norms are equivalent on $[0,T]$.
+Along $b=L2^{-n}$ the differences are summable in norm, so the same
+pointwise construction gives a predictable limit $U_L$. The last
+bound yields convergence along all lower cutoffs. Passing to the
+limit in the convolution gives the equation on $(0,L]$.
+
+By \eqref{remove}, replacing $(b,\infty)$ by $(b,L]$ costs at most
+$2T\alpha\beta L^{1-\alpha}/(\alpha-1)$ in the uniform $L^1$ norm.
+Choose $L$ large and then let $b$ decrease to zero. This proves the
+Cauchy property and \eqref{large}. Choose $b_n\downarrow0$ so that for $0<b,b'\le b_n$ the uniform
+$L^1$ distance on $[0,n]$ is at most $2^{-n}$. The successive
+differences along $(b_n)$ are summable on each finite time interval.
+As above, the pointwise limit of the fields gives one predictable
+version for all times. Nonnegativity and the mean pass to the limit.
+\end{proof}
+
+\paragraph{The full stochastic integral.}
+Fix $(t,x)$ and write $u_b=u_{(b,\infty)}$. Put
+\[
+ H_b(s,y,z)=\one_{\{0<s<t,\ z>b\}}\beta z
+      \rho_{t-s}(x-y)u_b(s,y),\qquad
+ H(s,y,z)=\one_{\{0<s<t\}}\beta z\rho_{t-s}(x-y)u_\alpha(s,y).
+\]
+We show that the integral in \eqref{cut} converges to the compensated
+integral of $H$. We cannot assume a finite $\alpha$th moment for
+$u_\alpha$.
+
+Let $m(v)=v^2\wedge |v|$ and $G=H_b-H_{b'}$. Since
+$\E\int|H_b|\dd\mu_\alpha=tc_{(b,\infty)}<\infty$, the process
+$M_r=\int_{s\le r}G\dd\Nt$ is an integrable martingale of finite
+variation with $M_t=u_b(t,x)-u_{b'}(t,x)$. For
+$f(w)=\sqrt{1+w^2}-1$ and $|w|\le1$,
+\[
+ f(w+v)-f(w)-vf'(w)\ge c\,m(v),\qquad c=(2\cdot5^{3/2})^{-1}.
+\]
+For $|v|\le1$ use the minimum of $f''$ on $[-2,2]$. For $|v|>1$
+use convexity along each ray from $w$. Applying the jump formula to
+$f(M)$ and compensating, we obtain
+\[
+ c\,\E\int\one_{\{|M_{s-}|\le1\}}m(G)\dd\mu_\alpha
+ \le \E f(M_t)\le \E|M_t|.
+\]
+Indeed $|f'|\le1$ and the jump remainder is nonnegative everywhere.
+Doob's maximal inequality and Markov's inequality now give, for $\eta>0$,
+\[
+ \Pp\left(\int m(G)\dd\mu_\alpha>\eta\right)
+ \le \big(1+(c\eta)^{-1}\big)\E|M_t|.
+\]
+
+Along the summable sequence of Lemma~\ref{cutlemma}, Fubini gives
+$H_{b'}\to H$ almost everywhere for $\Pp\otimes\mu_\alpha$.
+For fixed $b$, Fatou's lemma gives, almost surely,
+\[
+ A_b:=\int m(H_b-H)\dd\mu_\alpha
+ \le\liminf_{n\to\infty}\int m(H_b-H_{b_n})\dd\mu_\alpha .
+\]
+On $\{A_b>\eta\}$ the integrals on the right exceed $\eta$
+eventually. Fatou's lemma for the indicators and $L^1$ convergence
+at $(t,x)$ give
+\[
+ \Pp(A_b>\eta)\le \big(1+(c\eta)^{-1}\big)
+              \E|u_b(t,x)-u_\alpha(t,x)|\longrightarrow0 .
+\]
+Since $m(v+w)\le4(m(v)+m(w))$ and $\int m(H_b)\dd\mu_\alpha<\infty$
+almost surely, we obtain $\int m(H)\dd\mu_\alpha<\infty$ almost surely.
+This is precisely the required integrability condition, since
+for $H=zF(s,y)$ direct integration gives
+\[
+ \int m(H)\dd\mu_\alpha
+ =\alpha\left(\frac1{2-\alpha}+\frac1{\alpha-1}\right)
+             \int_D |F|^\alpha\dd s\dd y .
+\]
+For $G=H_b-H$,
+stop the integral when the continuous function
+$r\mapsto\int_{s\le r}m(G)\dd\mu_\alpha$ reaches $\eta$. The isometry on $|G|\le1$ and
+the first moment estimate on $|G|>1$ give
+\[
+ \Pp\left(\left|\int G\dd\Nt\right|>\epsilon\right)
+ \le \Pp(A_b\ge\eta)+4\eta/\epsilon^2+4\eta/\epsilon .
+\]
+Let $b\downarrow0$ and then $\eta\downarrow0$. Equation~\eqref{cut}
+and Lemma~\ref{cutlemma} prove \eqref{mild} at the fixed point.
+
+This construction agrees with Berger, Chong and Lacoin
+\cite[Theorems 2.1 and 2.5(ii)]{BCL}. Lebesgue initial measure satisfies
+$\lim_{R\to\infty}R^{-2}\log(4R^2)=0$. The mark conditions follow from
+$\int_0^1 z^2(1+|\log z|)\nu_\alpha(\dd z)<\infty$ and
+$\int_1^\infty z\,\nu_\alpha(\dd z)<\infty$.
+For $0<b<1$, integrate their cutoff kernel over its starting point.
+This removes the first heat kernel. Multiplication by
+$e^{-tc_{(1,\infty)}}$ compensates the large jumps and gives
+\eqref{series} for $I=(b,\infty)$. The identity passes to the limit
+by $L^1$ convergence of the centered kernels, since twice the heat
+kernel bounds the expected absolute difference.
+
+\section{Proof of Theorem~\ref{main}}
+
+We first identify the limit of the linear term. We then estimate the
+error made by replacing $u_\alpha(s,y)$ by one in the tested equation.
+
+\LeanMark{gaussian}{Covered}
+\begin{lemma}\label{gaussian}
+For $F_1,\ldots,F_m\in L^1(D)\cap L^2(D)$, the convergence in
+\eqref{noise} holds jointly.
+\end{lemma}
+\begin{proof}
+Let $F=\sum_j\theta_jF_j$ for real $\theta_j$. By \eqref{cf} and
+$\alpha r_\alpha^\alpha=\tau$, the characteristic exponent at frequency
+one of $r_\alpha\xi^{(\alpha)}(F)$ is $\int_D\psi_\alpha(F)$, where
+\[
+ \psi_\alpha(v)=\tau\int_0^\infty(e^{ivz}-1-ivz)z^{-1-\alpha}\dd z .
+\]
+For $v=\pm1$ the quadratic term on $(0,1)$ equals
+$-\tfrac12\tau\int_0^1 z^{1-\alpha}\dd z=-1/2$. The Taylor remainder is
+bounded by $\tau/[6(3-\alpha)]$, and the integral over $(1,\infty)$
+in absolute value is at most $\tau(2/\alpha+1/(\alpha-1))$.
+By scaling, $\psi_\alpha(v)=|v|^\alpha\psi_\alpha(\operatorname{sgn}v)$
+for $v\ne0$. Thus $\psi_\alpha(v)\to-v^2/2$ and
+$|\psi_\alpha(v)|\le C(|v|+v^2)$ for $\alpha\ge3/2$.
+Dominated convergence gives the limiting characteristic function
+$\exp(-\|F\|_2^2/2)$. L\'evy's continuity theorem proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $t>0$ and $h$ as in the theorem. Put $\Phi=\Phi_{t,h}$,
+$K=\alpha\beta^\alpha$, $a=a_\alpha$, $g=g_\alpha$ and choose
+\[
+        L=\beta^{-1},\qquad p=\frac{\alpha+2}{2}.
+\]
+Thus $p-\alpha=2-p=\tau/2$. We first work with $U_{b,L}=u_{(b,L]}$ for
+$0<b<L$. In \eqref{contraction} take $\lambda=0$ and $T=t$. The
+coefficient on the right is
+\[
+ Q=\frac{4KH_p t^{2-p}}{(p-\alpha)(2-p)}
+   =16H_p t^{2-p}g .
+\]
+In particular $Q^{1/p}\le1/2$ for $\alpha$ close enough to two.
+By \eqref{cut}, $\|U_{b,L}-1\|_{p,0}\le Q^{1/p}(1+\|U_{b,L}-1\|_{p,0})$.
+Lemma~\ref{cutlemma} and its proof give finiteness of this norm. Hence
+\begin{equation}\label{point}
+\LeanMarkDisplay{point}{Covered}
+ \sup_{0<s\le t,y}\E|U_{b,L}(s,y)-1|^p\le 2^p Q\le C_t g .
+\end{equation}
+
+Jim\'enez and Mian derive the tested cutoff equation for box indicators in
+\cite[Lemma~3.1]{JM}. We give the calculation for a bounded
+integrable signed test, keeping the dependence on $\alpha$ in
+the estimate of the remainder (cf.\ \cite[Lemma~3.2]{JM}).
+Testing \eqref{cut} against $h$ and subtracting the linear term gives
+\begin{align*}
+ R_b&=\langle U_{b,L}(t)-1,h\rangle
+     -\int_{b<z\le L}\beta z\Phi(s,y)\,\dd\Nt\\
+    &=\int_{b<z\le L}\beta z\Phi(s,y)(U_{b,L}(s,y)-1)\,\dd\Nt .
+\end{align*}
+The notation $\dd\Nt$ includes time and space. Fubini's theorem
+applies separately to the sum and the compensator, since their combined
+expected absolute integral before subtraction is at most
+$2tc_{(b,L]}\|h\|_1$. By \eqref{type} and \eqref{point},
+\[
+ \E|R_b|^p\le
+  \frac{4K}{p-\alpha}\int_D|\Phi(s,y)|^p\E|U_{b,L}(s,y)-1|^p\dd s\dd y
+  \le C_{t,h}\frac K\tau g .
+\]
+Here $\|\Phi\|_p^p\le t(\|h\|_1+\|h\|_2^2)$ uniformly in $p$.
+H\"older's inequality gives $\E|R_b|\le(C_{t,h}Kg/\tau)^{1/p}$.
+As $b\downarrow0$, Lemma~\ref{cutlemma} gives
+$\langle U_{b,L}(t),h\rangle\to\langle U_L(t),h\rangle$ in $L^1(\Pp)$. The omitted linear integral has variance
+$\alpha\beta^2 b^{2-\alpha}\|\Phi\|_2^2/(2-\alpha)$, which tends to
+zero for fixed $\alpha$. We may therefore pass to the limit in the
+bound for $\E|R_b|$.
+
+It remains to restore the marks $z>L$. By \eqref{large}, their
+contribution to the solution comparison in $L^1(\Pp)$ is at most
+$2t\|h\|_1 K/(\alpha-1)$. The same bound holds for the linear term
+by compensation. Since $\beta/a=r_\alpha$ and $K/\tau=a^\alpha$,
+we obtain
+\begin{equation}\label{error}
+\LeanMarkDisplay{error}{Covered}
+ \E\left|\frac{\langle u_\alpha(t)-1,h\rangle}{a}
+          -r_\alpha\xi^{(\alpha)}(\Phi)\right|
+ \le\frac{4t\|h\|_1 K}{(\alpha-1)a}
+      +C_{t,h}\big(g a^{\alpha-p}\big)^{1/p}.
+\end{equation}
+The first term tends to zero since $K/a=\tau a^{\alpha-1}$.
+For the second, $a^\alpha=\tau g$ gives
+\[
+ g a^{\alpha-p}=
+     g^{\,1-\tau/(2\alpha)}\tau^{-\tau/(2\alpha)}\longrightarrow0 .
+\]
+Summing \eqref{error} over the finitely many pairs $(t_j,h_j)$
+makes the vector of errors tend to zero in probability.
+Lemma~\ref{gaussian} and Slutsky's theorem give \eqref{ew}.
+\end{proof}
+
+
+\section{First Wasserstein distance}\label{sec:distance}
+
+For integrable real variables let
+$d_1(X,Y)=\sup_{\mathrm{Lip}(l)\le1}|\E l(X)-\E l(Y)|$.
+By Kantorovich--Rubinstein duality this is the infimum of
+$\E|X'-Y'|$ over all couplings of the two laws, as used in Lean.
+Write $Y_\alpha=\langle u_\alpha(t)-1,h\rangle/a_\alpha$ and
+$J_\alpha=r_\alpha\xi^{(\alpha)}(\Phi_{t,h})$.
+By strong continuity of $P_s$ on $L^2$, the heat variance
+$\int_0^t\|P_sh\|_2^2\dd s$ is positive whenever $\|h\|_2>0$.
+If $h=0$ almost everywhere, both variables vanish almost surely.
+
+\LeanMark{prop:w}{Covered}
+\begin{proposition}\label{prop:w}
+Let $h$ be as in Theorem~\ref{main} and fix $t>0$. Suppose
+$v=\|\Phi_{t,h}\|_2^2>0$ and put $Z=W(\Phi_{t,h})$. For
+$3/2\le\alpha<2$,
+\[
+ c_v\tau\le d_1(J_\alpha,Z)\le C_{t,h}\tau.
+\]
+Under \eqref{window}, for $\alpha$ sufficiently close to two,
+\[
+ d_1(Y_\alpha,Z)\le C_{t,h}\left[
+   \tau+\frac{K}{(\alpha-1)a_\alpha}
+    +\left(g_\alpha a_\alpha^{\alpha-p}\right)^{1/p}
+                              \right]\longrightarrow0,
+ \qquad p=2-\tau/2,\quad K=\alpha\beta_\alpha^\alpha.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $B=\Phi_{t,h}$ and $w=r_\alpha z$. The intensity in these
+coordinates is $\eta(\dd s,\dd y,\dd w)=
+\tau\dd s\dd y\,w^{-1-\alpha}\dd w$. Write $X$ for the part of
+$J_\alpha$ with $w\le1$. Then
+\[
+ \E|J_\alpha-X|\le 2\tau\|B\|_1/(\alpha-1),\qquad
+ \int_{w\le1}(wB)^2\dd\eta=v .
+\]
+For a smooth $1$-Lipschitz function $l$, solve the Stein equation
+$v f'(x)-x f(x)=l(x)-\E l(Z)$. We recall the derivative bound.
+For $v=1$ and a smooth test $k$ with Lipschitz constant $L$, let
+\[
+ f_1(x)=-\int_0^1\E k'(sx+\sqrt{1-s^2}\,G)\dd s ,
+\]
+where $G$ is standard normal. Differentiating the Gaussian average of
+$k$ in $s$ and integrating by parts gives
+$f_1'(x)-xf_1(x)=k(x)-\E k(G)$.
+We have $\|f_1\|_\infty\le L$, and Gaussian integration by parts bounds
+$\|f_1'\|_\infty$ by $L\E|G|\int_0^1s(1-s^2)^{-1/2}\dd s$.
+Since $(e^{-x^2/2} f_1')'=e^{-x^2/2}(f_1+k')$, integration towards
+$+\infty$ for $x\ge0$ and $-\infty$ for $x<0$ gives $|xf_1'(x)|\le2L$
+by the Gaussian tail bound. Thus $\|f_1''\|_\infty\le4L$.
+For general $v>0$ take $k(x)=l(\sqrt v\,x)$,
+$L=\sqrt v$ and $f(x)=v^{-1/2}f_1(x/\sqrt v)$.
+Then $f$ solves the stated equation and $\|f''\|_\infty\le4/v$.
+
+Adding one point changes $X$ by $q=wB(s,y)$.
+The compensated Poisson integration identity gives
+\[
+ \E[X f(X)]=\int_{w\le1}q\,\E[f(X+q)-f(X)]\dd\eta.
+\]
+On finite intensity sets this follows by conditioning on the Poisson
+count and shifting the count by one. Exhaust the domain and use
+$L^2$ convergence on the left and the integrable majorant
+$\|f'\|_\infty q^2$ on the right. Taylor's formula bounds
+$|\E l(X)-\E l(Z)|$ by
+$C_v\int_{w\le1}|q|^3\dd\eta=C_v\tau\|B\|_3^3/(3-\alpha)$.
+Here $B$ is bounded and integrable. Smoothing an arbitrary Lipschitz
+test by Gaussian convolution preserves its Lipschitz constant and
+approximates it uniformly. This proves the upper bound.
+
+For the lower bound write $d=d_1(J_\alpha,Z)$, $D=v/2$,
+$R=\log|\E e^{iJ_\alpha}|$ and $b=2^\alpha$. By homogeneity in
+\eqref{cf}, $|\E e^{2iJ_\alpha}|=e^{bR}$. At frequency $s$ the
+difference of the characteristic functions has modulus at most
+$|s|d$, by taking a real projection in the direction of the difference.
+In particular
+\[
+ e^{-D}-e^R\le d,\qquad e^{bR}-e^{-4D}\le 2d.
+\]
+For $R\ge-4D$, the first inequality implies
+$e^{-4D}(-D-R)\le d$ by the mean value theorem when $R<-D$,
+and by the sign otherwise. The second gives
+$e^{-4D}(bR+4D)\le2d$ by convexity. Multiply the former by $b$
+and add to obtain $e^{-4D}D(4-b)\le6d$.
+If $R<-4D$, then $d\ge e^{-D}-e^{-4D}\ge3De^{-4D}$,
+which suffices as well. Since $4-2^\alpha\ge 2\tau\log 2$,
+one may take $c_v=e^{-2v}v\log(2)/6$.
+Finally apply \eqref{error} and the triangle inequality to $Y_\alpha$.
+\end{proof}
+
+The two-sided estimate transfers to the solution when
+$d_1(Y_\alpha,J_\alpha)=o(\tau)$.
+
+\LeanMark{cor:small}{Covered}
+\begin{corollary}\label{cor:small}
+Let $h$ be as in Theorem~\ref{main} and fix $t>0$ with
+$v=\|\Phi_{t,h}\|_2^2>0$. If $g_\alpha=o(\tau^2)$, equivalently
+$\beta_\alpha=o(\tau^2)$, then
+$c_{t,h}\tau\le d_1(Y_\alpha,Z)\le C_{t,h}\tau$
+for all sufficiently small $\tau$, with $c_{t,h}>0$.
+\end{corollary}
+\begin{proof}
+The equivalence follows from $g_\alpha/\tau^2=
+\alpha(\beta_\alpha/\tau^2)^\alpha\tau^{-2\tau}$.
+Write $g_\alpha=\tau^2 e_\alpha$ with $e_\alpha\to0$.
+Since $a_\alpha^\alpha=\tau^3 e_\alpha$,
+\[
+ \frac{g_\alpha a_\alpha^{\alpha-p}}{\tau^p}
+   =e_\alpha^{1-\tau/(2\alpha)}
+       \tau^{\tau/2-3\tau/(2\alpha)}\longrightarrow0 .
+\]
+Also $K/a_\alpha=\tau a_\alpha^{\alpha-1}=o(\tau)$.
+Hence \eqref{error} gives $d_1(Y_\alpha,J_\alpha)=o(\tau)$.
+Apply the triangle inequality in both directions and use the
+bounds for $J_\alpha$ in Proposition~\ref{prop:w}.
+\end{proof}
+
+\paragraph{Formalization and authorship.}
+Appendix~\ref{sec:formal} records the Lean proof of the joint limit
+and the scope of the quantitative results.
+AI assistance was used in preparing the proofs and Lean sources.
+This preliminary version is intended for review.
+
+
+\clearpage
+\appendix
+\section{Scope of the formal verification}\label{sec:formal}
+\subsection{Coverage by result}
+The left margin marks follow the convention of Jim\'enez and Mian
+\cite[Appendix~B]{JM}. Click a mark to reach the corresponding row.
+The first column links back to the statement. A display inside a
+theorem inherits its mark. The table also lists the separately marked
+displays in the text.
+
+\emph{Covered} means that Lean proves the statement in the formulation
+specified in the row. A proof in Lean may use a different argument
+from the one in the text. All declaration names are relative to
+\texttt{NonlinearEW} unless otherwise indicated.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}l l >{\raggedright\arraybackslash}p{0.626\linewidth}@{}}
+\toprule
+\textbf{Result} & \textbf{Status} & \textbf{Scope of the formal proof}\\
+\midrule
+\endhead
+\LeanDisplayRow{noise}{Covered}{\texttt{gaussian\_limit} gives the scalar limit for an integrable square-integrable kernel.}
+\LeanRow{Theorem}{main}{\texttt{Flat.\allowbreak{}joint\_mild} gives the tested limit for the predictable solution. \texttt{FlatCase.\allowbreak{}tested} at $g=0$ realizes the limit on the Gaussian space. \texttt{Flat.\allowbreak{}weak\_iff} identifies the condition on $\beta_\alpha$.}
+\LeanDisplayRow{remove}{Covered}{\texttt{Band.\allowbreak{}nested\_error} compares two nested sets of retained marks.}
+\LeanDisplayRow{type}{Covered}{\texttt{Marked.\allowbreak{}compensated\_power\_four} proves the estimate for predictable integrands by completion. \texttt{compInt\_power\_four} gives its Poisson functional form.}
+\LeanRow{Lemma}{cutlemma}{\texttt{Flat.\allowbreak{}cutlemma} proves the uniform cutoff limits and the comparison. \texttt{Flat.\allowbreak{}flat\_mild} identifies the predictable solution.}
+\LeanRow{Lemma}{gaussian}{\texttt{exists\_integral} constructs each variable. \texttt{Joint.\allowbreak{}noise\_limit} proves joint convergence, allowing a singular covariance matrix.}
+\LeanDisplayRow{point}{Covered}{\texttt{Flat.\allowbreak{}point\_estimate} gives the stated power bound uniformly in the lower cutoff on a bounded time interval.}
+\LeanDisplayRow{error}{Covered}{\texttt{Flat.\allowbreak{}error\_estimate} compares the observation of the mild solution with the normalized linear integral.}
+\LeanRow{Proposition}{prop:w}{\texttt{Stein.\allowbreak{}linear} gives both bounds for the linear integral. \texttt{Flat.\allowbreak{}wasserstein\_power} gives the displayed bound for the solution and \texttt{Flat.\allowbreak{}errorScale\_limit} proves that the bracket tends to zero. \texttt{Flat.\allowbreak{}variance\_pos} gives positivity for nonzero tests in $L^2$.}
+\LeanRow{Corollary}{cor:small}{\texttt{Flat.\allowbreak{}small\_iff} proves the equivalence of the two conditions. \texttt{Flat.\allowbreak{}wasserstein\_small} gives both bounds for the solution with positive heat variance.}
+
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{The objects in the formal statements}
+The source directory \texttt{lean/} contains the Lean~4 project for
+this version. It imports the
+\href{https://github.com/JuanJimenez961/stablePAM-lean/tree/2869ddcdb821634f435cc014be8bed6bbe61d618}{StablePAM library}
+described in \cite[Appendix~B]{JM} at the revision specified
+in \texttt{lake-manifest.json}. The library supplies the Poisson
+measure framework, the cutoff solution and the definition of first
+Wasserstein distance by couplings.
+
+\paragraph{Noise.}
+The general theorems allow, for each index $n$, a probability space and an
+$s$-finite random measure kernel satisfying the Mecke identity
+with intensity $\dd s\,\dd y\,\alpha_n z^{-1-\alpha_n}\dd z$.
+The time variable of the library ranges over $\R$.
+We extend the test kernels by zero outside the observation intervals.
+The probability spaces can vary with $n$. Within each row all
+observations use the same random measure.
+
+For a deterministic kernel, \texttt{IsIntegral} requires a measurable,
+integrable random variable and convergence of the signed compensated
+cutoff integrals in $L^1$. The factor
+$((2-\alpha_n)/\alpha_n)^{1/\alpha_n}$ multiplies the integrand.
+\texttt{exists\_integral} gives existence and the characteristic function.
+The limit on a finite family is encoded by a centered multivariate
+Gaussian law with Gram matrix $\big(\int B_i B_j\big)_{i,j}$.
+This includes singular covariance matrices.
+
+\paragraph{Solution.}
+\texttt{White.\allowbreak{}Profile.\allowbreak{}full} uses a measurable lower limit along cutoffs
+$1/(k+1)$. The declarations \texttt{step\_ae} and \texttt{full\_l1} in that
+namespace prove almost sure and $L^1$ convergence at deterministic
+points. For the initial function one, \texttt{flat\_eq} identifies the
+limit almost surely with \texttt{StablePAM.\allowbreak{}solLimit}. For each deterministic point,
+\texttt{Flat.\allowbreak{}flat\_mild} proves equality almost surely with a predictable
+version satisfying the mild equation. This equality suffices under
+the spatial integral by Fubini's theorem.
+
+\paragraph{Construction of the noises.}
+\texttt{Configuration.\allowbreak{}mecke} proves the Mecke identity for a Poisson
+measure on a complete probability space. On this space the
+\texttt{LevyIntegration} library gives the predictable integral.
+\texttt{FlatCase.\allowbreak{}mild} identifies the stochastic convolution with
+$u_\alpha(t,x)-1$. The drift compensates the jumps above one.
+\texttt{FlatCase.\allowbreak{}initial} and \texttt{FlatCase.\allowbreak{}mass} give the initial condition
+and the mean.
+
+The construction of \texttt{Canonical.\allowbreak{}W} uses an orthonormal basis of
+the real $L^2$ space and independent standard Gaussian variables
+on a completed product space. The same filtered white noise
+defines every limiting heat integral. For $g_\alpha\to0$,
+\texttt{FlatCase.\allowbreak{}joint} gives the joint convergence of the normalized
+stable noise and the fluctuations of the solution.
+
+\paragraph{Spatial tests.}
+A \texttt{Flat.\allowbreak{}Probe} records a positive time and a real, measurable,
+bounded, integrable function on $\R^2$. The code treats the initial
+profile by positive and negative parts. \texttt{Flat.\allowbreak{}Probe.\allowbreak{}field} reduces
+these parts to the flat solution and zero.
+\texttt{Flat.\allowbreak{}Probe.\allowbreak{}normalization} identifies the centered integral divided
+by $a_\alpha$. \texttt{Flat.\allowbreak{}Probe.\allowbreak{}kernel} identifies the deterministic kernel
+$\one_{\{0<s<t\}}P_{t-s}h(y)$.
+
+\subsection{The comparison in the formal proof}
+The proof works with a finite lower cutoff until after spatial testing.
+\texttt{White.\allowbreak{}Profile.\allowbreak{}tested\_remainder\_eq} gives the compensated integral
+of the tested remainder. \texttt{White.\allowbreak{}Profile.\allowbreak{}tested\_power} estimates
+its moment. The upper cutoff in the code is $\max(1,\beta^{-1})$,
+equal to $\beta^{-1}$ eventually. \texttt{White.\allowbreak{}Data.\allowbreak{}affine\_bound} passes
+the comparison to the full solution. \texttt{White.\allowbreak{}Data.\allowbreak{}oneCost\_limit}
+shows that the normalized error bound tends to zero.
+\texttt{Joint.\allowbreak{}joint\_of\_comparison} transfers the joint Gaussian limit of
+the linear terms to the tested solution.
+
+For the first Wasserstein estimate the proof uses the characteristic
+function at two frequencies for the lower bound on the linear term,
+and a Poisson integration identity and Stein's equation for the upper
+bound. \texttt{Stein.\allowbreak{}compared} adds the expected absolute comparison error.
+\texttt{Flat.\allowbreak{}wasserstein\_limit} proves convergence when $g_\alpha\to0$.
+The proof of the upper bound in \texttt{Flat.\allowbreak{}wasserstein\_power} uses
+\texttt{White.\allowbreak{}Data.\allowbreak{}oneCost\_eq} to separate the two terms of the error.
+Their coefficients stay bounded at two.
+For Corollary~\ref{cor:small}, \texttt{Flat.\allowbreak{}comparison\_small} divides
+the error bound by $\tau$ and proves convergence to zero.
+The lower bound then follows from \texttt{perturbed\_wasserstein\_lower}
+applied to the characteristic function of the tested solution.
+For $\|h\|_2>0$, \texttt{Flat.\allowbreak{}variance\_pos} proves $v>0$.
+The rate statements for the predictable solution are
+\texttt{Flat.\allowbreak{}mild\_weak\_rate} and \texttt{Flat.\allowbreak{}mild\_small\_rate}.
+
+\subsection{Reproducing the verification}
+The toolchain is Lean~4.36.0. From the \texttt{lean/} directory run
+\begingroup\small
+\begin{verbatim}
+lake exe cache get
+lake build NonlinearEW
+lake env lean Audit.lean
+lake env lean AllAxioms.lean
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose --fresh NonlinearEW
+\end{verbatim}
+\endgroup
+The first audit prints selected statements and their axiom dependencies.
+The second checks every declaration in the project modules, including
+private theorems. The allowed axioms are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The final command
+replays the library in a fresh kernel. The directory
+\texttt{verification/} contains both reports.
+
+\begin{thebibliography}{9}
+\bibitem{BCL}
+Q.~Berger, C.~Chong and H.~Lacoin,
+\emph{The stochastic heat equation with multiplicative L\'evy noise:
+existence, moments, and intermittency},
+Comm. Math. Phys. \textbf{402} (2023), 2215--2299.
+\href{https://arxiv.org/abs/2111.07988}{arXiv:2111.07988}.
+Theorem numbers refer to the preprint.
+
+\bibitem{CD}
+C.~Chong and T.~Delerue,
+\emph{Normal approximation of the solution to the stochastic heat equation
+with L\'evy noise},
+Stoch. Partial Differ. Equ. Anal. Comput. \textbf{8} (2020), 362--401.
+\href{https://arxiv.org/abs/1812.00644}{arXiv:1812.00644}.
+
+\bibitem{DSX}
+C.-S.~Deng, R.~L.~Schilling and L.~Xu,
+\emph{Optimal Wasserstein-1 distance between SDEs driven by Brownian
+motion and stable processes},
+Bernoulli \textbf{31} (2025), 1834--1857.
+\href{https://arxiv.org/abs/2302.03372}{arXiv:2302.03372}.
+
+\bibitem{FW}
+H.~Fu and L.~Wan,
+\emph{From L\'evy jumps to Gaussian fluctuations: A weak error analysis},
+Statist. Probab. Lett. \textbf{238} (2026), 110855.
+\href{https://doi.org/10.1016/j.spl.2026.110855}{doi:10.1016/j.spl.2026.110855}.
+
+\bibitem{JM}
+J.~J.~Jim\'enez and B.~Mian,
+\emph{Heavy-tailed spatial fluctuations for the parabolic Anderson model
+with $\alpha$-stable L\'evy noise}, preprint (2026).
+\href{https://arxiv.org/abs/2612.19663v1}{arXiv:2612.19663v1}.
+
+\bibitem{LFL}
+T.~Li, H.~Fu and X.~Liu,
+\emph{On the limit distribution for stochastic differential equations
+driven by cylindrical non-symmetric $\alpha$-stable L\'evy processes},
+Stoch. Dyn. \textbf{23} (2023), 2340006.
+\href{https://arxiv.org/abs/2302.08693}{arXiv:2302.08693}.
+\end{thebibliography}
+\end{document}

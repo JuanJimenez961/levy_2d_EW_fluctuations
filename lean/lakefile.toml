@@ -1,0 +1,15 @@
+name = "NonlinearEW"
+defaultTargets = ["NonlinearEW"]
+
+[[require]]
+name = "HTFStablePAM"
+git = "https://github.com/JuanJimenez961/stablePAM-lean"
+rev = "2869ddcdb821634f435cc014be8bed6bbe61d618"
+
+[[require]]
+name = "LevyIntegration"
+git = "https://github.com/JuanJimenez961/levy-integration-lean.git"
+rev = "4273fef6637568a8d661c60d1fea1f27ef5ed4de"
+
+[[lean_lib]]
+name = "NonlinearEW"
