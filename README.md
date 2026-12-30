@@ -133,7 +133,7 @@ We use Lean to increase confidence in the mathematical results. Lean’s kernel 
 
 **Follow-up audit.** Four AI reviewers found that two Lean statements for [companion Proposition 4.3](manuscript/companion.pdf#page=16) fixed the noise before taking the limit. We [corrected the order of the quantifiers](REVIEW.md#the-order-of-quantifiers-in-proposition-43) and added [checks of the theorem types](lean/Audit.lean). The [uniform bridge estimate](lean/NonlinearEW/OrderedPropPower.lean) now states which constants are independent of the noise. We also proved the [absolute contraction estimate](lean/NonlinearEW/CorrectionEnergyContraction.lean) used for signed tests.
 
-Juan Jimenez reports a separate review of this work with **Opus 5.6**.
+Juan Jimenez reports that a separate review of this work with **Opus 5.6** was favorable.
 
 The [review report](REVIEW.md) documents the multi-persona audit and its follow-up. These internal checks can miss shared errors and do not constitute independent human peer review.
 
