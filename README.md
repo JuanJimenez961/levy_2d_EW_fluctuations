@@ -2,6 +2,8 @@
 
 **Juan Jimenez · v0.1 · Flat initial condition**
 
+[![Zenodo DOI for v0.1](https://zenodo.org/badge/DOI/10.5281/zenodo.25778043.svg)](https://doi.org/10.5281/zenodo.25778043) · [How to cite](#authorship-and-citation)
+
 [Main paper, 12 pages](manuscript/main.pdf) · [LaTeX](manuscript/main.tex) · [Current companion source](manuscript/companion.tex) · [Earlier companion PDF, 37 pages](manuscript/companion.pdf) · [Lean guide](lean/README.md) · [Research log](RESEARCH_LOG.md) · [Review report](REVIEW.md)
 
 The page links below refer to the bundled PDFs. The companion LaTeX source includes later revisions.
@@ -169,10 +171,36 @@ python3 verification/review_checks.py
 
 The first checksum command checks the distributed files. The second checks 444 source and configuration files for the two direct dependencies in a standard Lake installation. The build and proof checks use Lean. The last two commands inspect the saved records and run finite mathematical checks. See the [verification guide](verification/README.md) for a fresh comparison of the reports and the optional PDF link check.
 
-A clean build requires network access to obtain the dependencies. The formalization builds on [StablePAM](https://github.com/JuanJimenez961/stablePAM-lean/tree/2869ddcdb821634f435cc014be8bed6bbe61d618). It also uses [Lévy integration](lean/NonlinearEW/Source/README.md), with a pinned core and eight local Gaussian files included in this private copy. The [verification record](verification/README.md) describes the local run.
+A clean build requires network access to obtain the dependencies. The formalization builds on [StablePAM](https://github.com/JuanJimenez961/stablePAM-lean/tree/2869ddcdb821634f435cc014be8bed6bbe61d618). It also uses [Lévy integration](lean/NonlinearEW/Source/README.md), with a pinned core and eight Gaussian source files included in this release. The [verification record](verification/README.md) describes the local run.
 
 ## Authorship and citation
 
-Juan Jimenez. *Edwards–Wilkinson fluctuations of the 2d parabolic Anderson model with stable Lévy noise at the critical index α = 2*. Flat initial condition, v0.1. Preliminary research package. Specify the paper and theorem number since the papers have independent numbering.
+Please cite [v0.1](https://github.com/JuanJimenez961/levy_2d_EW_fluctuations/releases/tag/v0.1) if you use the Lean formalization or either preliminary manuscript.
 
-The [research log](RESEARCH_LOG.md) gives the scope and the open questions. This snapshot has no assigned DOI. [Citation metadata](CITATION.cff) · [Changes](CHANGELOG.md)
+> Jimenez, J. (2026). *Edwards–Wilkinson fluctuations of the 2d parabolic Anderson model with stable Lévy noise at the critical index α = 2. Flat initial condition* (v0.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25778043](https://doi.org/10.5281/zenodo.25778043)
+
+<details>
+<summary>BibTeX</summary>
+
+~~~bibtex
+@software{jimenez_2026_25778043,
+  author       = {Jimenez, Juan},
+  title        = {{Edwards--Wilkinson} fluctuations of the 2d parabolic {Anderson}
+                  model with stable {L\'evy} noise at the critical index
+                  {$\alpha = 2$}. {Flat} initial condition},
+  year         = {2026},
+  month        = dec,
+  organization = {Zenodo},
+  version      = {v0.1},
+  doi          = {10.5281/zenodo.25778043},
+  url          = {https://doi.org/10.5281/zenodo.25778043}
+}
+~~~
+
+</details>
+
+For a specific theorem, name the main paper or the companion and give the theorem number. The two manuscripts use separate numbering.
+
+To cite the project across all versions, use [10.5281/zenodo.25778042](https://doi.org/10.5281/zenodo.25778042).
+
+[Citation metadata](CITATION.cff) · [Research log](RESEARCH_LOG.md) · [Changes](CHANGELOG.md)

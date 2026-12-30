@@ -1,8 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite the version of this Lean formalization and accompanying preliminary manuscript that you used."
+message: "If you use the Lean formalization or either preliminary manuscript, please cite this archived release."
 type: software
 title: "Edwards–Wilkinson fluctuations of the 2d parabolic Anderson model with stable Lévy noise at the critical index α = 2. Flat initial condition"
-version: "0.1"
+version: "v0.1"
+doi: "10.5281/zenodo.25778043"
+date-released: 2026-12-30
+repository-code: "https://github.com/JuanJimenez961/levy_2d_EW_fluctuations"
 authors:
   - given-names: Juan
     family-names: Jimenez
