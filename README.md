@@ -18,6 +18,12 @@ The page links below refer to the bundled PDFs. The companion LaTeX source inclu
 
 The panels show $Y_\alpha=(u_\alpha-1)/a_\alpha$ for $\beta_\alpha=2-\alpha$. They share the same random inputs and color scale. Each panel shows one realization on a finite grid. The Gaussian limit below concerns spatial averages.
 
+## Solution at fixed coupling
+
+![Five heat maps of the unscaled solution at fixed β = 1 evolving from time 0 to 1 for α = 1.3, 1.5, 1.7, 1.8 and 1.99](assets/fixed-coupling.gif)
+
+The colors show the unscaled solution $u_\alpha$ on a logarithmic scale. Here $\beta=1$ multiplies stable noise with log Laplace exponent $q^\alpha/2$ per unit space-time volume. In the paper's noise convention, this corresponds to $\beta_\alpha=[2\alpha\Gamma(-\alpha)]^{-1/\alpha}$.
+
 ## Main theorem
 
 We study the spatial fluctuations of the 2d parabolic Anderson model as the stable index approaches two from below. If the coupling $\beta_\alpha$ tends to zero faster than $2-\alpha$, the normalized fluctuations converge to a Gaussian Edwards–Wilkinson (EW) field with noise coefficient one. If $\beta_\alpha=b(2-\alpha)$ with $0<b<b_\ast$, the limiting field is still Gaussian and its noise coefficient is strictly larger than one. The companion determines both the coefficient and the [threshold](#sharp-rates-and-the-coupling-threshold) $b_\ast$.
