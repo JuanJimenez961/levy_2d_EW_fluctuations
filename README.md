@@ -12,6 +12,12 @@ The page links below refer to the bundled PDFs. The companion LaTeX source inclu
 
 **AI and formal verification.** Under the guidance of Juan Jimenez, AI tools generated most of the text in both manuscripts and the accompanying documentation. Jimenez edited parts of the drafts and verified the main calculation. Lean checked its formal proof. See the [AI and Lean disclosure](#ai-and-lean-disclosure).
 
+## Simulated fluctuations
+
+![Five heat maps of normalized fluctuations evolving from time 0 to 1 for α = 1.3, 1.5, 1.7, 1.8 and 1.99](assets/ew-fluctuations.gif)
+
+The panels show $Y_\alpha=(u_\alpha-1)/a_\alpha$ for $\beta_\alpha=2-\alpha$. They share the same random inputs and color scale. Each panel shows one realization on a finite grid. The Gaussian limit below concerns spatial averages.
+
 ## Main theorem
 
 We study the spatial fluctuations of the 2d parabolic Anderson model as the stable index approaches two from below. If the coupling $\beta_\alpha$ tends to zero faster than $2-\alpha$, the normalized fluctuations converge to a Gaussian Edwards–Wilkinson (EW) field with noise coefficient one. If $\beta_\alpha=b(2-\alpha)$ with $0<b<b_\ast$, the limiting field is still Gaussian and its noise coefficient is strictly larger than one. The companion determines both the coefficient and the [threshold](#sharp-rates-and-the-coupling-threshold) $b_\ast$.
